@@ -3,6 +3,7 @@
 
   python3 show.py          # choose a piece by number; Enter alone leaves
   python3 show.py --list   # print the pieces and exit
+  python3 show.py weather  # run one piece by name (or number) and leave
 """
 import argparse, ast, contextlib, pathlib, subprocess, sys, time
 
@@ -148,11 +149,37 @@ def choose(answer, items):
     return answer if answer in names else ""
 
 
-def main(argv=None):
+def play(name, items, run=subprocess.run, rest=None):
+    """Run one piece, then clear its page. If it was the last piece on the path the
+    screen falls silent (held until Enter when `rest` is given) and None is
+    returned; otherwise the name of the next piece on the path, or None."""
+    try:
+        run([sys.executable, str(PIECES / f"{name}.py")], cwd=ROOT)
+    except KeyboardInterrupt:
+        pass
+    print("\033[2J\033[H", end="")
+    if end_of_path(name, items):
+        silence(rest=rest)
+        return None
+    return after(name, items)
+
+
+def main(argv=None, run=subprocess.run):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--list", action="store_true", help="print the pieces and exit")
+    ap.add_argument("piece", nargs="?", help="run just this piece (name or number), then leave")
     a = ap.parse_args(argv)
     items = pieces()
+    if a.piece is not None and not a.list:
+        # Straight in, no menu and no preface: someone who names a piece already
+        # knows where they're going. The path's ending still holds if they asked
+        # for its last piece, but nothing offers what comes next.
+        name = choose(a.piece, items)
+        if not name:
+            print(f"no piece called {a.piece!r}. there are:\n" + menu(items), file=sys.stderr)
+            return 2
+        play(name, items, run=run, rest=input if sys.stdin.isatty() else None)
+        return 0
     if a.list or not sys.stdin.isatty():
         print(menu(items))
         return 0
@@ -176,15 +203,7 @@ def main(argv=None):
         except (EOFError, KeyboardInterrupt):
             print()
             return 0
-        try:
-            subprocess.run([sys.executable, str(PIECES / f"{name}.py")], cwd=ROOT)
-        except KeyboardInterrupt:
-            pass
-        print("\033[2J\033[H", end="")
-        if end_of_path(name, items):
-            silence(rest=input)
-            continue
-        nxt = after(name, items)
+        nxt = play(name, items, run=run, rest=input)
         if nxt:
             print(f"  next on the path: {[n for n, _ in items].index(nxt) + 1}. {nxt}")
 

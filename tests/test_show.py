@@ -73,7 +73,7 @@ class Show(unittest.TestCase):
     def test_blank_screen_waits_for_the_person(self):
         """After the question fades, nothing (no menu, no prompt) comes back until
         the person presses Enter; then the page is cleared for the menu."""
-        import io
+        import contextlib, io
         out, seen = io.StringIO(), []
 
         def rest():
@@ -95,7 +95,12 @@ class Show(unittest.TestCase):
             self.s.silence(out=out, wait=lambda _: None, rest=gone)
             self.assertTrue(out.getvalue().endswith("\033[?25h"), "cursor restored on " + exc.__name__)
         src = (ROOT / "show.py").read_text()
-        self.assertIn("silence(rest=input)", src, "main holds the blank screen for Enter")
+        self.assertIn("play(name, items, run=run, rest=input)", src, "main holds the blank screen for Enter")
+        held = []
+        self.s.silence = lambda **kw: held.append(kw.get("rest"))
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.s.play("yours", self.s.pieces(), run=lambda *a, **k: None, rest=input)
+        self.assertEqual(held, [input], "play passes rest on to the silence")
 
     def test_typing_does_not_mark_the_blank_screen(self):
         """Echo is off for the whole silence and restored after, on a real terminal."""
@@ -156,6 +161,30 @@ class Show(unittest.TestCase):
                            capture_output=True, text=True, timeout=10, stdin=subprocess.DEVNULL)
         self.assertEqual(r.returncode, 0, r.stderr)
         self.assertIn("weather", r.stdout)
+
+    def test_runs_one_piece_by_name(self):
+        import contextlib, io
+        ran, hushed = [], []
+        run = lambda cmd, **kw: ran.append(pathlib.Path(cmd[-1]).stem)
+        self.s.silence = lambda **kw: hushed.append(kw)
+        with contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(self.s.main(["weather"], run=run), 0)
+            self.assertEqual(ran, ["weather"])
+            self.assertEqual(hushed, [], "a piece mid-path does not fall silent")
+            self.assertEqual(self.s.main(["2"], run=run), 0, "a number works too")
+        self.assertEqual(ran, ["weather", "yours"])
+        self.assertEqual(len(hushed), 1, "the path's last piece still ends in silence")
+        err = io.StringIO()
+        with contextlib.redirect_stderr(err):
+            self.assertEqual(self.s.main(["no-such-piece"], run=run), 2)
+        self.assertEqual(ran, ["weather", "yours"], "nothing runs for an unknown name")
+        self.assertIn("weather", err.getvalue())
+
+    def test_unknown_piece_from_the_command_line(self):
+        r = subprocess.run([sys.executable, str(ROOT / "show.py"), "nothing-here"], cwd=ROOT,
+                           capture_output=True, text=True, timeout=10, stdin=subprocess.DEVNULL)
+        self.assertEqual(r.returncode, 2)
+        self.assertIn("yours", r.stderr)
 
 
 if __name__ == "__main__":

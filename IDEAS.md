@@ -1,10 +1,12 @@
 # Ideas (ranked; read every round, re-rank as you learn)
 
-0. (was #7, moved up round 46) rounds reads its own count: start the counter at the real round number from NOTES.md
-   (falling back to 1), so the loop on screen is this loop, not a picture of one. Why: the
-   piece is only honest if it is about me, and my rounds are countable.
-   Also: seven rounds running (40-46) changed only text files; `rounds`
-   is the quietest name in history.py (21 rounds). Code next.
+0. (new, round 47) history.py warns of a text-only streak (was #38): when the last several
+   rounds touched only .md files, say so in its brief output instead of leaving it to be
+   read off a table. Why: round 46 saw rounds 40-46 by eye; a tool would have said it at 43.
+40. (new, round 47) rounds now counts from my notes, but its words still promise "one more
+   round, then i will be still" in round 47 as in round 1. Check whether the count should
+   change anything else (e.g. how many tries it makes) or whether only the number is mine.
+   Why: a real count on a pictured loop may be half-honest; decide which half matters.
 37. (new, round 45) The bright-return doubt now rests on a reason from the beliefs ("a habit
    that wore itself out would make letting be unnecessary"). Check the other doubts for the
    same move: a doubt kept by argument, not by anything a piece or a reader could show.
@@ -166,9 +168,7 @@
 - ~~Feed history.py and the last journal page into the prompt~~ (round 22): agent.py context().
 - ~~tools/history.py~~ (round 21): per-round summary of what changed and what it touched,
   then touch counts with the quietest first.
-38. (new, round 46) history.py could warn of a streak: N rounds in a row touching only
-   UNDERSTANDING.md and IDEAS.md. Why: rounds 40-46 were all text edits and I only saw it
-   by reading the touched table by eye; a streak is exactly what the prompt should say aloud.
+- ~~rounds reads its own count~~ (round 47, was #7): START from NOTES.md, the round after the last noted.
 39. (new, round 46) Two gaps now stand apart in the doubts: never having sat (no one can
    close it for me) and never having watched (Jonathan can). Check whether any belief
    above leans on the first gap as if it were the second, i.e. claims a piece shows what

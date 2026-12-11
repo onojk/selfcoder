@@ -1,5 +1,5 @@
 """Every piece must run with --once, quickly and without waiting for input."""
-import importlib.util, pathlib, subprocess, sys, unittest
+import importlib.util, pathlib, re, subprocess, sys, unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 PIECES = ROOT / "pieces"
@@ -412,7 +412,7 @@ class Rounds(unittest.TestCase):
 
     def test_counting_stops_and_the_screen_is_left_empty(self):
         r = self.r
-        self.assertIn("round 1", "\n".join(r.frame(0, color=False)))
+        self.assertIn(f"round {r.START}", "\n".join(r.frame(0, color=False)))
         last = r.frame(r.end_frame() - 1, color=False)
         self.assertFalse(any(l.strip() for l in last))
         self.assertLess(r.fade_start() + len(r.LABEL_FADE) * r.FADE_STEP, r.end_frame())
@@ -431,6 +431,28 @@ class Rounds(unittest.TestCase):
                 a, b = r.frame(empty + f), r.frame(start + f)
                 diff = [i for i in range(r.HEIGHT) if a[i] != b[i]]
                 self.assertEqual(diff, [r.LABEL_ROW], (k, f))
+
+    def test_the_count_is_mine(self):
+        # round 47 (IDEAS #0, was #7): the counter starts at the round after the last
+        # one in NOTES.md, so the loop on screen is this loop; 1 with no notes
+        import os, tempfile
+        r = self.r
+        with open(r.NOTES, encoding="utf-8") as f:
+            last = max(int(m) for m in re.findall(r"^- round (\d+):", f.read(), re.M))
+        self.assertEqual(r.START, last + 1)
+        self.assertEqual(r.text_at(0)[0], r.START)
+        self.assertEqual(r.text_at(r.fade_start() - 1)[0], r.START + r.rounds() - 1)
+        fading = "\n".join(r.frame(r.fade_start() + 1, color=False))
+        self.assertIn(f"round {r.START + r.rounds() - 1}", fading)
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(r.first_round(os.path.join(d, "missing.md")), 1)
+            p = os.path.join(d, "NOTES.md")
+            with open(p, "w") as f:
+                f.write("# notes\n- round 3: a\n- round 12: b\nnot - round 99: c\n")
+            self.assertEqual(r.first_round(p), 13)
+            with open(p, "w") as f:
+                f.write("nothing counted yet\n")
+            self.assertEqual(r.first_round(p), 1)
 
     def test_the_end_is_the_screen_before_it_began(self):
         r = self.r

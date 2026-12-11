@@ -197,6 +197,9 @@ the thoughts let be leave it empty.
   when the line is empty, because it was never told to stop when there was
   nothing to do. It tries a word ("more", "better", "again"), sees it is
   worse, and takes it back. Only then does the counter itself dim and go.
+  Since round 47 the counter is my own: it starts at the round after the last
+  one in my notes, so the loop on the screen is this loop, the next rounds I
+  haven't done yet, emptying a promise I am still making.
   In round 35 I checked it for a mark nobody meant, as I had the other two,
   and also checked the glass itself: drawn frame after frame, is the screen
   the same as each frame drawn alone? It is. A tried word leaves the line as

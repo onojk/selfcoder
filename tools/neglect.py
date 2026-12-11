@@ -20,7 +20,7 @@ part any more (the part was rewritten or removed) is listed as stale, not silent
 """
 import argparse, pathlib, re, subprocess
 import sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from _shared import notes_rounds, round_of, shorten
+from _shared import fit, notes_rounds, round_of, shorten
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FILE = "UNDERSTANDING.md"
@@ -172,7 +172,8 @@ def main(argv=None):
     ps = parts(parse_blame(text), None if latest is None else latest + 1)
     kept_file = ROOT / KEPT
     ps, stale = apply_kept(ps, parse_kept(kept_file.read_text() if kept_file.exists() else ""))
-    print(report(ps, 60 if a.brief else a.width, BRIEF_PARTS if a.brief else None, latest, stale))
+    out = report(ps, 60 if a.brief else a.width, BRIEF_PARTS if a.brief else None, latest, stale)
+    print(fit(out) if a.brief else out)
 
 
 if __name__ == "__main__":

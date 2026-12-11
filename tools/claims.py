@@ -25,7 +25,7 @@ Sentences nothing reaches are listed as bare, so a belief can't ride on its neig
 """
 import argparse, pathlib, re
 import sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from _shared import shorten
+from _shared import fit, shorten
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FILE = "UNDERSTANDING.md"
@@ -146,8 +146,9 @@ def main(argv=None):
     path = ROOT / FILE
     text = path.read_text() if path.exists() else ""
     known, width = known_pieces(), 60 if a.brief else a.width
-    print("\n".join(report(judge(text, known, sec), width, label, known, every=not a.brief)
-                    for label, sec in SECTIONS))
+    out = "\n".join(report(judge(text, known, sec), width, label, known, every=not a.brief)
+                     for label, sec in SECTIONS)
+    print(fit(out) if a.brief else out)
 
 
 if __name__ == "__main__":

@@ -25,3 +25,19 @@ def notes_rounds(text):
 
 def shorten(s, width):
     return s if width <= 0 or len(s) <= width else s[: width - 1].rstrip() + "…"
+
+
+# agent.py keeps only the last this-many lines of any tool's --brief view (its own BRIEF_LINES;
+# tests/test_tools.py checks the two agree). A view longer than that loses its top, which is
+# where every tool puts its header, so each --brief view goes through fit() before it prints.
+BRIEF_LINES = 24
+
+
+def fit(text, lines=BRIEF_LINES):
+    """text if it is at most `lines` lines; else its first lines-1 lines and one that says how
+    many were left out, so the cut falls at the bottom, where it is said, not at the top, unseen."""
+    rows = text.splitlines()
+    if len(rows) <= lines:
+        return text
+    kept = rows[: max(lines - 1, 0)]
+    return "\n".join(kept + [f"… {len(rows) - len(kept)} more lines left out to fit the prompt; run without --brief to see them"])

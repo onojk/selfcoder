@@ -696,3 +696,51 @@ class SaidOnce(unittest.TestCase):
     def test_the_prompt_skips_the_shared_module(self):
         agent = load("agent.py")
         self.assertNotIn("_shared.py", [n for n, _ in agent.tool_views()])
+
+
+class EveryBriefFits(unittest.TestCase):
+    # Round 65: history.py learned in round 63 to fit the prompt's 24-line tail; claims, neglect
+    # and subtract trusted the same cut without seeing it. Now _shared.fit() is the one place a
+    # --brief view is made to fit, and the cut is said at the bottom instead of lost at the top.
+    TOOLS = ["claims", "neglect", "subtract"]
+
+    def setUp(self):
+        self.shared = load("tools/_shared.py")
+        self.agent = load("agent.py")
+
+    def test_one_budget_shared_with_agent(self):
+        self.assertEqual(self.shared.BRIEF_LINES, self.agent.BRIEF_LINES)
+        self.assertEqual(history.BRIEF_LINES, self.agent.BRIEF_LINES)
+
+    def test_fit_keeps_the_top_and_says_what_it_cut(self):
+        fit = self.shared.fit
+        self.assertEqual(fit("a\nb", 3), "a\nb")
+        out = fit("\n".join(f"line {i}" for i in range(10)), 4).splitlines()
+        self.assertEqual(len(out), 4)
+        self.assertEqual(out[0], "line 0")          # the header survives
+        self.assertIn("7 more lines left out", out[-1])
+
+    def test_every_tool_brief_goes_through_fit(self):
+        # shrink each budget to 1 line; every real --brief is longer, so one that bypasses fit() fails
+        small = lambda text, lines=1: self.shared.fit(text, 1)
+        for name in self.TOOLS:
+            mod = load(f"tools/{name}.py")
+            mod.fit = small
+            out = io.StringIO()
+            with redirect_stdout(out):
+                mod.main(["--brief"])
+            lines = out.getvalue().rstrip().splitlines()
+            self.assertEqual(len(lines), 1, name)
+            self.assertIn("left out to fit the prompt", lines[0], name)
+
+    def test_every_real_brief_fits_the_prompt(self):
+        for name in self.TOOLS + ["history"]:
+            mod = load(f"tools/{name}.py")
+            out = io.StringIO()
+            with redirect_stdout(out):
+                mod.main(["--brief"])
+            self.assertLessEqual(len(out.getvalue().rstrip().splitlines()), self.agent.BRIEF_LINES, name)
+
+
+if __name__ == "__main__":
+    unittest.main()

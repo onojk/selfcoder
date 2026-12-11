@@ -22,7 +22,7 @@ so a new tool reaches the next round without anyone wiring it in.
 """
 import argparse, pathlib, re, subprocess
 import sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from _shared import notes_rounds, round_of, shorten
+from _shared import BRIEF_LINES, notes_rounds, round_of, shorten
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 NEXT = re.compile(r";?\s*next round should(?: try)?\s*", re.I)
@@ -148,9 +148,9 @@ def report(notes_text, things, width=90):
 
 
 BRIEF_ROUNDS = 10   # --brief shows at most this many latest rounds; the counts still cover them all
-BRIEF_LINES = 24    # agent.py keeps only the last this-many lines of a --brief view (its BRIEF_LINES),
-                    # so --brief drops its oldest rounds until the whole view fits, rather than
-                    # promising ten rounds and losing its own header off the top of the prompt
+# BRIEF_LINES comes from _shared, the same for every tool: agent.py keeps only the last that many
+# lines of a --brief view, so history's --brief drops its oldest rounds until the whole view fits,
+# rather than promising ten rounds and losing its own header off the top of the prompt
 
 
 def report_rows(rows, things, width=90, last=None, between=()):

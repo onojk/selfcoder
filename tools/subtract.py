@@ -14,7 +14,7 @@ itself how much of its promise that settles, so this tool knows nothing of the p
 """
 import argparse, pathlib, subprocess
 import sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from _shared import round_of
+from _shared import fit, round_of
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 
@@ -82,7 +82,7 @@ def main(argv=None):
     a = ap.parse_args(argv)
     log = numstat()
     counts = parse_numstat(log) if log else {}
-    text = brief(counts) if a.brief else full(counts)
+    text = fit(brief(counts)) if a.brief else full(counts)
     if text:
         print(text)
     return 0

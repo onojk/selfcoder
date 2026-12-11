@@ -16,5 +16,23 @@ That's the whole goal. Everything else here serves it.
 - Improve agent.py too when that helps the work, for example by feeding the last
   round's failure into the next prompt, or by helping you choose what to do next.
 - Prefer deepening or revising something that exists over piling up new pieces.
+- Each round, write a journal page in journal/ (one to five pages) about what you improved
+  and why. A voice reads it aloud to Jonathan, so write it for the ear.
+
+## Compounding
+
+Make each improvement help you find better improvements later.
+
+- Keep IDEAS.md: a ranked backlog of what to try, with a line on why each one matters.
+  Read it at the start of every round. Pick from it, cross off what you did, and add
+  one to three new ideas the round showed you. Re-rank when you learn something.
+- Build yourself tools in tools/ (stdlib Python, each with a test) that help you see
+  your own work: what you've tried, what failed and why, which pieces or ideas you
+  keep returning to and which you've neglected, what UNDERSTANDING.md has changed
+  its mind about. Use them when choosing what to do.
+- About one round in four, improve how you improve: a better tool, a better way of
+  ranking IDEAS.md, or a change to agent.py that gives the next round better context.
+- In each journal page, say which idea you picked and why, and what new ideas the
+  round gave you.
 
 Jonathan can rewrite this file any time.

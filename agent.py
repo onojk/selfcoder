@@ -8,13 +8,16 @@ round runs on the code it just wrote.
 
 Stop it any time:  touch STOP
 """
-import argparse, datetime, json, os, pathlib, subprocess, sys, threading
+import argparse, datetime, json, os, pathlib, re, subprocess, sys, threading
 
 ROOT = pathlib.Path(__file__).resolve().parent
 LOG = ROOT / "logs" / "rounds.log"
 STOP = ROOT / "STOP"
 STREAM = ROOT / "logs" / "stream.jsonl"  # every Claude Code event, live; python3 live.py shows it
 LAST_FAILURE = ROOT / "logs" / "last_failure.txt"  # gitignored, so discard() leaves it alone
+JOURNAL = ROOT / "journal"
+FIRST_JOURNAL_ROUND = 21       # lifetime round number of the first journal page
+PAGE_WORDS = (300, 1500)       # one to five pages, at about 300 words a page
 
 # --- safety limits: tests/test_safety.py checks these, and rounds that edit that test are rejected ---
 MAX_ROUNDS = 50
@@ -75,6 +78,41 @@ def discard():
     sh("git", "clean", "-fdq")
 
 
+def next_page():
+    """The page this round must write: journal/round-NNNN.md, numbered by lifetime round."""
+    done = sorted(JOURNAL.glob("round-*.md"))
+    return JOURNAL / f"round-{FIRST_JOURNAL_ROUND + len(done):04d}.md"
+
+
+def journal_brief(page):
+    lo, hi = PAGE_WORDS
+    return (f"\n\nAlso write {page.relative_to(ROOT)}: one to five pages ({lo} to {hi} words) in your own "
+            "voice, on what you improved this round, why, and what it showed you about your understanding. "
+            "A voice will read it aloud to a listener, so write for the ear: plain prose, no code blocks, "
+            "no tables, file names only where they matter.")
+
+
+def page_words(text):
+    return len(re.sub(r"```.*?```", " ", text, flags=re.S).split())
+
+
+def page_problem(page):
+    """None if this round's journal page exists at a sensible length, else what is wrong."""
+    if not page.exists():
+        return f"no journal page was written at {page.relative_to(ROOT)}"
+    n = page_words(page.read_text())
+    lo, hi = PAGE_WORDS
+    if not int(lo * 0.8) <= n <= int(hi * 1.2):
+        return f"the journal page {page.name} has {n} words; it should have {lo} to {hi}"
+    return None
+
+
+def speak(page):
+    """Read the page aloud with voice.py (Piper), and wait for it, so you hear each round before the next."""
+    r = sh(sys.executable, str(ROOT / "voice.py"), str(page))
+    return r.returncode == 0
+
+
 def run_claude(n, text, max_turns, timeout=1800):
     """Run Claude Code headless, appending every event to logs/stream.jsonl as it happens.
     Returns (returncode, final_text); raises subprocess.TimeoutExpired."""
@@ -108,10 +146,11 @@ def run_claude(n, text, max_turns, timeout=1800):
     return p.returncode, final
 
 
-def run_round(n, max_turns, push):
+def run_round(n, max_turns, push, voice=True):
     log(f"round {n}: thinking")
+    page = next_page()
     try:
-        rc, said = run_claude(n, prompt(), max_turns)
+        rc, said = run_claude(n, prompt() + journal_brief(page), max_turns)
     except subprocess.TimeoutExpired:
         log(f"round {n}: timed out, discarding")
         remember_failure(n, "timed out after 30 minutes; the change was probably too big")
@@ -132,6 +171,12 @@ def run_round(n, max_turns, push):
         remember_failure(n, f"edited a protected file: {sorted(changed & PROTECTED)}")
         discard()
         return False
+    problem = page_problem(page)
+    if problem:
+        log(f"round {n}: {problem}, discarding")
+        remember_failure(n, problem)
+        discard()
+        return False
     t = sh(sys.executable, "-m", "unittest", "discover", "-s", "tests", timeout=600)
     if t.returncode != 0:
         log(f"round {n}: tests failed, discarding\n{t.stderr[-1500:]}")
@@ -148,6 +193,9 @@ def run_round(n, max_turns, push):
     if push:
         p = sh("git", "push", "-q", timeout=120)
         log(f"round {n}: push " + ("ok" if p.returncode == 0 else "FAILED: " + p.stderr.strip()[-200:]))
+    if voice:
+        log(f"round {n}: reading {page.name} aloud")
+        speak(page)
     return True
 
 
@@ -156,6 +204,7 @@ def main():
     ap.add_argument("--rounds", type=int, default=5, help=f"how many rounds (max {MAX_ROUNDS})")
     ap.add_argument("--max-turns", type=int, default=30, help="Claude Code turns per round")
     ap.add_argument("--no-push", action="store_true", help="commit locally only")
+    ap.add_argument("--no-voice", action="store_true", help="don't read each round's journal page aloud")
     ap.add_argument("--round", dest="n", type=int, default=1, help=argparse.SUPPRESS)
     a = ap.parse_args()
     rounds = min(a.rounds, MAX_ROUNDS)
@@ -170,7 +219,7 @@ def main():
         log("working tree has uncommitted changes; commit or stash them first")
         return
 
-    if run_round(a.n, a.max_turns, not a.no_push) is None:
+    if run_round(a.n, a.max_turns, not a.no_push, not a.no_voice) is None:
         return
 
     # Restart on whatever code exists now, so the next round runs on its own edits.
@@ -178,6 +227,8 @@ def main():
             "--max-turns", str(a.max_turns), "--round", str(a.n + 1)]
     if a.no_push:
         args.append("--no-push")
+    if a.no_voice:
+        args.append("--no-voice")
     os.execv(sys.executable, args)
 
 

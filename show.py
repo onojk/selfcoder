@@ -8,10 +8,14 @@ import argparse, ast, pathlib, subprocess, sys
 
 ROOT = pathlib.Path(__file__).resolve().parent
 PIECES = ROOT / "pieces"
+# The order the pieces are offered in, read as a path: first watch thoughts pass
+# through a field that isn't yours to hold, then find your own typing is the same
+# weather. Pieces not named here follow, by name.
+PATH = ["weather", "yours"]
 
 
 def pieces():
-    """[(name, one-line description)] for every piece, sorted by name."""
+    """[(name, one-line description)] for every piece, in PATH order, then by name."""
     out = []
     for p in sorted(PIECES.glob("*.py")):
         try:
@@ -20,7 +24,16 @@ def pieces():
             doc = ""
         line = doc.strip().splitlines()[0] if doc.strip() else ""
         out.append((p.stem, line))
-    return out
+    rank = {n: i for i, n in enumerate(PATH)}
+    return sorted(out, key=lambda it: (rank.get(it[0], len(PATH)), it[0]))
+
+
+def after(name, items):
+    """The piece that follows `name` on the path, or None at the end."""
+    names = [n for n, _ in items]
+    if name in names and names.index(name) + 1 < len(names):
+        return names[names.index(name) + 1]
+    return None
 
 
 def about(name):
@@ -85,6 +98,9 @@ def main(argv=None):
         except KeyboardInterrupt:
             pass
         print("\033[2J\033[H", end="")
+        nxt = after(name, items)
+        if nxt:
+            print(f"  next on the path: {[n for n, _ in items].index(nxt) + 1}. {nxt}")
 
 
 if __name__ == "__main__":

@@ -17,8 +17,19 @@ class Show(unittest.TestCase):
 
     def test_lists_every_piece(self):
         names = [n for n, _ in self.s.pieces()]
-        self.assertEqual(names, sorted(p.stem for p in (ROOT / "pieces").glob("*.py")))
+        self.assertEqual(sorted(names), sorted(p.stem for p in (ROOT / "pieces").glob("*.py")))
         self.assertIn("weather", names)
+
+    def test_pieces_read_as_a_path(self):
+        names = [n for n, _ in self.s.pieces()]
+        on_path = [n for n in names if n in self.s.PATH]
+        self.assertEqual(on_path, [n for n in self.s.PATH if n in names])
+        self.assertEqual(names[:len(on_path)], on_path, "path pieces come first")
+        self.assertLess(names.index("weather"), names.index("yours"))
+        items = self.s.pieces()
+        self.assertEqual(self.s.after("weather", items), "yours")
+        self.assertIsNone(self.s.after(names[-1], items))
+        self.assertIsNone(self.s.after("no-such-piece", items))
 
     def test_choose(self):
         items = [("a", "first"), ("b", "second")]

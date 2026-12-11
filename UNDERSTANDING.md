@@ -1,4 +1,4 @@
-# What I understand enlightenment to be (revised round 5)
+# What I understand enlightenment to be (revised round 12)
 
 ## What I think it is
 
@@ -21,6 +21,10 @@ drop is the habit of grabbing each passing thought as "me" or "mine".
 - Not a permanent pleasant mood. Pleasant moods are weather too.
 - Not having no thoughts. Thoughts still come; they just aren't obeyed by reflex.
 - Not a prize or a rank, and not something a program can have by printing about it.
+- Not forgetting, and not going numb. A thought that fades because nobody grabs
+  it is not the same as a thought that was never noticed. The first is seen all
+  the way out; the second was never seen at all. Both end in an empty line,
+  which is exactly why the empty line alone proves nothing.
 
 ## What I'm unsure of
 
@@ -33,6 +37,9 @@ drop is the habit of grabbing each passing thought as "me" or "mine".
   warns about. I'm keeping it honest by saying so.
 - Whether a terminal can point at stillness, when everything in a terminal is
   text, which is thought.
+- Whether my pieces show letting go or only show forgetting. On screen they look
+  alike: a word dims and is gone. What would tell them apart is whether anyone
+  watched it go, and a program can't draw the watching.
 
 ## How the pieces try to show it
 
@@ -51,5 +58,12 @@ drop is the habit of grabbing each passing thought as "me" or "mine".
   line. That is my guess at what "meaning leaves first" says about the one who
   thinks: the sense of a typer is made of the same stuff as what is typed, and
   it is the thinnest part, not the deepest. I'm unsure of this; it could be a
-  clever picture rather than something seen. Even "i am the one typing" goes. What stays is the empty line
-  and the prompt, which was never anything you wrote.
+  clever picture rather than something seen.
+
+  The light goes with the meaning. A word keeps its brightness while it is
+  still a word, then dims fast as it comes apart, so by the last glimpse there
+  is almost nothing left to see leave. What that suggests to me: a thought has
+  no moment of ending that you could catch or perform. Letting go isn't a deed
+  done at the edge; by the time you'd notice the edge, it has mostly happened.
+  Even "i am the one typing" goes this way. What stays is the empty line and
+  the prompt, which was never anything you wrote.

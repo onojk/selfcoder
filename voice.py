@@ -3,17 +3,25 @@
 
   python3 voice.py journal/round-0021.md            speak it and save logs/voice/round-0021.wav
   python3 voice.py journal/round-0021.md --no-play  save the WAV only
+  python3 voice.py --enqueue talk/question-0022.md --priority 0
+                                                    queue it for the voice daemon and return at once
+
+The loop enqueues: one background daemon speaks the queue in order, questions (priority 0)
+ahead of journal pages (priority 1), so selfcoder keeps coding while it talks. The daemon
+exits after two quiet minutes and is restarted by the next enqueue.
 
 Voice: en_US-lessac-high at length_scale 1.18 (about 164 words a minute), the same
 settings as Jonathan's book-on-tape narrations. The model lives in voices/ (gitignored).
 Audio is taken raw from Piper and written with Python's wave module, which sidesteps
 Piper 1.6's odd-length WAV data chunk.
 """
-import argparse, json, pathlib, re, shutil, subprocess, sys, wave
+import argparse, json, os, pathlib, re, shutil, subprocess, sys, time, wave
 
 ROOT = pathlib.Path(__file__).resolve().parent
 MODEL = ROOT / "voices" / "en_US-lessac-high.onnx"
 OUT_DIR = ROOT / "logs" / "voice"
+QUEUE = OUT_DIR / "queue"
+PIDFILE = OUT_DIR / "daemon.pid"
 LENGTH_SCALE = 1.18
 
 
@@ -57,11 +65,85 @@ def play(wav_path):
         subprocess.run([player, str(wav_path)], check=False)
 
 
+def enqueue(md_path, priority=1):
+    """Add a page or question to the voice queue; names sort by priority, then arrival."""
+    QUEUE.mkdir(parents=True, exist_ok=True)
+    md = pathlib.Path(md_path).resolve()
+    entry = QUEUE / f"{priority}-{time.time():.6f}-{md.stem}.txt"
+    entry.write_text(str(md))
+    return entry
+
+
+def next_item():
+    items = sorted(QUEUE.glob("*.txt")) if QUEUE.exists() else []
+    return items[0] if items else None
+
+
+def daemon_running():
+    try:
+        os.kill(int(PIDFILE.read_text()), 0)
+        return True
+    except (OSError, ValueError):
+        return False
+
+
+def ensure_daemon():
+    if daemon_running():
+        return
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    with (OUT_DIR / "daemon.log").open("a") as err:
+        subprocess.Popen([sys.executable, str(ROOT / "voice.py"), "--daemon"], cwd=ROOT,
+                         stdin=subprocess.DEVNULL, stdout=err, stderr=err, start_new_session=True)
+
+
+def say_item(md):
+    text = speakable(md.read_text())
+    if md.stem.startswith("question-"):
+        text = "I have a question for you. " + text
+    play(synthesize(text, OUT_DIR / (md.stem + ".wav")))
+
+
+def daemon(idle_exit=120):
+    OUT_DIR.mkdir(parents=True, exist_ok=True)
+    PIDFILE.write_text(str(os.getpid()))
+    quiet = 0
+    try:
+        while quiet < idle_exit:
+            item = next_item()
+            if item is None:
+                time.sleep(2)
+                quiet += 2
+                continue
+            quiet = 0
+            try:
+                md = pathlib.Path(item.read_text().strip())
+                if md.exists() and MODEL.exists():
+                    say_item(md)
+            except Exception as e:  # one bad item must not silence the rest
+                print(f"voice: {item.name}: {e}", file=sys.stderr, flush=True)
+            finally:
+                item.unlink(missing_ok=True)
+    finally:
+        PIDFILE.unlink(missing_ok=True)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("page")
+    ap.add_argument("page", nargs="?")
     ap.add_argument("--no-play", action="store_true")
+    ap.add_argument("--enqueue", metavar="MD", help="queue a page or question for the daemon and return")
+    ap.add_argument("--priority", type=int, default=1, help="0 = questions first, 1 = pages")
+    ap.add_argument("--daemon", action="store_true", help=argparse.SUPPRESS)
     a = ap.parse_args(argv)
+    if a.daemon:
+        daemon()
+        return 0
+    if a.enqueue:
+        enqueue(a.enqueue, a.priority)
+        ensure_daemon()
+        return 0
+    if not a.page:
+        ap.error("give a page, --enqueue, or --daemon")
     page = pathlib.Path(a.page)
     if not MODEL.exists():
         print(f"no voice model at {MODEL}; skipping", file=sys.stderr)

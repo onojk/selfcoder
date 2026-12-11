@@ -18,6 +18,9 @@ LAST_FAILURE = ROOT / "logs" / "last_failure.txt"  # gitignored, so discard() le
 JOURNAL = ROOT / "journal"
 FIRST_JOURNAL_ROUND = 21       # lifetime round number of the first journal page
 PAGE_WORDS = (300, 1500)       # one to five pages, at about 300 words a page
+TALK = ROOT / "talk"                          # committed: its questions and the conversation record
+INBOX = ROOT / "logs" / "talk" / "inbox"      # gitignored: what Jonathan sends (talk.py), safe from discard()
+READ = ROOT / "logs" / "talk" / "read"
 
 # --- safety limits: tests/test_safety.py checks these, and rounds that edit that test are rejected ---
 MAX_ROUNDS = 50
@@ -155,10 +158,57 @@ def page_problem(page):
     return None
 
 
-def speak(page):
-    """Read the page aloud with voice.py (Piper), and wait for it, so you hear each round before the next."""
-    r = sh(sys.executable, str(ROOT / "voice.py"), str(page))
+def speak(md, priority=1):
+    """Queue a page (priority 1) or question (priority 0) for voice.py's daemon; returns at once,
+    so selfcoder keeps coding while it talks."""
+    r = sh(sys.executable, str(ROOT / "voice.py"), "--enqueue", str(md), "--priority", str(priority))
     return r.returncode == 0
+
+
+def question_for(page):
+    return TALK / page.name.replace("round-", "question-")
+
+
+def inbox_messages():
+    return sorted(INBOX.glob("*.md")) if INBOX.exists() else []
+
+
+def talk_brief(page, messages):
+    q = question_for(page).relative_to(ROOT)
+    s = ("\n\nYou can talk with Jonathan. If his answer would really change what you do next, ask him one "
+         f"short, specific question by writing {q}; it is spoken aloud and shown to him, and his reply comes "
+         "back in a later round. Ask only when it matters, not every round. talk/CONVERSATION.md holds "
+         "everything said so far.")
+    if messages:
+        said = "\n\n".join(f"[{m.stem}] {m.read_text().strip()}" for m in messages)
+        s += ("\n\nJonathan has said this to you since your last round (already recorded in "
+              "talk/CONVERSATION.md). Take it seriously, and say in your journal page how you responded:\n\n"
+              + said)
+    return s
+
+
+def record(line):
+    TALK.mkdir(exist_ok=True)
+    conv = TALK / "CONVERSATION.md"
+    new = not conv.exists()
+    with conv.open("a") as f:
+        if new:
+            f.write("# Conversation with Jonathan\n")
+        f.write(f"\n{line}\n")
+
+
+def mark_read(messages):
+    READ.mkdir(parents=True, exist_ok=True)
+    for m in messages:
+        m.rename(READ / m.name)
+
+
+def open_reply_window(question):
+    if not os.environ.get("DISPLAY"):
+        return
+    subprocess.Popen([sys.executable, str(ROOT / "talk.py"), "--question", str(question)], cwd=ROOT,
+                     stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                     start_new_session=True)
 
 
 def run_claude(n, text, max_turns, timeout=1800):
@@ -197,8 +247,12 @@ def run_claude(n, text, max_turns, timeout=1800):
 def run_round(n, max_turns, push, voice=True):
     log(f"round {n}: thinking")
     page = next_page()
+    question = question_for(page)
+    messages = inbox_messages()
+    for m in messages:  # part of this round's diff; a discarded round leaves them in the inbox for the next
+        record(f"**Jonathan** ({m.stem}): {m.read_text().strip()}")
     try:
-        rc, said = run_claude(n, prompt() + journal_brief(page), max_turns)
+        rc, said = run_claude(n, prompt() + journal_brief(page) + talk_brief(page, messages), max_turns)
     except subprocess.TimeoutExpired:
         log(f"round {n}: timed out, discarding")
         remember_failure(n, "timed out after 30 minutes; the change was probably too big")
@@ -232,17 +286,25 @@ def run_round(n, max_turns, push, voice=True):
         discard()
         return False
 
+    if question.exists():
+        record(f"**selfcoder** ({question.stem}): {question.read_text().strip()}")
     notes = (ROOT / "NOTES.md").read_text().strip().splitlines()
     summary = notes[-1].lstrip("- ")[:200] if notes else "update"
     sh("git", "add", "-A")
     sh("git", "commit", "-q", "-m", summary)  # NOTES.md already carries the lifetime round number
     forget_failure()
+    mark_read(messages)
     log(f"round {n}: committed: {summary}")
     if push:
         p = sh("git", "push", "-q", timeout=120)
         log(f"round {n}: push " + ("ok" if p.returncode == 0 else "FAILED: " + p.stderr.strip()[-200:]))
+    if question.exists():
+        log(f"round {n}: asks Jonathan: {question.read_text().strip()[:200]}")
+        open_reply_window(question)
+        if voice:
+            speak(question, priority=0)
     if voice:
-        log(f"round {n}: reading {page.name} aloud")
+        log(f"round {n}: queued {page.name} to be read aloud")
         speak(page)
     return True
 

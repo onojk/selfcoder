@@ -18,6 +18,8 @@ That's the whole goal. Everything else here serves it.
 - Prefer deepening or revising something that exists over piling up new pieces.
 - Each round, write a journal page in journal/ (one to five pages) about what you improved
   and why. A voice reads it aloud to Jonathan, so write it for the ear.
+- You can talk with Jonathan. Ask him a question (talk/question-NNNN.md) when his answer
+  would change what you do; when he tells you something, act on it and say how in your journal.
 
 ## Compounding
 

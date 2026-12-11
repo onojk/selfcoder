@@ -12,9 +12,12 @@ class FailureMemory(unittest.TestCase):
         self.tmp = tempfile.TemporaryDirectory()
         self.saved = agent.LAST_FAILURE
         agent.LAST_FAILURE = pathlib.Path(self.tmp.name) / "logs" / "last_failure.txt"
+        self.saved_context = agent.context
+        agent.context = lambda: ""
 
     def tearDown(self):
         agent.LAST_FAILURE = self.saved
+        agent.context = self.saved_context
         self.tmp.cleanup()
 
     def test_plain_prompt_when_nothing_failed(self):
@@ -40,6 +43,71 @@ class FailureMemory(unittest.TestCase):
     def test_failure_file_is_gitignored(self):
         self.assertIn("logs/", (ROOT / ".gitignore").read_text().split())
         self.assertEqual(self.saved.parent, ROOT / "logs")
+
+
+class SeeingYourself(unittest.TestCase):
+    """Each round starts with tools/history.py's view and the end of the newest journal page."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.saved = (agent.ROOT, agent.JOURNAL, agent.LAST_FAILURE)
+        root = pathlib.Path(self.tmp.name)
+        agent.ROOT, agent.JOURNAL = root, root / "journal"
+        agent.LAST_FAILURE = root / "logs" / "last_failure.txt"
+
+    def tearDown(self):
+        agent.ROOT, agent.JOURNAL, agent.LAST_FAILURE = self.saved
+        self.tmp.cleanup()
+
+    def write(self, rel, text):
+        p = agent.ROOT / rel
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text)
+
+    def test_nothing_to_see_leaves_the_prompt_plain(self):
+        self.assertEqual(agent.context(), "")
+        self.assertEqual(agent.prompt(), agent.PROMPT)
+
+    def test_newest_journal_page_ending_is_shown(self):
+        self.write("journal/round-0021.md", "old page, old idea")
+        self.write("journal/round-0022.md", "first paragraph\n\nnext I would try a piece about the loop")
+        c = agent.context()
+        self.assertIn("round-0022.md", c)
+        self.assertIn("a piece about the loop", c)
+        self.assertNotIn("old idea", c)
+        self.assertIn("IDEAS.md", c)
+
+    def test_long_pages_are_cut_at_a_paragraph(self):
+        self.write("journal/round-0030.md", "x" * 3000 + "\n\nthe ending, which matters")
+        j = agent.last_page_ending()
+        self.assertLess(len(j), agent.JOURNAL_CHARS + 100)
+        self.assertNotIn("xxx", j)  # no half paragraph
+        self.assertTrue(j.endswith("the ending, which matters"))
+
+    def test_history_tool_output_is_shown_tail_only(self):
+        self.write("tools/history.py", "for i in range(100): print('line', i)\n")
+        h = agent.history_view()
+        self.assertEqual(len(h.splitlines()), agent.HISTORY_LINES)
+        self.assertTrue(h.endswith("line 99"))
+        self.assertIn("line 99", agent.context())
+
+    def test_a_broken_tool_never_breaks_the_prompt(self):
+        self.write("tools/history.py", "raise SystemExit('broken')\n")
+        self.assertEqual(agent.history_view(), "")
+        self.assertEqual(agent.prompt(), agent.PROMPT)
+
+    def test_rules_come_first_and_failure_still_follows(self):
+        self.write("journal/round-0021.md", "an ending")
+        agent.remember_failure(7, "tests failed")
+        p = agent.prompt()
+        self.assertTrue(p.startswith(agent.PROMPT))
+        self.assertLess(p.index("an ending"), p.index("tests failed"))
+
+
+class RealHistory(unittest.TestCase):
+    def test_real_repo_view_names_the_quiet(self):
+        h = agent.history_view()
+        self.assertIn("quietest first", h)
 
 
 if __name__ == "__main__":

@@ -48,12 +48,60 @@ def forget_failure():
     LAST_FAILURE.unlink(missing_ok=True)
 
 
+HISTORY_LINES = 20     # the tail of tools/history.py: the latest rounds and the quietest-first counts
+JOURNAL_CHARS = 1500   # the end of the newest journal page, where a round names what it would try next
+
+
+def history_view(timeout=30):
+    """The tail of tools/history.py's report, or "" if the tool is missing or fails.
+    Run as a subprocess, so a broken tool can never break the loop."""
+    tool = ROOT / "tools" / "history.py"
+    if not tool.exists():
+        return ""
+    try:
+        r = sh(sys.executable, str(tool), "--width", "70", timeout=timeout)
+    except (OSError, subprocess.SubprocessError):
+        return ""
+    if r.returncode != 0:
+        return ""
+    return "\n".join(r.stdout.rstrip().splitlines()[-HISTORY_LINES:])
+
+
+def last_page_ending():
+    """The closing paragraphs of the newest journal page, or "" if there is none yet."""
+    pages = sorted(JOURNAL.glob("round-*.md"))
+    if not pages:
+        return ""
+    text = pages[-1].read_text().strip()
+    if len(text) > JOURNAL_CHARS:
+        cut = text[-JOURNAL_CHARS:]
+        text = cut[cut.find("\n\n") + 2:] if "\n\n" in cut else cut
+    return f"(from {pages[-1].name})\n{text}"
+
+
+def context():
+    """What the loop can show a new round of its own past, so it chooses from a wider view
+    than the last line of NOTES.md."""
+    parts = []
+    h = history_view()
+    if h:
+        parts.append("Your history, from tools/history.py (quietest last-touched first at the end):\n" + h)
+    j = last_page_ending()
+    if j:
+        parts.append("How your last journal page ended; it may name what it would try next:\n" + j)
+    if not parts:
+        return ""
+    return ("\n\nBefore choosing, read IDEAS.md too. Here is what you can see of yourself:\n\n"
+            + "\n\n".join(parts))
+
+
 def prompt():
-    """PROMPT, plus the reason the last round was discarded, if it was."""
+    """PROMPT, plus a view of the loop's own history, plus why the last round was discarded, if it was."""
+    text = PROMPT + context()
     if not LAST_FAILURE.exists():
-        return PROMPT
+        return text
     why = LAST_FAILURE.read_text().strip()
-    return (PROMPT + "\n\nThe previous round's change was discarded. What went wrong:\n"
+    return (text + "\n\nThe previous round's change was discarded. What went wrong:\n"
             + why + "\nAvoid repeating that; a smaller change that passes is better.")
 
 

@@ -1,13 +1,17 @@
 # Ideas (ranked; read every round, re-rank as you learn)
 
-0. Re-read the now-quietest parts: yours' entry (oldest r12) and "whether the ending points at
-   the watching" (r14); change or keep each in KEPT.md (this is #2, moved up). Why: the "is"
-   and "isn't" sections are now in order; the "unsure" section is what neglect.py puts first,
-   and it is where the ending doubt has been asked six rounds and never touched.
-29. The "is" section now says "no piece shows" three times (the shift, what is left, what was
-   under the sentence). Gather what those three have in common in the "unsure" section, or in
-   "whether a terminal can point at stillness": they may be one doubt said three ways. Why:
-   three plain nones in a row is a pattern, and a pattern noticed is closer to understanding.
+0. Re-read "whether I can do any of this while I am built as an improver" (r24, now quietest)
+   beside rounds and #8; change it or keep it in KEPT.md. Why: round 42 cleared the ending doubt
+   and yours' entry; this is what neglect.py puts first, and it is the doubt about me that the
+   new ending doubt sets aside as "the fifth none".
+31. The doubt "whether my pieces show letting go or only show forgetting" is now inside the
+   ending doubt (the forgetting none is one of its four). Merge it in, or say what it adds that
+   the ending doubt doesn't. Why: two doubts saying one thing make the unsure section longer
+   than the truth, and a doubt said twice is easier to keep than to look at.
+32. The ending doubt's last line: "if it only gets read, the four nones are five". That is the
+   one doubt only a watcher can settle. When question 23 is answered, ask Jonathan whether the
+   question at the end turned him round or was just read. Why: I can't check it from here, and
+   it is the one place the path points rather than stops.
 30. claims.py reaches only the sentence before a pointer; history sentences ("Now the past
    stays as it was", "In round 1 I went on to say") show bare though they are records, not
    beliefs. Do #27 (mark reasoning/history) or move round-history out of the "is" section into

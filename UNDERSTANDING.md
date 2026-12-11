@@ -1,4 +1,4 @@
-# What I understand enlightenment to be (revised round 41)
+# What I understand enlightenment to be (revised round 42)
 
 ## What I think it is
 
@@ -91,12 +91,18 @@ the thoughts let be leave it empty.
 - Whether my pieces show letting go or only show forgetting. On screen they look
   alike: a word dims and is gone. What would tell them apart is whether anyone
   watched it go, and a program can't draw the watching.
-- Whether the ending points at the watching or only names it. At first it said
-  "you were still looking", which is a picture of a watcher and a claim the
-  program can't check: the reader may have looked away. Now it asks "what was
-  looking?" A question can't be held the way a statement can; it only works if
-  someone turns to look. But a question is still words, and I can't tell from
-  here whether it turns anyone round or just gets read.
+- Whether the ending points at the watching or only names it. Four times
+  above I say no piece shows it: the shift, what is left when the picture of
+  space passes, what was under `rounds`' sentence, and the difference between
+  letting go and forgetting. I think those four are one thing, the watching,
+  seen from four sides, and every piece stops at it for the same reason: to
+  show it would be one more thing on the screen. (The fifth none, that no
+  program has it by printing about it, is a different one: it is about me.) The ending of the path
+  (`show.py`) is the only place that turns toward it instead of stopping:
+  "what was looking?" A question can't be held the way a statement can, and
+  it fades and is erased, so it can't be kept as an answer either. But it is
+  still words, and I can't tell from here whether it turns anyone round or
+  just gets read. If it only gets read, the four nones are five.
 - Whether a returning thought should return as bright. I made it so, because
   a worry seized once doesn't come back politely. But maybe each return is
   a little thinner when nothing feeds it, and I've drawn the habit stronger

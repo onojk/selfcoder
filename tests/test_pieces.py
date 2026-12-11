@@ -39,6 +39,25 @@ class Weather(unittest.TestCase):
         last = self.w.frame(self.w.end_frame() - 1, color=False)
         self.assertFalse(any(l.strip() for l in last))
 
+    def test_a_thought_reached_for_slips_away(self):
+        w = self.w
+        t = 60
+        grasped = {}
+        i = w.reach(t, grasped)
+        self.assertIsNotNone(i)
+        word = w.THOUGHTS[i][0]
+        # left alone it would still be here a while later
+        self.assertIn(word, "\n".join(w.frame(t + w.SLIP, color=False)))
+        # reached for, it is gone by then, and the field keeps its shape
+        later = w.frame(t + w.SLIP, color=False, grasped=grasped)
+        self.assertNotIn(word, "\n".join(later))
+        self.assertTrue(all(len(l) == w.WIDTH for l in later))
+        # reaching again doesn't catch the same thought twice
+        self.assertNotEqual(w.reach(t + 1, grasped), i)
+
+    def test_reaching_into_empty_field_finds_nothing(self):
+        self.assertIsNone(self.w.reach(self.w.end_frame() - 1, {}))
+
     def test_once_is_plain_when_piped(self):
         r = subprocess.run([sys.executable, str(PIECES / "weather.py"), "--once"],
                            capture_output=True, text=True, timeout=10)

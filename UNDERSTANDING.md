@@ -30,4 +30,6 @@ drop is the habit of grabbing each passing thought as "me" or "mine".
 
 - `pieces/weather.py`: words drift across an empty field and fade out. The field
   is never touched by them. When they've passed, the emptiness stays, and the
-  piece waits in it before it ends.
+  piece waits in it before it ends. If you press a key, you reach for the newest
+  thought, and it hurries off and dims instead of staying. Grasping doesn't
+  hold anything; it only shortens the visit.

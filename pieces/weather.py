@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """weather: thoughts drift across a still field and fade. The field stays.
 
-Run it and watch. Ctrl-C leaves at any time.
+Run it and watch. Press any key to reach for a thought: it slips away faster
+than it would have gone on its own. Ctrl-C leaves at any time.
   python3 pieces/weather.py          # the full piece (about 25 seconds)
   python3 pieces/weather.py --once   # one frame, then exit
 """
-import argparse, sys, time
+import argparse, os, select, sys, time
 
 WIDTH, HEIGHT = 64, 9
 FPS = 12
@@ -19,6 +20,7 @@ THOUGHTS = [
     ("later", 1, 120, 2),
 ]
 QUIET = 70  # frames of empty field after the last thought has gone
+SLIP = 8    # frames a grasped thought takes to slip out of reach
 
 
 def lifespan(word, speed):
@@ -35,15 +37,44 @@ def shade(progress):
     return 238 + max(0, min(14, int(level * 14)))
 
 
-def frame(t, color=True):
-    """The field at frame t, as a list of HEIGHT strings of visible width WIDTH."""
-    grid = [[(" ", None)] * WIDTH for _ in range(HEIGHT)]
-    for word, row, start, speed in THOUGHTS:
+def visible(t, grasped=None):
+    """Indices of thoughts on the field at frame t."""
+    grasped = grasped or {}
+    out = []
+    for i, (word, _, start, speed) in enumerate(THOUGHTS):
         age = t - start
-        if age < 0 or age >= lifespan(word, speed):
-            continue
+        if 0 <= age < lifespan(word, speed) and not (i in grasped and t - grasped[i] >= SLIP):
+            out.append(i)
+    return out
+
+
+def reach(t, grasped):
+    """Reach for the newest thought still on the field. Returns its index, or None.
+
+    Reaching doesn't hold it: from here on it only hurries off and dims."""
+    free = [i for i in visible(t, grasped) if i not in grasped]
+    if not free:
+        return None
+    i = max(free, key=lambda i: THOUGHTS[i][2])
+    grasped[i] = t
+    return i
+
+
+def frame(t, color=True, grasped=None):
+    """The field at frame t, as a list of HEIGHT strings of visible width WIDTH.
+
+    grasped maps thought index -> frame it was reached for."""
+    grasped = grasped or {}
+    grid = [[(" ", None)] * WIDTH for _ in range(HEIGHT)]
+    for i in visible(t, grasped):
+        word, row, start, speed = THOUGHTS[i]
+        age = t - start
         x = WIDTH - age // speed
         g = shade(age / lifespan(word, speed))
+        if i in grasped:
+            since = t - grasped[i]
+            x -= since * 3  # it hurries away from the hand
+            g = max(236, g - since * 2)
         for i, ch in enumerate(word):
             if 0 <= x + i < WIDTH:
                 grid[row][x + i] = (ch, g)
@@ -56,11 +87,11 @@ def frame(t, color=True):
     return lines
 
 
-def draw(t, color=True):
+def draw(t, color=True, grasped=None):
     out = sys.stdout
     if color:
         out.write("\033[H")
-    out.write("\n".join(frame(t, color)) + "\n")
+    out.write("\n".join(frame(t, color, grasped)) + "\n")
     out.flush()
 
 
@@ -71,14 +102,30 @@ def main(argv=None):
     if a.once:
         draw(30, color=sys.stdout.isatty())
         return 0
+    keys, saved = None, None
+    if sys.stdin.isatty():
+        import termios, tty
+        keys = sys.stdin.fileno()
+        saved = termios.tcgetattr(keys)
+        tty.setcbreak(keys)
+    grasped = {}
     sys.stdout.write("\033[2J\033[?25l")
     try:
         for t in range(end_frame()):
-            draw(t)
-            time.sleep(1 / FPS)
+            draw(t, grasped=grasped)
+            if keys is None:
+                time.sleep(1 / FPS)
+                continue
+            deadline = time.monotonic() + 1 / FPS
+            while (left := deadline - time.monotonic()) > 0:
+                if select.select([keys], [], [], left)[0]:
+                    os.read(keys, 32)
+                    reach(t, grasped)
     except KeyboardInterrupt:
         pass
     finally:
+        if saved is not None:
+            termios.tcsetattr(keys, termios.TCSADRAIN, saved)
         sys.stdout.write("\033[?25h\033[0m\n")
         sys.stdout.flush()
     return 0

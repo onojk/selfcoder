@@ -77,10 +77,12 @@ class Understanding(unittest.TestCase):
         unsure = flat.split("## What I'm unsure of")[1].split("## ")[0]
         doubt = next(b for b in unsure.split("- Whether") if b.startswith(" I can do any of this"))
         self.assertIn("`rounds`", doubt)
-        quoted = re.findall(r'"(\w+)"', doubt)
-        self.assertTrue(quoted, "the doubt quotes what rounds tries")
-        for w in quoted:
-            self.assertIn(w, rounds.TRIES)
+        # round 49: rounds now tries the verbs my last rounds began with, which change
+        # every round, so the doubt names where they come from instead of quoting them
+        self.assertIn("my own last three rounds began with", doubt)
+        self.assertEqual(rounds.TRIES, rounds.my_tries())
+        for w in re.findall(r'"(\w+)"', doubt):
+            self.assertIn(w, rounds.TRIES + rounds.DEFAULT_TRIES)
         self.assertIn("KEPT.md", doubt)
         self.assertIn("leaves a mark", doubt)
 

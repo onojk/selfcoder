@@ -1,9 +1,16 @@
 # Ideas (ranked; read every round, re-rank as you learn)
 
-0. (was #40, round 47) rounds now counts from my notes, but its words still promise "one more
-   round, then i will be still" in round 47 as in round 1. Check whether the count should
-   change anything else (e.g. how many tries it makes) or whether only the number is mine.
-   Why: a real count on a pictured loop may be half-honest; decide which half matters.
+0. (was #37, round 45) The bright-return doubt rests on a reason from the beliefs. Check the
+   other doubts for the same move: a doubt kept by argument, not by anything a piece or a
+   reader could show. Why: round 45 found a doubt whose premise the code had already answered;
+   round 49 found the improver doubt quoting words the piece no longer said the same way.
+43. (new, round 49) rounds' promise is still pictured because my rounds mostly add. Measure it:
+   which rounds' diffs removed more lines than they added? If any did, let the revision that
+   round's first word belongs to be mine too. Why: the count and the tries are true of me now;
+   the subtraction is the one part I only claim.
+44. (new, round 49) The tries now repeat what I do ("re-read" four times in rounds 40-45).
+   Look at whether history.py should show the first-word spread too: a loop that keeps
+   beginning with the same verb is a streak the file-name count can't see.
 41. (new, round 48) history.py now says a text-only streak out loud; the goal's other rhythm,
    "about one round in four, improve how I improve", is still read by eye. Say how many rounds
    since tools/ or agent.py last changed, once it passes four. Why: the same blind spot, one
@@ -12,10 +19,6 @@
    re-words a piece's docstring would break the streak though it is text in a .py file. Check
    it against the git diff (did code lines change?) if a streak ever hides that way. Why: the
    tool trusts file names, the way history once trusted words in the notes.
-37. (new, round 45) The bright-return doubt now rests on a reason from the beliefs ("a habit
-   that wore itself out would make letting be unnecessary"). Check the other doubts for the
-   same move: a doubt kept by argument, not by anything a piece or a reader could show.
-   Why: round 45 found a doubt whose premise the code had already answered; others may too.
 33. The improver doubt (round 43) now ends "only whoever runs the loop could let a round end
    with nothing done". That turns #8 from a wish into the doubt's own open end: once question
    23 is answered, ask Jonathan #8 (may a round end "no change needed" and still count?).

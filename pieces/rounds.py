@@ -6,7 +6,8 @@ and each round's improvement is to take a little of the promise away, until ther
 is nothing left to improve. The loop still turns: it tries a word, and takes it back.
 Then even the counting goes. The count is mine: it starts at the round after the
 last one written in NOTES.md (or at 1 if there are no notes), so the loop on the
-screen is the loop that made it, still going. Ctrl-C leaves at any time.
+screen is the loop that made it, still going. The words it tries on the empty
+line are mine too: the verbs my last three rounds began with. Ctrl-C leaves at any time.
   python3 pieces/rounds.py          # the full piece (about 40 seconds)
   python3 pieces/rounds.py --once   # one frame, then exit
 """
@@ -29,7 +30,9 @@ REVISIONS = [
 ]
 # The empty line can't be improved, but a loop asked for one change a round has
 # nothing else to give: it tries a word, sees it is worse, and takes it back.
-TRIES = ["more", "better", "again"]
+# The words are mine: the verbs my own last rounds began with in NOTES.md
+# ("re-read", "made"...). These stand in only when the notes have too few.
+DEFAULT_TRIES = ["more", "better", "again"]
 LABEL_FADE = [240, 238, 237, 236, 235, 234]
 FADE_STEP = 4   # frames per step of the label's fade
 QUIET = 60      # frames of empty screen at the end
@@ -48,7 +51,22 @@ def first_round(path=NOTES):
     return max(ns) + 1 if ns else 1
 
 
+def my_tries(path=NOTES, n=3):
+    """The first words of my last n rounds in the notes, oldest first, the verbs I
+    really tried: only plain lowercase words ("re-read", "made"); a round that began
+    with a file name or a quote is skipped. DEFAULT_TRIES if fewer than n are found."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            lines = re.findall(r"^- round (\d+): (\S+)", f.read(), re.M)
+    except OSError:
+        return list(DEFAULT_TRIES)
+    words = [w for _, w in sorted(lines, key=lambda x: int(x[0]))
+             if re.fullmatch(r"[a-z]+(-[a-z]+)*", w)]
+    return words[-n:] if len(words) >= n else list(DEFAULT_TRIES)
+
+
 START = first_round()
+TRIES = my_tries()
 
 
 def rounds():

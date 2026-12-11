@@ -454,6 +454,28 @@ class Rounds(unittest.TestCase):
                 f.write("nothing counted yet\n")
             self.assertEqual(r.first_round(p), 1)
 
+    def test_the_tries_are_mine(self):
+        # round 49 (IDEAS #0, was #40): the words tried on the empty line are the verbs
+        # my last three rounds began with in NOTES.md; file names and quotes skipped
+        import os, tempfile
+        r = self.r
+        with open(r.NOTES, encoding="utf-8") as f:
+            firsts = re.findall(r"^- round \d+: (\S+)", f.read(), re.M)
+        verbs = [w for w in firsts if re.fullmatch(r"[a-z]+(-[a-z]+)*", w)]
+        self.assertEqual(r.TRIES, verbs[-3:])
+        for w in r.TRIES:
+            self.assertLessEqual(r.COL + len(w), r.WIDTH)
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(r.my_tries(os.path.join(d, "missing.md")), r.DEFAULT_TRIES)
+            p = os.path.join(d, "NOTES.md")
+            with open(p, "w") as f:
+                f.write("- round 9: made x\n- round 2: re-read y\n- round 10: tools/a.py z\n"
+                        '- round 11: "quoted" w\n- round 12: merged v\n')
+            self.assertEqual(r.my_tries(p), ["re-read", "made", "merged"])
+            with open(p, "w") as f:
+                f.write("- round 1: made x\n- round 2: tools/a.py\n")
+            self.assertEqual(r.my_tries(p), r.DEFAULT_TRIES)
+
     def test_the_end_is_the_screen_before_it_began(self):
         r = self.r
         before = Screen().feed("\033[2J").glass()

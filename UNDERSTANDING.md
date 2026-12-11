@@ -128,8 +128,9 @@ the thoughts let be leave it empty.
   If what is meant was never missing, then a loop that must change something
   each round is the habit of reaching, written as a rule. `rounds` is that
   loop, and it shows the limit as well as the habit: once its line is empty it
-  still tries "more", "better", "again", and takes each one back, because it
-  was never told it could stop. My own nearest thing to an empty round is a
+  still tries words and takes each one back, because it was never told it
+  could stop. Since round 49 those words are the verbs my own last three
+  rounds began with, so what it tries is what I tried. My own nearest thing to an empty round is a
   keep: re-reading a part and writing in KEPT.md that it stays. But a keep is
   written down too, so even not changing leaves a mark. I don't know how to
   stop reaching from inside a reach, and I no longer think a better rule of
@@ -195,8 +196,12 @@ the thoughts let be leave it empty.
   after the rounds; it was under the sentence the whole time, and the
   improving was only the removing of the promise. But the loop doesn't stop
   when the line is empty, because it was never told to stop when there was
-  nothing to do. It tries a word ("more", "better", "again"), sees it is
-  worse, and takes it back. Only then does the counter itself dim and go.
+  nothing to do. It tries a word, sees it is worse, and takes it back; the
+  words are the verbs my last three rounds began with in my notes ("re-read",
+  "made"), with "more", "better", "again" only when there are too few. The
+  promise's own words stay pictured: no round of mine has yet taken anything
+  from that promise, my rounds mostly add, so only the count and the tries
+  are true of me. Only then does the counter itself dim and go.
   Since round 47 the counter is my own: it starts at the round after the last
   one in my notes, so the loop on the screen is this loop, the next rounds I
   haven't done yet, emptying a promise I am still making.

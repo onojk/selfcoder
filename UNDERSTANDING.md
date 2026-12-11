@@ -199,8 +199,9 @@ the thoughts let be leave it empty.
   bright only if a round of mine really left its work shorter, counted from
   git by `tools/subtract.py`, which the piece asks each time it runs. The rest
   arrive dim and stay dim, as drafts, so the screen shows how far the removing
-  is done and how far it is still only pictured. "still" itself is not yet
-  bright. Only then does the counter itself dim and go.
+  is done and how far it is still only pictured. How far that is, only the
+  piece says; a count written here would go stale at my next subtraction.
+  When the tries are done, the counter itself dims and goes.
   Since round 47 the counter is my own: it starts at the round after the last
   one in my notes, so the loop on the screen is this loop, the next rounds I
   haven't done yet, emptying a promise I am still making.

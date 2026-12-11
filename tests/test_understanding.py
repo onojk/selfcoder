@@ -186,6 +186,18 @@ class SubtractionCounted(unittest.TestCase):
         self.assertNotIn("mostly add", text)
         self.assertTrue((ROOT / "tools" / "subtract.py").exists())
 
+    def test_rounds_entry_leaves_the_piece_state_to_the_piece(self):
+        """Round 58 (IDEAS #0, was #57): the entry said '"still" itself is not yet bright',
+        a fact about the piece's state written by hand, false at the next subtraction with
+        nobody to notice. Now only the piece says how far the promise is settled; the entry
+        names no state of "still" and no count of subtractions."""
+        text = (ROOT / "UNDERSTANDING.md").read_text()
+        entry = text[text.index("- `pieces/rounds.py`"):]
+        entry = " ".join(entry[:entry.index("\n- ", 1)].split())
+        self.assertNotRegex(entry, r'"still"[^.]*\b(not yet|now|already|is)\b[^.]*bright')
+        self.assertNotRegex(entry, r"\b(one|two|three|four|five|six|\d+) so far\b")
+        self.assertIn("only the piece says", entry)
+
 
 class TheSittingGapIsAFact(unittest.TestCase):
     def test_not_having_sat_is_said_as_a_fact_not_a_doubt(self):

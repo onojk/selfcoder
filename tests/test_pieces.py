@@ -123,18 +123,37 @@ class Yours(unittest.TestCase):
         y = self.y
         f = y.Field()
         f.col = y.WIDTH // 3  # mid-line, so no letter drifts off the edge
-        for ch in "mine ":
+        for ch in "rain ":
             f.key(ch, 0)
         self.assertEqual(y.loosen(0), 0)
-        self.assertIn("mine", "\n".join(f.frame(y.RISE, color=False)))  # still a word
+        self.assertIn("rain", "\n".join(f.frame(y.RISE, color=False)))  # still a word
         top = (y.HEIGHT - 2) * y.RISE  # the last age at which it is still visible (row 0)
         self.assertGreater(y.loosen(top), 0)
         lines = f.frame(top, color=False)
-        self.assertNotIn("mine", "\n".join(lines))  # no longer a word...
-        self.assertEqual(lines[0].replace(" ", ""), "mine")  # ...only its letters, apart
+        self.assertNotIn("rain", "\n".join(lines))  # no longer a word...
+        self.assertEqual(lines[0].replace(" ", ""), "rain")  # ...only its letters, apart
         self.assertTrue(all(len(l) == y.WIDTH for l in lines))
         self.assertEqual([y.loosen(a) for a in range(y.lifespan())],
                          sorted(y.loosen(a) for a in range(y.lifespan())))  # it never closes back up
+
+    def test_the_claim_of_an_owner_comes_apart_first(self):
+        y = self.y
+        f = y.Field()
+        f.col = y.WIDTH // 3
+        for ch in "mine rain ":
+            f.key(ch, 0)
+        self.assertIn("mine", "\n".join(f.frame(y.RISE, color=False)))  # it leaves the line whole
+        early = 3 * y.RISE  # a few rows up, well below halfway
+        self.assertGreater(y.loosen(early, "mine"), 0)
+        self.assertEqual(y.loosen(early, "rain"), 0)
+        text = "\n".join(f.frame(early, color=False))
+        self.assertIn("rain", text)     # an ordinary word is still a word here...
+        self.assertNotIn("mine", text)  # ...but the claim is already only letters
+        for w in ("I", "me", "My", "mine,"):
+            self.assertGreater(y.loosen(early, w), 0)
+        # it is not taken sooner, only seen through sooner: same rise, same end
+        for a in range(y.lifespan()):
+            self.assertGreaterEqual(y.loosen(a, "mine"), y.loosen(a, "rain"))
 
     def test_once_is_plain_when_piped(self):
         r = subprocess.run([sys.executable, str(PIECES / "yours.py"), "--once"],

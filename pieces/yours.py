@@ -4,7 +4,8 @@
 Type. Each word you finish (space or Enter) lets go of the line and drifts up
 and away. A word you stop typing halfway doesn't wait for you either: after a
 moment it leaves on its own. As they rise, words come apart into letters
-that no longer say anything. The typing is weather too. Esc or Ctrl-C leaves;
+that no longer say anything; the words that claim an owner (i, me, mine)
+come apart first. The typing is weather too. Esc or Ctrl-C leaves;
 so does a long stillness once the field is empty.
   python3 pieces/yours.py          # type into it
   python3 pieces/yours.py --once   # one frame of a typed line leaving, then exit
@@ -18,6 +19,8 @@ HOLD = 36     # frames an untouched, unfinished word waits before it leaves anyw
 QUIET = 120   # frames of empty, untouched field after which the piece ends
 PROMPT = "> "
 # what the piece types for itself when nobody is there (frame, keys)
+# words that claim someone is doing the typing: they leave like the rest, only sooner apart
+SELF = {"i", "i'm", "im", "me", "my", "mine", "myself"}
 SCRIPT = [(0, "this "), (14, "is "), (24, "mine "), (40, "i am "), (56, "the one typing")]
 
 
@@ -25,12 +28,15 @@ def lifespan():
     return HEIGHT * RISE  # frames from leaving the line to being gone
 
 
-def loosen(age):
+def loosen(age, word=""):
     """Spaces between a released word's letters: none at first, then more as it rises.
 
     Near the line it is still a word, still yours. Higher up the letters drift
-    apart, and before it is gone it is only marks, no longer saying anything."""
-    return max(0, (age - lifespan() // 2) // RISE)
+    apart, and before it is gone it is only marks, no longer saying anything.
+    A word that names an owner ("i", "mine") holds together least: it comes
+    apart one row off the line, as if the claim were the thinnest part."""
+    start = RISE if word.lower().strip(".,!?") in SELF else lifespan() // 2
+    return max(0, (age - start) // RISE)
 
 
 class Field:
@@ -83,7 +89,7 @@ class Field:
                 continue
             x = col - age // (RISE * 2)  # it drifts a little as it rises
             g = 250 - int(age / lifespan() * 14)  # and dims toward the dark
-            gap = loosen(age)  # high up, it comes apart into letters
+            gap = loosen(age, word)  # high up, it comes apart into letters
             for i, ch in enumerate(word):
                 cx = x + i * (1 + gap)
                 if 0 <= cx < WIDTH:

@@ -46,6 +46,10 @@ drop is the habit of grabbing each passing thought as "me" or "mine".
 - `pieces/yours.py`: the reader's own typing is the weather. Each finished word
   lets go of the line and rises away; a word you stop halfway leaves on its own
   after a moment. As a word rises its letters drift apart, so before it is gone
-  it has stopped meaning anything: what was "mine" is just marks. Even "i am
-  the one typing" goes. What stays is the empty line
+  it has stopped meaning anything: what was "mine" is just marks. The words
+  that claim an owner ("i", "me", "mine") come apart soonest, one row off the
+  line. That is my guess at what "meaning leaves first" says about the one who
+  thinks: the sense of a typer is made of the same stuff as what is typed, and
+  it is the thinnest part, not the deepest. I'm unsure of this; it could be a
+  clever picture rather than something seen. Even "i am the one typing" goes. What stays is the empty line
   and the prompt, which was never anything you wrote.

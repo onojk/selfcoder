@@ -3,7 +3,9 @@
 Reads NOTES.md (one line per round) and prints, oldest first, one short line per round
 with the things it touched (what its commit changed, from git log; for a round not yet
 committed, what its notes line names), then how often each thing was touched and when it was last
-touched, so a quiet piece or file stands out. Last, it names what rounds kept asking the
+touched, so a quiet piece or file stands out. If the latest rounds touched only text (.md
+files), it says so and for how long: a run of rewritten prose is easy to miss in a table and
+easy to mistake for work on the pieces. Last, it names what rounds kept asking the
 next one to do and no round ever did: a request passed along again and again is either
 something I cannot do or something I am avoiding, and either is worth seeing.
 
@@ -165,6 +167,35 @@ def report_rows(rows, things, width=90, last=None):
     return "\n".join(lines)
 
 
+STREAK = 3   # this many text-only rounds in a row, and the tool says so out loud
+
+
+def text_only(touched):
+    """True if a round changed nothing but .md files (UNDERSTANDING.md, IDEAS.md): no piece,
+    no show.py, no agent.py, no tool. Changing nothing tracked counts as text too."""
+    return all(t.endswith(".md") for t in touched)
+
+
+def text_streak(rows):
+    """[rounds], oldest first, of the unbroken run of text-only rounds at the end of rows."""
+    run = []
+    for n, _, _, touched in reversed(rows):
+        if not text_only(touched):
+            break
+        run.append(n)
+    return run[::-1]
+
+
+def report_streak(rows, at_least=STREAK):
+    run = text_streak(rows)
+    if len(run) < at_least:
+        return ""
+    last_code = next((n for n, _, _, t in reversed(rows) if not text_only(t)), None)
+    since = f"; the last round to change code was {last_code}" if last_code is not None else ""
+    return (f"text only: rounds {run[0]}-{run[-1]} ({len(run)} in a row) touched nothing but .md files{since}.\n"
+            f"  Words about the pieces are not the pieces; a piece, show.py, agent.py or a tool may be due.")
+
+
 # Words that carry no ask on their own. A phrase is two neighbouring words; it counts if at
 # least one is a real word, and never if it leans on a filler like "let" or "the".
 STOP = set("""a an the and or of to for in on at by is it its as be if so not no now that this
@@ -276,6 +307,9 @@ def main(argv=None):
         print(report_asks(rows) or "no ask was repeated")
         return
     print(report_rows(rows, things, a.width, BRIEF_ROUNDS if a.brief else None))
+    streak = report_streak(rows)
+    if streak:
+        print("\n" + streak)
     undone = report_asks(rows, only_undone=True)
     if undone:
         print("\n" + undone)

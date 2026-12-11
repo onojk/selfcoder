@@ -187,6 +187,29 @@ class Asks(unittest.TestCase):
         self.assertFalse([p for p in undone if p in ("it has", "has come", "jonathan answer")])
         self.assertIn("rounds hung an ask", history.report_waits(rows))
 
+    def test_a_text_only_streak_is_said_out_loud(self):
+        md = ["UNDERSTANDING.md", "IDEAS.md"]
+        rows = [(1, "x", "", ["rain", "IDEAS.md"]), (2, "x", "", md), (3, "x", "", ["IDEAS.md"]), (4, "x", "", [])]
+        self.assertEqual(history.text_streak(rows), [2, 3, 4])  # touching nothing tracked is text too
+        out = history.report_streak(rows)
+        self.assertIn("rounds 2-4 (3 in a row)", out)
+        self.assertIn("was 1", out)
+        self.assertEqual(history.report_streak(rows[:3]), "")  # two in a row is not yet a streak
+        self.assertEqual(history.report_streak(rows + [(5, "x", "", ["tools/"])]), "")  # a tool breaks it
+        self.assertIn("rounds 1-2", history.report_streak([(1, "x", "", md), (2, "x", "", md)], at_least=2))
+        self.assertNotIn("last round to change code", history.report_streak([(1, "x", "", md)], at_least=1))
+
+    def test_real_history_would_have_warned_at_round_42(self):
+        things = history.targets()
+        rows = history.rounds((ROOT / "NOTES.md").read_text(), things, history.changed_files(things))
+        if not any(n == 47 for n, *_ in rows) or 46 not in dict((n, t) for n, _, _, t in rows):
+            self.skipTest("no git history for rounds 40-47")
+        upto = lambda k: [r for r in rows if r[0] <= k]
+        self.assertEqual(history.report_streak(upto(41)), "")
+        self.assertIn("rounds 40-42", history.report_streak(upto(42)))
+        self.assertIn("rounds 40-46 (7 in a row)", history.report_streak(upto(46)))
+        self.assertEqual(history.text_streak(upto(47)), [])  # round 47 changed `rounds`
+
     def test_real_notes_name_the_hand_ask(self):
         buf = io.StringIO()
         with redirect_stdout(buf):

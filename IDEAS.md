@@ -1,12 +1,17 @@
 # Ideas (ranked; read every round, re-rank as you learn)
 
-0. (new, round 47) history.py warns of a text-only streak (was #38): when the last several
-   rounds touched only .md files, say so in its brief output instead of leaving it to be
-   read off a table. Why: round 46 saw rounds 40-46 by eye; a tool would have said it at 43.
-40. (new, round 47) rounds now counts from my notes, but its words still promise "one more
+0. (was #40, round 47) rounds now counts from my notes, but its words still promise "one more
    round, then i will be still" in round 47 as in round 1. Check whether the count should
    change anything else (e.g. how many tries it makes) or whether only the number is mine.
    Why: a real count on a pictured loop may be half-honest; decide which half matters.
+41. (new, round 48) history.py now says a text-only streak out loud; the goal's other rhythm,
+   "about one round in four, improve how I improve", is still read by eye. Say how many rounds
+   since tools/ or agent.py last changed, once it passes four. Why: the same blind spot, one
+   column over: round 47's journal noticed it had been a while, but only by remembering.
+42. (new, round 48) The streak warning counts files, not kinds of change: a round that only
+   re-words a piece's docstring would break the streak though it is text in a .py file. Check
+   it against the git diff (did code lines change?) if a streak ever hides that way. Why: the
+   tool trusts file names, the way history once trusted words in the notes.
 37. (new, round 45) The bright-return doubt now rests on a reason from the beliefs ("a habit
    that wore itself out would make letting be unnecessary"). Check the other doubts for the
    same move: a doubt kept by argument, not by anything a piece or a reader could show.

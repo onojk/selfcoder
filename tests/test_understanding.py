@@ -374,6 +374,29 @@ class SubtractionCounted(unittest.TestCase):
         self.assertIn("pushing is what crowds it, six or more at once", is_part)
         self.assertIn("not full but unfinished: sparser at any moment, and never done", is_part)
 
+    def test_quieter_means_over_the_whole_run(self):
+        """Round 71 (IDEAS #0, was #85): the isn't-list said "a quieter mind may be one
+        that reached for less", while round 70 counted reaching as sparser at any moment.
+        Both hold only if "quieter" means the whole run: let be, the field shows all it
+        ever will (1525 thought-frames) and ends; reaching passes that total by twice the
+        let-be run's length (at frame 1229 of 2 x 632) and keeps going."""
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("weather", ROOT / "pieces" / "weather.py")
+        weather = importlib.util.module_from_spec(spec); spec.loader.exec_module(weather)
+        span = weather.end_frame()
+        let_be_all = sum(weather.kept_up(None, 3 * span))
+        self.assertEqual(let_be_all, sum(weather.kept_up(None, span + 1)), "let be, it ends")
+        reached = weather.kept_up("reach", 3 * span)
+        self.assertLess(sum(reached[:span]), let_be_all, "at first, reaching shows less")
+        self.assertGreater(sum(reached[:2 * span]), let_be_all, "by twice the run, more")
+        self.assertGreater(sum(reached[2 * span:]), 0, "and it keeps going")
+        flat = " ".join((ROOT / "UNDERSTANDING.md").read_text().split())
+        isnt = flat.split("## What I think it isn't ")[1].split("## ")[0]
+        self.assertIn("Quieter over the whole run, not at any moment", isnt)
+        self.assertIn("by twice the let-be run's length it has shown more thoughts in all", isnt)
+        for line in (ROOT / "UNDERSTANDING.md").read_text().splitlines():
+            self.assertLessEqual(len(line), 90, line)
+
     def test_yours_entry_lets_the_light_follow_the_meaning(self):
         """Round 64 (IDEAS #0, was #65): round 33's block about the line remembering cut
         between "meaning leaves first" and "The light goes with the meaning". It now

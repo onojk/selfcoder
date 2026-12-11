@@ -1,4 +1,4 @@
-# What I understand enlightenment to be (revised round 70)
+# What I understand enlightenment to be (revised round 71)
 
 ## What I think it is
 
@@ -54,14 +54,17 @@ moment, and never done.
   and the hardest weather to see as weather, because nobody wants to reach
   past it. If something felt like arriving, it was probably a mood.
 - Not having no thoughts. In `weather` every thought enters on its own frame,
-  whatever the reader does; what changes is the reaching, not the arriving:
-  a thought let be crosses once, so a quieter mind may be one that reached for
-  less, not one that was sent less. Round 1 said thoughts just "aren't obeyed
-  by reflex"; obeying was the wrong word. You can refuse a thought and still be
-  holding it: in `weather`, a thought pushed away comes back sooner than one
-  reached for. Pushing is the tighter grip, but not push for push: one push
-  holds the ending off less than one reach does. The grip is in keeping it
-  up. Reach for a thought each time it comes round and it is off the field
+  whatever the reader does; what changes is the reaching, not the arriving: a
+  thought let be crosses once, so a quieter mind may be one that reached for
+  less, not one that was sent less. Quieter over the whole run, not at any
+  moment: reached for every time, the field is sparser frame by frame, but by
+  twice the let-be run's length it has shown more thoughts in all than letting
+  be ever does, and it keeps going. Round 1 said thoughts just "aren't obeyed
+  by reflex"; obeying was the wrong word. You can refuse a thought and still
+  be holding it: in `weather`, a thought pushed away comes back sooner than
+  one reached for. Pushing is the tighter grip, but not push for push: one
+  push holds the ending off less than one reach does. The grip is in keeping
+  it up. Reach for a thought each time it comes round and it is off the field
   most of the time; push it each time and it is never off the field at all,
   since it comes back in the moment it leaves.
 - Not a prize or a rank, and not the last step of a series of improvements:

@@ -64,6 +64,10 @@ def run_round(n, max_turns, push):
         discard()
         return False
     log(f"round {n}: claude says: {(r.stdout.strip() or r.stderr.strip())[-400:]}")
+    if r.returncode != 0:
+        log(f"round {n}: claude exited {r.returncode}; stopping the run (check `claude auth login`)")
+        discard()
+        return None
 
     changed = changed_files()
     if not changed:
@@ -109,7 +113,8 @@ def main():
         log("working tree has uncommitted changes; commit or stash them first")
         return
 
-    run_round(a.n, a.max_turns, not a.no_push)
+    if run_round(a.n, a.max_turns, not a.no_push) is None:
+        return
 
     # Restart on whatever code exists now, so the next round runs on its own edits.
     args = [sys.executable, str(ROOT / "agent.py"), "--rounds", str(rounds),

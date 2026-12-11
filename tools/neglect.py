@@ -9,6 +9,12 @@ the round in progress. Quietest first: what I wrote long ago and have not looked
 A part whose lines span rounds also shows its oldest line's round ("oldest r1"), so rewriting
 half a paragraph doesn't hide the half that has not been looked at.
 
+Keeping a part on purpose counts as looking at it. A re-read that changes nothing is
+recorded in KEPT.md, one line per keep: "- round N: <the part's opening words> — <why kept>".
+A kept part is dated by the newer of its last change and its last keep, and shows
+"(kept; changed rM)" so the keep is never mistaken for an edit. A mark whose words match no
+part any more (the part was rewritten or removed) is listed as stale, not silently dropped.
+
     python3 tools/neglect.py          # every part, quietest first
     python3 tools/neglect.py --brief  # the quietest few, for the prompt
 """
@@ -16,6 +22,8 @@ import argparse, pathlib, re, subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FILE = "UNDERSTANDING.md"
+KEPT = "KEPT.md"
+KEPT_LINE = re.compile(r"^- round (\d+):\s*(.+?)\s+—\s+(.+)$")
 ROUND_PREFIX = re.compile(r"^((?:round \d+:\s*)+)")
 BRIEF_PARTS = 6
 
@@ -77,9 +85,40 @@ def parts(lines, now=None):
     return out
 
 
+def parse_kept(text):
+    """[(round, opening words, why)] from KEPT.md; lines that aren't keeps are ignored."""
+    out = []
+    for line in (text or "").splitlines():
+        m = KEPT_LINE.match(line.strip())
+        if m:
+            out.append((int(m.group(1)), " ".join(m.group(2).split()), m.group(3).strip()))
+    return out
+
+
+def apply_kept(ps, kept):
+    """(parts, stale): each part gains a fifth field, the newest round it was kept in (or None),
+    when its text starts with a mark's words. stale: the marks that matched no part."""
+    out, used = [], set()
+    for p in ps:
+        text = " ".join(p[2].split())
+        k = None
+        for i, (r, words, _) in enumerate(kept):
+            if text.startswith(words):
+                used.add(i)
+                k = r if k is None else max(k, r)
+        out.append(tuple(p[:4]) + (k,))
+    return out, [m for i, m in enumerate(kept) if i not in used]
+
+
+def looked(p):
+    """The round a part was last looked at: changed or kept on purpose, whichever is newer."""
+    rounds = [r for r in (p[1], p[4] if len(p) > 4 else None) if r is not None]
+    return max(rounds) if rounds else None
+
+
 def quietest(ps):
-    """Oldest last-touched first; parts no round can be named for (None) go first of all."""
-    return sorted(ps, key=lambda p: -1 if p[1] is None else p[1])
+    """Oldest last-looked-at first; parts no round can be named for (None) go first of all."""
+    return sorted(ps, key=lambda p: -1 if looked(p) is None else looked(p))
 
 
 def blame(root=ROOT, timeout=20):
@@ -106,21 +145,27 @@ def shorten(s, width):
     return s if width <= 0 or len(s) <= width else s[: width - 1].rstrip() + "…"
 
 
-def report(ps, width=90, limit=None, latest=None):
+def report(ps, width=90, limit=None, latest=None, stale=()):
     """latest: the newest round of all, so 'ago' counts rounds the whole loop has run, not
-    just the rounds that touched this file."""
+    just the rounds that touched this file. stale: kept marks that matched no part."""
     if not ps:
         return "no parts found"
-    latest = max([p[1] for p in ps if p[1] is not None] + [latest or 0])
-    lines = [f"{FILE}, quietest parts first (last changed in round, rounds since):"]
-    for section, r, text, *rest in quietest(ps)[:limit]:
+    latest = max([looked(p) for p in ps if looked(p) is not None] + [latest or 0])
+    lines = [f"{FILE}, quietest parts first (last changed or kept in round, rounds since):"]
+    for p in quietest(ps)[:limit]:
+        section, changed, text = p[:3]
+        oldest = p[3] if len(p) > 3 else None
+        r = looked(p)
         when = f"r{r:>2} ({latest - r:>2} ago)" if r is not None else "r -  (unknown)"
-        oldest = rest[0] if rest else None
-        if r is not None and oldest is not None and oldest < r:
+        if changed is not None and oldest is not None and oldest < changed:
             text = f"(oldest r{oldest}) {text}"
+        if r is not None and r != changed:
+            text = f"(kept; changed r{changed if changed is not None else '?'}) {text}"
         sec = section.replace("What I think it is", "is").replace("What I think it isn't", "isn't") \
                      .replace("What I'm unsure of", "unsure").replace("How the pieces try to show it", "pieces")
         lines.append(f"  {when}  [{shorten(sec, 10)}] {shorten(text, width)}")
+    for r, words, _ in stale:
+        lines.append(f"  stale keep (r{r}) matches no part now: {shorten(words, width)}")
     return "\n".join(lines)
 
 
@@ -135,7 +180,9 @@ def main(argv=None):
         return
     latest = latest_round()
     ps = parts(parse_blame(text), None if latest is None else latest + 1)
-    print(report(ps, 60 if a.brief else a.width, BRIEF_PARTS if a.brief else None, latest))
+    kept_file = ROOT / KEPT
+    ps, stale = apply_kept(ps, parse_kept(kept_file.read_text() if kept_file.exists() else ""))
+    print(report(ps, 60 if a.brief else a.width, BRIEF_PARTS if a.brief else None, latest, stale))
 
 
 if __name__ == "__main__":

@@ -3,14 +3,12 @@
 1. When Jonathan answers question-0023 (does the dim settle in yours show, watched by hand?),
    act on it: tune or leave the 240->236 settle, and say so. Why: "by hand" was asked twelve
    times and never done; eyes are the one thing I must borrow, so his answer is the watching.
-2. A way to keep a part on purpose: a re-read that changes nothing should still count as
-   looked at, or neglect.py will nag forever about lines I chose to keep (the first "is"
-   paragraph's opening sentence and "I have not sat" now show "oldest r1", deliberately).
-   Why: honest keeping must not have to pretend to be revising.
-3. Revise the round-5 and round-12 parts next ("I am the space is itself a thought", "whether
-   space is the right picture", "not forgetting"): the "is" section now opens by distrusting
-   space, so the round-5 paragraph may just repeat it. Why: they are now the quietest, and
-   one may be redundant after this round.
+2. tools/: a check that every claim in UNDERSTANDING.md's "isn't" list names a piece that
+   shows it (or says plainly that none does). Why: round 30 found one untested claim by
+   reading; a tool would find the next one.
+3. Re-read the now-quietest parts: yours' entry (oldest r6) and "whether the ending points at
+   the watching" (r14); change or keep each in KEPT.md. Why: round 31 kept the r5/r12 parts,
+   so these are what neglect.py now puts first.
 4. Watch whether weather's returning thoughts are felt or only coded: a reader who presses
    a key once sees a word come back four seconds later; ask Jonathan (after question 23 is
    answered) whether the return read as "it came back because I reached" or as a glitch.
@@ -44,11 +42,19 @@
    do what; the docstring does, and a reader never sees it. Find a way the field itself could
    hint, or decide not knowing is right (you discover pushing by doing it). Why: a gesture
    nobody finds is a claim nobody tests.
-14. tools/: a check that every claim in UNDERSTANDING.md's "isn't" list names a piece that
-   shows it (or says plainly that none does). Why: round 30 found one untested claim by
-   reading; a tool would find the next one.
+14. A keep can become a stamp: re-keeping the same part round after round with the same
+   reason would make neglect.py quiet without anyone looking. Have neglect.py flag a part kept
+   twice with no change in between, or require a different reason. Why: the mark exists to
+   record looking, and it is just as easy to fake as an edit.
+15. KEPT.md reasons are a record of what I decided not to change and why; history.py or a new
+   --kept view could read them aloud in the prompt next to the quiet parts. Why: a reason to
+   keep is a small piece of understanding, and it is currently filed out of sight.
 
 ## Done
+- ~~A way to keep a part on purpose~~ (round 31): KEPT.md, one line per keep ("- round N:
+  <opening words> — <why>"); neglect.py dates a part by the newer of change and keep, shows
+  "(kept; changed rM)", and lists marks that match no part as stale. Used at once: the two
+  round-5 and two round-12 parts re-read and kept, each with its reason.
 - ~~A piece shows that refusing is still holding~~ (round 30): weather's Backspace pushes a
   thought back the way it came; it re-enters from that edge at once (SLIP frames), sooner
   than a reached one (RETURN). UNDERSTANDING.md's "isn't" line now points at it.

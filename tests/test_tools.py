@@ -263,6 +263,53 @@ class Neglect(unittest.TestCase):
         self.assertIn("A new doubt", lines[-1])
         self.assertEqual(len(neglect.report(ps, limit=2).splitlines()), 3)
 
+    KEPT = "\n".join([
+        "# Kept on purpose", "a line that is not a keep",
+        "- round 12: An old doubt — re-read, still true",
+        "- round 15: An old   doubt still — kept again later",
+        "- round 9: A paragraph since rewritten — was kept, then changed",
+    ])
+
+    def test_parse_kept_reads_only_keep_lines(self):
+        kept = neglect.parse_kept(self.KEPT)
+        self.assertEqual([k[:2] for k in kept], [
+            (12, "An old doubt"), (15, "An old doubt still"), (9, "A paragraph since rewritten")])
+        self.assertEqual(kept[0][2], "re-read, still true")
+        self.assertEqual(neglect.parse_kept(None), [])
+
+    def test_a_keep_counts_as_looking_but_not_as_changing(self):
+        ps, stale = neglect.apply_kept(neglect.parts(neglect.parse_blame(BLAME)),
+                                       neglect.parse_kept(self.KEPT))
+        doubt = [p for p in ps if p[2].startswith("An old doubt")][0]
+        self.assertEqual(doubt[1], 1, "the change round stays honest")
+        self.assertEqual(doubt[4], 15, "the newest keep wins")
+        self.assertEqual(neglect.looked(doubt), 15)
+        self.assertIsNone([p for p in ps if p[2].startswith("A new doubt")][0][4])
+        self.assertEqual([s[1] for s in stale], ["A paragraph since rewritten"])
+
+    def test_report_moves_kept_parts_back_and_says_so(self):
+        ps, stale = neglect.apply_kept(neglect.parts(neglect.parse_blame(BLAME)),
+                                       neglect.parse_kept(self.KEPT))
+        lines = neglect.report(ps, latest=20, stale=stale).splitlines()
+        doubt = [l for l in lines if "An old doubt" in l][0]
+        self.assertIn("r15 ( 5 ago)", doubt)
+        self.assertIn("(kept; changed r1)", doubt, "a keep must never look like an edit")
+        self.assertNotIn("kept", [l for l in lines if "Old paragraph" in l][0])
+        self.assertLess(lines.index([l for l in lines if "Old paragraph" in l][0]), lines.index(doubt),
+                        "kept in 15 is less quiet than changed in 7")
+        self.assertIn("stale keep (r9)", lines[-1])
+
+    def test_real_kept_marks_all_match(self):
+        text = neglect.blame()
+        if text is None:
+            self.skipTest("no git")
+        kept_file = ROOT / neglect.KEPT
+        if not kept_file.exists():
+            self.skipTest("no KEPT.md")
+        _, stale = neglect.apply_kept(neglect.parts(neglect.parse_blame(text)),
+                                      neglect.parse_kept(kept_file.read_text()))
+        self.assertEqual(stale, [], "a keep in KEPT.md no longer matches its part")
+
     def test_real_file_has_parts_with_rounds(self):
         text = neglect.blame()
         if text is None:

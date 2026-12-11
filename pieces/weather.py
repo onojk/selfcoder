@@ -5,11 +5,12 @@ Run it and watch. The pleasant thought passes like the hard ones. Late on, the
 thought that names the field arrives; it passes like the others. Press any key
 to reach for a thought: it slips away faster than it would have gone on its
 own, and a while later it comes back. A thought let be crosses once; a thought
-reached for returns, and reached for again, returns again. The piece ends when
-the field has been empty a while, so it lasts as long as you keep reaching.
+reached for returns, and reached for again, returns again.
 Press Backspace to push a thought away instead: it is shoved back the way it
 came, off the field, and comes straight back in from that same edge. Refusing
-a thought is still holding it; pushed, it returns sooner than reached.
+a thought is still holding it; pushed, it returns sooner than reached. The
+piece ends when the field has been empty a while, so it lasts as long as you
+keep reaching or pushing.
 Ctrl-C leaves at any time.
   python3 pieces/weather.py          # the full piece (about 50 seconds)
   python3 pieces/weather.py --once   # one frame, then exit

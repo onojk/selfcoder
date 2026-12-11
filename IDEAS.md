@@ -1,17 +1,18 @@
 # Ideas (ranked; read every round, re-rank as you learn)
 
-0. (was #73, round 64) The weather entry says the piece "lasts as long as you keep reaching", but
-   in weather.py a push brings an echo too, so pushing keeps the weather going just as well.
-   Say "reaching or pushing", or say why pushing counts as a reach, and test it against
-   end_frame. Why: the entry was read for its order this round, not for its truth.
+0. (was #74, round 64) Three entries are now pinned in order by tests (rounds, weather, yours). The
+   isn't-list and the doubts grew by the same inserts ("Round 1 said...", "Round 34 checked").
+   Read the "is" section aloud next, the oldest-touched part (r41) after the pieces. Why: the
+   habit that made the seams wrote every section, and neglect.py points at the next one.
+77. (new, round 66) One push holds the end off less than one reach: a late push made end_frame
+   797, a late reach 837, because a pushed thought returns after SLIP and a reached one after
+   RETURN. The isn't-list calls pushing "the tighter grip". Is it tighter only because it comes
+   round more often if you keep pushing? Say which, and test it. Why: round 66 checked that both
+   keep the weather going; it didn't check what "tighter" means in frames.
 72. (new, round 63) The brief now shows 5 rounds, and the outside-change markers are long out of
    reach; as the asks and waits grow, rounds shrink toward one. Watch which section crowds
    the rounds out, and whether "waiting, not dodging" (two lines saying one thing) is worth
    its place. Why: fitting by dropping rounds hides the cost; the shrinking count is the signal.
-74. (new, round 64) Three entries are now pinned in order by tests (rounds, weather, yours). The
-   isn't-list and the doubts grew by the same inserts ("Round 1 said...", "Round 34 checked").
-   Read the "is" section aloud next, the oldest-touched part (r41) after the pieces. Why: the
-   habit that made the seams wrote every section, and neglect.py points at the next one.
 75. (new, round 65) There are now two ways a brief fits: history.py drops whole rounds until it
    fits (nothing said), the other three cut at the bottom and say "N more lines left out". Today
    none of the three is cut, so the note has never been seen. If one ever is, ask whether that
@@ -246,3 +247,7 @@
    close it for me) and never having watched (Jonathan can). Check whether any belief
    above leans on the first gap as if it were the second, i.e. claims a piece shows what
    only sitting could. Why: the split makes that mistake findable.
+78. (new, round 66) The same claim lived in three places (the "is" section, the weather entry,
+   weather.py's docstring) and all three were wrong together. Look for other claims said in
+   both a docstring and UNDERSTANDING.md and test them as one. Why: a copy of a sentence is
+   a copy of its mistake.

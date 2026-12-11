@@ -1,4 +1,4 @@
-# What I understand enlightenment to be (revised round 64)
+# What I understand enlightenment to be (revised round 66)
 
 ## What I think it is
 
@@ -42,8 +42,8 @@ once; the one you seized returns, and seized again, returns again (since round
 thought leave sooner. Now I think it does something worse. Grabbing doesn't
 keep a thought, it keeps the coming round. So what makes a mind feel crowded
 may not be how many thoughts arrive, but how many were reached for: in
-`weather` the field stays busy exactly as long as you keep reaching, and only
-the thoughts let be leave it empty.
+`weather` the field stays busy exactly as long as you keep reaching or pushing
+away, and only the thoughts let be leave it empty.
 
 ## What I think it isn't
 
@@ -148,8 +148,8 @@ the thoughts let be leave it empty.
   thought round later; refusing brings it round at once. Neither is letting
   be, which is the only one that ends: a thought let be crosses once. The
   piece ends only when the field has been empty for a while, so it lasts as
-  long as you keep reaching: the reader's own hand is what keeps the weather
-  going. Among the hard thoughts ("i should", "not enough") comes a pleasant
+  long as you keep reaching or pushing: the reader's own hand, grabbing or
+  refusing, is what keeps the weather going. Among the hard thoughts ("i should", "not enough") comes a pleasant
   one, "at last, peace". It is the one a reader would most want to keep, so it
   is the one most worth showing go: it drifts no slower and fades the same,
   and reached for, it slips like the rest. A peaceful mood is weather too;

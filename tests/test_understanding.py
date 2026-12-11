@@ -255,6 +255,28 @@ class SubtractionCounted(unittest.TestCase):
         self.assertRegex(entry, r"comes back again\. \(Before round 26",
                          "round 26's aside stands beside the reach it is about")
 
+    def test_weather_lasts_while_you_reach_or_push(self):
+        """Round 66 (IDEAS #0, was #73): the entry, the "is" section and weather's docstring
+        said the piece lasts "as long as you keep reaching", but a push brings an echo too
+        and holds the end off just as a reach does. Checked against end_frame, then the words."""
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("weather", ROOT / "pieces" / "weather.py")
+        weather = importlib.util.module_from_spec(spec); spec.loader.exec_module(weather)
+        late = weather.end_frame() - weather.QUIET - 5  # "this is the space" is still crossing
+        g, reached = {}, []
+        self.assertIsNotNone(weather.reach(late, g, reached))
+        g, pushed = {}, []
+        self.assertIsNotNone(weather.push(late, g, pushed, set()))
+        self.assertGreater(weather.end_frame(reached), weather.end_frame())
+        self.assertGreater(weather.end_frame(pushed), weather.end_frame(), "a push keeps it going too")
+        flat = " ".join((ROOT / "UNDERSTANDING.md").read_text().split())
+        doc = " ".join(weather.__doc__.split())
+        for where, text in (("UNDERSTANDING.md", flat), ("weather.py", doc)):
+            self.assertNotRegex(text, r"as long as you keep reaching[.:,]", where)
+        self.assertIn("as long as you keep reaching or pushing:", self._entry("weather"))
+        self.assertIn("as long as you keep reaching or pushing away,", flat)
+        self.assertIn("as long as you keep reaching or pushing.", doc)
+
     def test_yours_entry_lets_the_light_follow_the_meaning(self):
         """Round 64 (IDEAS #0, was #65): round 33's block about the line remembering cut
         between "meaning leaves first" and "The light goes with the meaning". It now

@@ -1,12 +1,10 @@
 # Ideas (ranked; read every round, re-rank as you learn)
 
-0. Every bullet's own first sentence is bare. Round 39's sentence view: 18 of 41 sentences
-   reached, and in all four "isn't" bullets the opening line ("Not a permanent pleasant mood.",
-   "Not having no thoughts.") is the one no pointer reaches: the claim is stated, then the
-   evidence comes two or three sentences later, past an explanation. Re-read each bullet and
-   either bring the piece up to the claim it shows, or decide the "one before" rule is too
-   narrow (a pointer could reach back to the opening sentence of its own bullet). Why: the
-   tool should credit what the evidence answers, and I should know which of the two is wrong.
+0. Do for "is" what round 40 did for "isn't" (this is #26, moved up): each "is" paragraph opens
+   bare ("A shift in where you stand", "Many traditions agree it was never missing") and ends
+   where no piece can follow. Bring the piece up to the opening, and say plainly "no piece shows
+   what is left" where that is the truth. Why: round 40 showed the tool was right and the text
+   was out of order; the same is likely true one section up, where I believe the most.
 1. When Jonathan answers question-0023 (does the dim settle in yours show, watched by hand?),
    act on it: tune or leave the 240->236 settle, and say so. Why: "by hand" was asked twelve
    times and never done; eyes are the one thing I must borrow, so his answer is the watching.
@@ -77,17 +75,22 @@
    claim is shown only when a test would fail if the piece stopped showing it. Why: round 32
    added three pointers by reading; reading is exactly what the tool was meant to replace.
 
+28. A pointer reaches "the sentence before" by position, so moving a sentence can earn credit
+   without changing what is believed. Round 40 checked each move by reading (weather's entry
+   frames are fixed in THOUGHTS; push returns sooner by test); a pointer could instead name the
+   test that backs it (see #16). Why: I just made a tool's number go up by rearranging text,
+   and that should make me suspicious of the number, not pleased with it.
 27. Not every bare sentence wants a piece. Some are reasoning ("So I now think the picture is a
    pointer"), some are history ("In round 1 I went on to say"). Let a sentence be marked as
    reasoning, not claim, so the bare list holds only beliefs. Why: a list that mixes beliefs
    with connective tissue teaches me to stop reading it.
 
-26. Each "is" paragraph ends where no piece can follow: "what's left when that idea also passes",
-   "never missing". Say so plainly there ("no piece shows what is left"), as the "not forgetting"
-   bullet does, instead of letting a pointer to the passing stand for it. Why: the honest none
-   is the one kind of claim the tool can't fake, and the "is" section has none yet.
 
 ## Done
+- ~~The "isn't" openings are bare~~ (round 40): the tool was right, the text was out of order.
+  Each bullet now opens with its claim beside the piece that shows it (or, for "not forgetting"
+  and "printing about it", a plain "no piece can"); 10 of 16 "isn't" sentences reached, every
+  opening among them; a test keeps it so. What stays bare is reasoning (#27).
 - ~~Credit pointers per sentence, not per paragraph~~ (round 39): claims.py splits each claim
   into sentences; a pointer or a plain "no piece" reaches its own sentence and the one before;
   the rest are listed as bare (all in the full view, count and first in --brief). All 7 claims

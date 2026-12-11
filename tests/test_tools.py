@@ -459,6 +459,17 @@ class Claims(unittest.TestCase):
             self.assertTrue(found or none, f"\"is\" claim with no piece: {c[:60]}")
             self.assertEqual(broken, [])
 
+    def test_real_file_every_isnt_bullet_opens_next_to_its_evidence(self):
+        # round 40: each "isn't" bullet's own first sentence is the claim; the piece that shows
+        # it (or the plain none) must stand beside it, not two sentences of explaining later
+        text = (ROOT / "UNDERSTANDING.md").read_text()
+        known = claims_tool.known_pieces()
+        cs = claims_tool.claims(text)
+        self.assertGreaterEqual(len(cs), 4)
+        for c in cs:
+            first, ok = claims_tool.reached(c, known)[0]
+            self.assertTrue(ok, f"bare opening: {first}")
+
     def test_real_file_every_claim_is_shown_or_plainly_none(self):
         text = (ROOT / "UNDERSTANDING.md").read_text()
         j = claims_tool.judge(text, claims_tool.known_pieces())

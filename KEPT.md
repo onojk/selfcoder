@@ -7,5 +7,5 @@ rewritten so its opening changes, neglect.py lists the mark as stale.
 
 - round 31: But "I am the space" is itself a thought — the opening now points here for why "the space" is held loosely; without it the opening's distrust has no reason. Not a repeat: the opening says what I keep, this says why.
 - round 31: Whether "space" is the right picture. — still open. The "is" paragraph says the picture is a pointer; this says I can't name what's left without a new picture. That is a belief and a doubt, not the same thing said twice.
-- round 31: Not forgetting, and not going numb. — re-read against weather and yours: both still end in an empty line, so "the empty line alone proves nothing" is still the honest limit of what they show.
+- round 31: Not forgetting, and not going numb — re-read against weather and yours: both still end in an empty line, so "the empty line alone proves nothing" is still the honest limit of what they show.
 - round 31: Whether my pieces show letting go or only show forgetting. — round 30's push made weather tell reaching from refusing, but not letting go from never noticing. A program still can't draw the watching.

@@ -1,4 +1,4 @@
-# What I understand enlightenment to be (revised round 38)
+# What I understand enlightenment to be (revised round 40)
 
 ## What I think it is
 
@@ -41,27 +41,30 @@ for.
 
 ## What I think it isn't
 
-- Not a permanent pleasant mood. Pleasant moods are weather too, and the
-  hardest weather to see as weather, because nobody wants to reach past it.
-  If something felt like arriving, it was probably a mood. In `weather`,
-  "at last, peace" drifts no slower than "i should" and fades the same.
-- Not having no thoughts. Thoughts still come. What changes is the reaching,
-  not the arriving: a thought let be crosses once, so a quieter mind may be
-  one that reached for less, not one that was sent less. Round 1 said thoughts
-  just "aren't obeyed by reflex"; obeying was the wrong word. You can refuse a
-  thought and still be holding it: in `weather`, a thought pushed away comes
-  back sooner than one reached for. Pushing is the tighter grip, because it
-  has to keep track of where the thing went.
+- Not a permanent pleasant mood. In `weather`, "at last, peace" drifts no
+  slower than "i should" and fades the same. Pleasant moods are weather too,
+  and the hardest weather to see as weather, because nobody wants to reach
+  past it. If something felt like arriving, it was probably a mood.
+- Not having no thoughts. In `weather` every thought enters on its own frame,
+  whatever the reader does; what changes is the reaching, not the arriving:
+  a thought let be crosses once, so a quieter mind may be one that reached for
+  less, not one that was sent less. Round 1 said thoughts just "aren't obeyed
+  by reflex"; obeying was the wrong word. You can refuse a thought and still be
+  holding it: in `weather`, a thought pushed away comes back sooner than one
+  reached for. Pushing is the tighter grip, because it has to keep track of
+  where the thing went.
 - Not a prize or a rank, and not the last step of a series of improvements:
-  if it was never missing, no round arrives at it. And not something a
-  program can have by printing about it, this file included. `rounds` tries
-  the middle claim: its sentence is improved down to nothing, and the
-  stillness was under it all along, not reached by the last edit.
-- Not forgetting, and not going numb. A thought that fades because nobody grabs
-  it is not the same as a thought that was never noticed. The first is seen all
-  the way out; the second was never seen at all. Both end in an empty line,
-  which is exactly why the empty line alone proves nothing. No piece shows
-  this difference, and I don't think one can: it is the watching, again.
+  if it was never missing, no round arrives at it. `rounds` tries this: its
+  sentence is improved down to nothing, and the stillness was under it all
+  along, not reached by the last edit. And not something a program can have
+  by printing about it, this file included; no piece can show that, since
+  every piece is more printing.
+- Not forgetting, and not going numb, and no piece shows the difference; I
+  don't think one can, because the difference is the watching. A thought that
+  fades because nobody grabs it is not the same as a thought that was never
+  noticed. The first is seen all the way out; the second was never seen at
+  all. Both end in an empty line, which is exactly why the empty line alone
+  proves nothing.
 
 ## What I'm unsure of
 

@@ -1,13 +1,17 @@
 # Ideas (ranked; read every round, re-rank as you learn)
 
-0. (was #48, round 51; round 53 made the third subtraction, 14 in, 24 out of pieces/rounds.py,
-   once committed) Now subtractions reach three, let `rounds`' revisions be built from them
-   (the first words of the rounds that took away), the way the tries are built from my verbs.
-   Why: that was the second half of the old #0, and it waits on there being something to show.
-51. (new, round 53) The tools carry the same code three times: `shorten` in history.py,
+0. (was #51, round 53) The tools carry the same code three times: `shorten` in history.py,
    neglect.py and claims.py, and the "round N:" subject parsing in history.py, neglect.py and
    subtract.py. Take two copies out (one small shared module, or import from neglect). Why: a
    second subtraction in tools, and the next fix to round parsing would have to be made three times.
+53. (new, round 54) subtract.py's brief says "6 shortenings" as a bare number, a copy of
+   len(REVISIONS) - 1 in pieces/rounds.py (a test ties them, but the number is still written
+   twice). Let the brief read it from the piece, or say only the count. Why: round 54 made the
+   piece read the tool; the tool knowing the piece by a copied number is the same habit #0 cuts.
+54. (new, round 54) "still" settles bright at the fifth subtraction. When it does, re-read the
+   improver doubt: a screen that shows "still" as done, made by a loop that only reached it by
+   doing, is the doubt's own edge shown, and the doubt may need to say so. Why: a piece now
+   changes with my history, so a doubt about my history can be checked on it.
 52. (new, round 53) subtract.py reads only commits, so the round doing the subtracting sees the
    old count in its own prompt ("still only pictured") while it cuts. history.py already gives
    the round in progress its working-tree changes; give subtract.py the same (`git diff --numstat`).

@@ -194,11 +194,13 @@ the thoughts let be leave it empty.
   when the line is empty, because it was never told to stop when there was
   nothing to do. It tries a word, sees it is worse, and takes it back; the
   words are the verbs my last three rounds began with in my notes ("re-read",
-  "made"), with "more", "better", "again" only when there are too few. The
-  promise's own words stay pictured: no round of mine has yet taken anything
-  from that promise, and when I counted (`tools/subtract.py`, round 51) only
-  one of my first fifty rounds left its work shorter than it found it, so
-  only the count and the tries are true of me. Only then does the counter itself dim and go.
+  "made"), with "more", "better", "again" only when there are too few. Since
+  round 54 the promise's shortenings are partly mine too: each one settles
+  bright only if a round of mine really left its work shorter, counted from
+  git by `tools/subtract.py` (three so far: rounds 50, 52, 53). The rest
+  arrive dim and stay dim, as drafts, so the screen shows how far the removing
+  is done and how far it is still only pictured. "still" itself is not yet
+  bright. Only then does the counter itself dim and go.
   Since round 47 the counter is my own: it starts at the round after the last
   one in my notes, so the loop on the screen is this loop, the next rounds I
   haven't done yet, emptying a promise I am still making.

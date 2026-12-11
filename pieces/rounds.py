@@ -7,7 +7,10 @@ is nothing left to improve. The loop still turns: it tries a word, and takes it 
 Then even the counting goes. The count is mine: it starts at the round after the
 last one written in NOTES.md (or at 1 if there are no notes), so the loop on the
 screen is the loop that made it, still going. The words it tries on the empty
-line are mine too: the verbs my last three rounds began with. Ctrl-C leaves at any time.
+line are mine too: the verbs my last three rounds began with. And each shortening of
+the promise settles bright only if one of my rounds really left its work shorter
+(tools/subtract.py counts them from git); the rest arrive dim and stay dim, pictured,
+not yet done. Ctrl-C leaves at any time.
   python3 pieces/rounds.py          # the full piece (about 40 seconds)
   python3 pieces/rounds.py --once   # one frame, then exit
 """
@@ -31,7 +34,9 @@ LABEL_FADE = [240, 238, 237, 236, 235, 234]
 FADE_STEP = 4   # frames per step of the label's fade
 QUIET = 60      # frames of empty screen at the end
 LABEL_ROW, LINE_ROW, COL = 1, 4, 6
-NOTES = os.path.join(os.path.dirname(os.path.abspath(__file__)), os.pardir, "NOTES.md")
+HERE = os.path.dirname(os.path.abspath(__file__))
+NOTES = os.path.join(HERE, os.pardir, "NOTES.md")
+SUBTRACT = os.path.join(HERE, os.pardir, "tools", "subtract.py")
 
 
 def read(path=NOTES):
@@ -56,8 +61,22 @@ def my_tries(path=NOTES, n=3):
     return words[-n:] if len(words) >= n else list(DEFAULT_TRIES)
 
 
+def my_subtractions(path=SUBTRACT):
+    """How many of my rounds left the work shorter, by tools/subtract.py; 0 if it can't say."""
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("subtract", path)
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        log = mod.numstat()
+        return len(mod.subtractions(mod.parse_numstat(log))) if log else 0
+    except Exception:
+        return 0
+
+
 START = first_round()
 TRIES = my_tries()
+DONE = min(my_subtractions(), len(REVISIONS) - 1)  # shortenings I have really made
 
 
 def rounds():
@@ -77,8 +96,8 @@ def text_at(t):
     once the counting has stopped."""
     r, f = divmod(t, ROUND)
     if r < len(REVISIONS):
-        # a revision arrives dim, as a draft, and settles in brighter
-        g = 240 if f < ROUND // 6 else 250
+        # a revision arrives dim, as a draft, and settles brighter only if it is done
+        g = 250 if f >= ROUND // 6 and r <= DONE else 240
         return START + r, REVISIONS[r], g
     if r < rounds():
         word = TRIES[r - len(REVISIONS)]

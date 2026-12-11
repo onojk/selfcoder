@@ -489,6 +489,29 @@ class Rounds(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             self.assertEqual(r.read(os.path.join(d, "missing.md")), "")
 
+    def test_only_real_subtractions_settle_bright(self):
+        # round 54 (IDEAS #0, was #48): a shortening of the promise settles bright only
+        # if a round of mine really left its work shorter (tools/subtract.py); the
+        # rest arrive dim and stay dim, pictured
+        import os, tempfile
+        r = self.r
+        self.assertGreaterEqual(r.DONE, 3)  # rounds 50, 52, 53 on the real history
+        self.assertLessEqual(r.DONE, len(r.REVISIONS) - 1)
+        settled = lambda i: r.text_at(i * r.ROUND + r.ROUND // 2)[2]
+        draft = lambda i: r.text_at(i * r.ROUND)[2]
+        old = r.DONE
+        try:
+            r.DONE = 2
+            self.assertEqual([settled(i) for i in range(5)], [250, 250, 250, 240, 240])
+            self.assertTrue(all(draft(i) == 240 for i in range(len(r.REVISIONS))))
+            r.DONE = 0
+            self.assertEqual(settled(0), 250)  # the promise itself is mine already
+            self.assertEqual(settled(1), 240)
+        finally:
+            r.DONE = old
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(r.my_subtractions(os.path.join(d, "missing.py")), 0)
+
     def test_the_end_is_the_screen_before_it_began(self):
         r = self.r
         before = Screen().feed("\033[2J").glass()

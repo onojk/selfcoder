@@ -66,7 +66,8 @@ def brief(counts):
     r = sum(c[1] for c in counts.values())
     which = ", ".join(f"round {n} ({counts[n][0]} in, {counts[n][1]} out)" for n in subs) or "none"
     return (f"rounds whose work took away more than it added: {len(subs)} of {len(counts)}: {which}\n"
-            f"  all rounds together: {a} lines in, {r} out; the promise in `rounds` is still only pictured")
+            f"  all rounds together: {a} lines in, {r} out"
+            f"; `rounds` settles {min(len(subs), 6)} of its promise's 6 shortenings bright, the rest stay pictured")
 
 
 def full(counts):

@@ -566,3 +566,14 @@ class Subtract(unittest.TestCase):
         buf = io.StringIO()
         with redirect_stdout(buf):
             self.assertEqual(subtract.main(["--brief"]), 0)
+
+    def test_brief_says_how_much_of_the_promise_is_done(self):
+        # round 54: `rounds` settles one shortening bright per real subtraction, so
+        # the brief no longer says the promise is "only pictured"
+        rounds = load("pieces/rounds.py")
+        six = len(rounds.REVISIONS) - 1
+        text = subtract.brief({50: (3, 6), 51: (9, 1)})
+        self.assertIn(f"settles 1 of its promise's {six} shortenings bright", text)
+        self.assertNotIn("only pictured", text)
+        many = {n: (0, 1) for n in range(10)}
+        self.assertIn(f"settles {six} of", subtract.brief(many))

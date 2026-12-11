@@ -66,6 +66,47 @@ class History(unittest.TestCase):
         self.assertIn("rounds since", buf.getvalue())
 
 
+LOG = ("\0round 3: round 3: talked about rain and show.py\n\nNOTES.md\njournal/round-0003.md\n"
+       "\0Seed: wrote the loop\n\nagent.py\n"
+       "\0round 1: round 2: renumbered\n\nshow.py\ntools/history.py\n"
+       "\0round 1: added rain\n\npieces/rain.py\npieces/__init__.py\nUNDERSTANDING.md\n")
+
+
+class Diffs(unittest.TestCase):
+    """Touches come from what a round's commit changed, not from what its notes say."""
+
+    def test_parse_log_maps_files_to_things(self):
+        d = history.parse_log(LOG, THINGS + ["tools/"])
+        self.assertEqual(d[1], ["rain", "UNDERSTANDING.md"])        # pieces/__init__.py is no piece
+        self.assertEqual(d[2], ["show.py", "tools/"])              # "round 1: round 2:" is round 2
+        self.assertEqual(d[3], [])                                 # talking about rain is not changing it
+        self.assertNotIn(0, d)                                     # a commit that is not a round
+
+    def test_rounds_prefer_the_diff_and_fall_back_to_words(self):
+        diffs = history.parse_log(LOG, THINGS)
+        rows = history.rounds(NOTES, THINGS, diffs)
+        touched = {n: t for n, _, _, t in rows}
+        self.assertEqual(touched[2], ["show.py"])   # notes say "lists rain"; the diff says only show.py
+        self.assertEqual(touched[3], [])
+        self.assertEqual(touched[0], [])            # not committed as a round: fall back to the words
+
+    def test_status_names_what_the_round_in_progress_changed(self):
+        st = " M tools/history.py\n?? pieces/rain.py\n M NOTES.md\nR  a.py -> show.py\n"
+        self.assertEqual(history.parse_status(st, THINGS + ["tools/"]), ["rain", "show.py", "tools/"])
+
+    def test_no_git_means_no_diffs(self):
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(history.changed_files(THINGS, pathlib.Path(d)), {})
+
+    def test_real_history_does_not_credit_rounds_before_it_existed(self):
+        things = history.targets()
+        rows = history.rounds((ROOT / "NOTES.md").read_text(), things, history.changed_files(things))
+        touched = {n: t for n, _, _, t in rows}
+        for n in (21, 23):  # the notes say "rounds" everywhere; the piece was made in round 24
+            self.assertNotIn("rounds", touched[n])
+        self.assertIn("rounds", touched[24])
+
+
 ASKS = """# Notes
 - round 1: added rain; next round should watch rain by hand, or deepen sun
 - round 2: deepened sun; next round should watch rain by hand for pace

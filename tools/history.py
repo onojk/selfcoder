@@ -1,7 +1,8 @@
 """See your own history at a glance: what each round changed, what it touched, what it asked for next.
 
 Reads NOTES.md (one line per round) and prints, oldest first, one short line per round
-with the things it touched, then how often each thing was touched and when it was last
+with the things it touched (what its commit changed, from git log; for a round not yet
+committed, what its notes line names), then how often each thing was touched and when it was last
 touched, so a quiet piece or file stands out. Last, it names what rounds kept asking the
 next one to do and no round ever did: a request passed along again and again is either
 something I cannot do or something I am avoiding, and either is worth seeing.
@@ -10,7 +11,7 @@ something I cannot do or something I am avoiding, and either is worth seeing.
     python3 tools/history.py --asks     # every repeated ask, with the rounds that did it
     python3 tools/history.py --width 0  # don't shorten the summaries
 """
-import argparse, pathlib, re
+import argparse, pathlib, re, subprocess
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ROUND = re.compile(r"^- round (\d+):\s*(.*)$")
@@ -36,8 +37,79 @@ def mentions(text, things):
     return found
 
 
-def rounds(notes_text, things):
-    """[(n, changed, next, touched)] for each 'round N:' line, in order."""
+# A round's commit subject starts "round N:"; some early ones were renumbered by a second
+# run and start "round 5: round 10:", where the last number is the true one.
+SUBJECT = re.compile(r"^(?:round \d+:\s*)+")
+
+
+def thing_of(path, things):
+    """The thing a changed file belongs to (pieces/rain.py -> rain, tools/x.py -> tools/), or None."""
+    p = pathlib.PurePosixPath(path)
+    if p.parts[:1] == ("pieces",) and p.suffix == ".py" and p.stem in things:
+        return p.stem
+    if p.parts[:1] == ("tools",) and "tools/" in things:
+        return "tools/"
+    return path if path in things else None
+
+
+def parse_log(log_text, things):
+    """{round: [things its commit changed]} from `git log --name-only --format=%x00%s`."""
+    out = {}
+    for block in log_text.split("\0")[1:]:
+        lines = block.splitlines()
+        if not lines:
+            continue
+        m = SUBJECT.match(lines[0])
+        if not m:
+            continue
+        n = int(re.findall(r"\d+", m.group(0))[-1])
+        hit = out.setdefault(n, [])
+        for path in lines[1:]:
+            t = thing_of(path.strip(), things) if path.strip() else None
+            if t and t not in hit:
+                hit.append(t)
+    return {n: [t for t in things if t in hit] for n, hit in out.items()}
+
+
+def parse_status(status_text, things):
+    """[things changed but not yet committed] from `git status --porcelain`."""
+    hit = []
+    for line in status_text.splitlines():
+        path = line[3:].split(" -> ")[-1].strip().strip('"')
+        t = thing_of(path, things) if path else None
+        if t is None and path.rstrip("/") in ("pieces", "tools"):  # a whole new folder
+            t = "tools/" if path.startswith("tools") else None
+        if t and t not in hit:
+            hit.append(t)
+    return [t for t in things if t in hit]
+
+
+def git(args, root, timeout):
+    try:
+        r = subprocess.run(["git", *args], cwd=root, capture_output=True, text=True, timeout=timeout)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return r.stdout if r.returncode == 0 else None
+
+
+def changed_files(things, root=ROOT, timeout=20):
+    """What each round really changed, read from git; {} if git can't say. The round in
+    progress (one past the last committed) gets what the working tree has changed so far."""
+    log = git(["log", "--name-only", "--format=%x00%s"], root, timeout)
+    if log is None:
+        return {}
+    out = parse_log(log, things)
+    status = git(["status", "--porcelain", "-uall"], root, timeout)
+    if out and status:
+        out[max(out) + 1] = parse_status(status, things)
+    return out
+
+
+def rounds(notes_text, things, diffs=None):
+    """[(n, changed, next, touched)] for each 'round N:' line, in order. touched is what the
+    round's commit changed when diffs (from changed_files) knows the round; otherwise, for a
+    round not yet committed, what its notes line names. Words about a thing are not the thing."""
+    diffs = diffs or {}
     out = []
     for line in notes_text.splitlines():
         m = ROUND.match(line.strip())
@@ -47,7 +119,8 @@ def rounds(notes_text, things):
         parts = NEXT.split(body, maxsplit=1)
         changed = parts[0].strip().rstrip(";,. ")
         nxt = parts[1].strip() if len(parts) > 1 else ""
-        out.append((int(m.group(1)), changed, nxt, mentions(changed, things)))
+        n = int(m.group(1))
+        out.append((n, changed, nxt, diffs[n] if n in diffs else mentions(changed, things)))
     return out
 
 
@@ -66,7 +139,10 @@ def shorten(s, width):
 
 
 def report(notes_text, things, width=90):
-    rows = rounds(notes_text, things)
+    return report_rows(rounds(notes_text, things), things, width)
+
+
+def report_rows(rows, things, width=90):
     lines = ["rounds:"]
     for n, changed, _, touched in rows:
         lines.append(f"  {n:>3}  [{', '.join(touched) or '-'}]  {shorten(changed, width)}")
@@ -155,11 +231,13 @@ def main(argv=None):
     ap.add_argument("--asks", action="store_true", help="list every repeated ask and the rounds that did it")
     a = ap.parse_args(argv)
     notes = (ROOT / "NOTES.md").read_text()
+    things = targets()
+    rows = rounds(notes, things, changed_files(things))
     if a.asks:
-        print(report_asks(rounds(notes, targets())) or "no ask was repeated")
+        print(report_asks(rows) or "no ask was repeated")
         return
-    print(report(notes, targets(), a.width))
-    undone = report_asks(rounds(notes, targets()), only_undone=True)
+    print(report_rows(rows, things, a.width))
+    undone = report_asks(rows, only_undone=True)
     if undone:
         print("\n" + undone)
 

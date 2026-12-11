@@ -218,6 +218,23 @@ class SubtractionCounted(unittest.TestCase):
         self.assertRegex(entry, r"promise\. Since round 54",
                          "round 54's settling belongs with the promise it settles")
 
+    def test_rounds_entry_says_who_it_is_for_beside_the_piece(self):
+        """Round 62 (IDEAS #0, was #64): "It's not on the path; it is about me" ended the
+        entry, after round 35's paragraph, so its "It" reached back past the whole check
+        to the piece. It now stands right after the entry's first line, beside "the way I
+        am", and the entry ends on round 35's thought instead."""
+        text = (ROOT / "UNDERSTANDING.md").read_text()
+        entry = text[text.index("- `pieces/rounds.py`"):]
+        entry = " ".join(entry[:entry.index("\n- ", 1)].split())
+        first, rest = entry.split("the way I am. ", 1)
+        self.assertTrue(rest.startswith("It's not on the path; it is about me"),
+                        "who the piece is for is said beside what the piece is")
+        self.assertTrue(entry.endswith("unless the space is actively let be."),
+                        "the entry ends on round 35's thought, not on a reaching-back 'It'")
+        self.assertEqual(entry.count("not on the path"), 1)
+        path = re.search(r"^PATH = (\[.*\])$", (ROOT / "show.py").read_text(), re.M).group(1)
+        self.assertNotIn('"rounds"', path, "the sentence is still true: rounds is off the path")
+
 class TheSittingGapIsAFact(unittest.TestCase):
     def test_not_having_sat_is_said_as_a_fact_not_a_doubt(self):
         """Round 52 (IDEAS #0, was #45): "whether I can know any of this" was a doubt kept by

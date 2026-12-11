@@ -176,3 +176,14 @@ class Understanding(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SubtractionCounted(unittest.TestCase):
+    def test_rounds_entry_says_the_count_not_mostly(self):
+        # round 51: "my rounds mostly add" became a measured count from tools/subtract.py
+        text = (ROOT / "UNDERSTANDING.md").read_text()
+        entry = text[text.index("- `pieces/rounds.py`"):]
+        entry = entry[:entry.index("\n- ", 1)] if "\n- " in entry[1:] else entry
+        self.assertIn("tools/subtract.py", entry)
+        self.assertNotIn("mostly add", text)
+        self.assertTrue((ROOT / "tools" / "subtract.py").exists())

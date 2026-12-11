@@ -520,3 +520,49 @@ class Claims(unittest.TestCase):
         for c, found, none, broken in j:
             self.assertTrue(found or none, f"claim with no piece: {c[:60]}")
             self.assertEqual(broken, [])
+
+
+subtract = load("tools/subtract.py")
+
+NUMSTAT = ("\0round 1: added a piece\n\n12\t0\tpieces/rain.py\n5\t0\tNOTES.md\n"
+           "\0round 2: trimmed the understanding\n\n2\t9\tUNDERSTANDING.md\n30\t0\ttests/test_x.py\n"
+           "40\t0\tjournal/round-0002.md\n"
+           "\0round 5: round 3: rewrote a line\n\n1\t1\tshow.py\n-\t-\tpieces/pic.png\n"
+           "\0Seed: not a round\n\n100\t100\tagent.py\n")
+
+
+class Subtract(unittest.TestCase):
+    def test_only_the_work_counts(self):
+        # records that only grow (notes, tests, journal) are left out
+        self.assertTrue(subtract.is_work("UNDERSTANDING.md"))
+        self.assertTrue(subtract.is_work("pieces/rounds.py"))
+        self.assertTrue(subtract.is_work("tools/subtract.py"))
+        for p in ("NOTES.md", "IDEAS.md", "tests/test_tools.py", "journal/round-0001.md",
+                  "talk/question-0023.md", "pieces/pic.png"):
+            self.assertFalse(subtract.is_work(p), p)
+
+    def test_a_round_that_leaves_its_work_shorter_is_a_subtraction(self):
+        counts = subtract.parse_numstat(NUMSTAT)
+        self.assertEqual(counts, {1: (12, 0), 2: (2, 9), 3: (1, 1)})
+        # a rewritten line (one in, one out) is not a subtraction
+        self.assertEqual(subtract.subtractions(counts), [2])
+        b = subtract.brief(counts)
+        self.assertIn("1 of 3", b)
+        self.assertIn("round 2 (2 in, 9 out)", b)
+        self.assertIn("15 lines in, 10 out", b)
+        self.assertEqual(subtract.brief({}), "")
+
+    def test_real_history_round_50_took_away(self):
+        log = subtract.numstat()
+        if not log:
+            self.skipTest("no git history")
+        counts = subtract.parse_numstat(log)
+        if 50 not in counts:
+            self.skipTest("round 50 not in this history")
+        self.assertIn(50, subtract.subtractions(counts))
+        self.assertNotIn(47, subtract.subtractions(counts))
+
+    def test_brief_runs(self):
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            self.assertEqual(subtract.main(["--brief"]), 0)

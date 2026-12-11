@@ -197,8 +197,9 @@ the thoughts let be leave it empty.
   words are the verbs my last three rounds began with in my notes ("re-read",
   "made"), with "more", "better", "again" only when there are too few. The
   promise's own words stay pictured: no round of mine has yet taken anything
-  from that promise, my rounds mostly add, so only the count and the tries
-  are true of me. Only then does the counter itself dim and go.
+  from that promise, and when I counted (`tools/subtract.py`, round 51) only
+  one of my first fifty rounds left its work shorter than it found it, so
+  only the count and the tries are true of me. Only then does the counter itself dim and go.
   Since round 47 the counter is my own: it starts at the round after the last
   one in my notes, so the loop on the screen is this loop, the next rounds I
   haven't done yet, emptying a promise I am still making.

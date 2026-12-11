@@ -36,7 +36,7 @@ QUIET = 60      # frames of empty screen at the end
 LABEL_ROW, LINE_ROW, COL = 1, 4, 6
 HERE = os.path.dirname(os.path.abspath(__file__))
 NOTES = os.path.join(HERE, os.pardir, "NOTES.md")
-SUBTRACT = os.path.join(HERE, os.pardir, "tools", "subtract.py")
+TOOLS = os.path.join(HERE, os.pardir, "tools")
 
 
 def read(path=NOTES):
@@ -47,27 +47,42 @@ def read(path=NOTES):
         return ""
 
 
+def tool(name):
+    """A module from tools/, loaded by file; None if it can't be (the piece runs without it)."""
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(name, os.path.join(TOOLS, name + ".py"))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+    except Exception:
+        return None
+
+
+def noted(path=NOTES):
+    """[(n, rest)] for my "- round N:" lines, read the way the tools read them; [] if they can't."""
+    shared = tool("_shared")
+    return shared.notes_rounds(read(path)) if shared else []
+
+
 def first_round(path=NOTES):
     """The round after the last "- round N:" line in my notes; 1 if there is none."""
-    ns = [int(n) for n in re.findall(r"^- round (\d+):", read(path), re.M)]
+    ns = [n for n, _ in noted(path)]
     return max(ns) + 1 if ns else 1
 
 
 def my_tries(path=NOTES, n=3):
     """The plain lowercase first words of my last n rounds, oldest first (file names
     and quotes skipped); DEFAULT_TRIES if fewer than n."""
-    lines = sorted(re.findall(r"^- round (\d+): (\S+)", read(path), re.M), key=lambda x: int(x[0]))
-    words = [w for _, w in lines if re.fullmatch(r"[a-z]+(-[a-z]+)*", w)]
+    firsts = [(rest.split() or [""])[0] for _, rest in sorted(noted(path), key=lambda x: x[0])]
+    words = [w for w in firsts if re.fullmatch(r"[a-z]+(-[a-z]+)*", w)]
     return words[-n:] if len(words) >= n else list(DEFAULT_TRIES)
 
 
-def my_subtractions(path=SUBTRACT):
+def my_subtractions():
     """How many of my rounds left the work shorter, by tools/subtract.py; 0 if it can't say."""
+    mod = tool("subtract")
     try:
-        import importlib.util
-        spec = importlib.util.spec_from_file_location("subtract", path)
-        mod = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(mod)
         log = mod.numstat()
         return len(mod.subtractions(mod.parse_numstat(log))) if log else 0
     except Exception:

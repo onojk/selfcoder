@@ -19,10 +19,9 @@ so a new tool reaches the next round without anyone wiring it in.
 """
 import argparse, pathlib, re, subprocess
 import sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from _shared import round_of, shorten
+from _shared import notes_rounds, round_of, shorten
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-ROUND = re.compile(r"^- round (\d+):\s*(.*)$")
 NEXT = re.compile(r";?\s*next round should(?: try)?\s*", re.I)
 
 
@@ -113,15 +112,10 @@ def rounds(notes_text, things, diffs=None):
     round not yet committed, what its notes line names. Words about a thing are not the thing."""
     diffs = diffs or {}
     out = []
-    for line in notes_text.splitlines():
-        m = ROUND.match(line.strip())
-        if not m:
-            continue
-        body = m.group(2)
+    for n, body in notes_rounds(notes_text):
         parts = NEXT.split(body, maxsplit=1)
         changed = parts[0].strip().rstrip(";,. ")
         nxt = parts[1].strip() if len(parts) > 1 else ""
-        n = int(m.group(1))
         out.append((n, changed, nxt, diffs[n] if n in diffs else mentions(changed, things)))
     return out
 

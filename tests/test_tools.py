@@ -606,6 +606,27 @@ class SaidOnce(unittest.TestCase):
         self.assertIsNone(shared.round_of("Quiet mode"))
         self.assertEqual(shared.shorten("abcdef", 4), "abc…")
 
+    def test_the_notes_lines_are_read_in_one_place(self):
+        # round 57 (IDEAS #0, was #56): "- round N:" lines of NOTES.md were parsed by
+        # history.py's ROUND, twice in pieces/rounds.py, and (KEPT.md's same-shaped lines) by
+        # neglect.py's KEPT_LINE; now only _shared.notes_rounds does
+        files = sorted((ROOT / "tools").glob("*.py")) + sorted((ROOT / "pieces").glob("*.py"))
+        homes = [p.name for p in files if r"- round (\d+):" in p.read_text()]
+        self.assertEqual(homes, ["_shared.py"])
+        shared = load("tools/_shared.py")
+        text = "# notes\n- round 3: made a; next round should b\n  - round 12: re-read c\nnot - round 9: d\n"
+        self.assertEqual(shared.notes_rounds(text), [(3, "made a; next round should b"), (12, "re-read c")])
+        notes = (ROOT / "NOTES.md").read_text()
+        history = load("tools/history.py")
+        piece = load("pieces/rounds.py")
+        self.assertEqual([n for n, *_ in history.rounds(notes, [])], [n for n, _ in piece.noted()])
+        self.assertEqual(piece.START, max(n for n, _ in piece.noted()) + 1)
+        neglect = load("tools/neglect.py")
+        self.assertIs(neglect.notes_rounds, sys.modules["_shared"].notes_rounds)
+        self.assertIs(history.notes_rounds, sys.modules["_shared"].notes_rounds)
+        self.assertEqual(neglect.parse_kept("- round 4: Not a  prize — still true\n- round 5: no dash\n"),
+                         [(4, "Not a prize", "still true")])
+
     def test_the_prompt_skips_the_shared_module(self):
         agent = load("agent.py")
         self.assertNotIn("_shared.py", [n for n, _ in agent.tool_views()])

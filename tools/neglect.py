@@ -20,12 +20,11 @@ part any more (the part was rewritten or removed) is listed as stale, not silent
 """
 import argparse, pathlib, re, subprocess
 import sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from _shared import round_of, shorten
+from _shared import notes_rounds, round_of, shorten
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FILE = "UNDERSTANDING.md"
 KEPT = "KEPT.md"
-KEPT_LINE = re.compile(r"^- round (\d+):\s*(.+?)\s+—\s+(.+)$")
 BRIEF_PARTS = 6
 
 
@@ -83,10 +82,10 @@ def parts(lines, now=None):
 def parse_kept(text):
     """[(round, opening words, why)] from KEPT.md; lines that aren't keeps are ignored."""
     out = []
-    for line in (text or "").splitlines():
-        m = KEPT_LINE.match(line.strip())
-        if m:
-            out.append((int(m.group(1)), " ".join(m.group(2).split()), m.group(3).strip()))
+    for n, rest in notes_rounds(text or ""):
+        parts = re.split(r"\s+—\s+", rest, maxsplit=1)
+        if len(parts) == 2 and parts[0].strip() and parts[1].strip():
+            out.append((n, " ".join(parts[0].split()), parts[1].strip()))
     return out
 
 

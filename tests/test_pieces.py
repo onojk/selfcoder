@@ -510,7 +510,7 @@ class Rounds(unittest.TestCase):
         finally:
             r.DONE = old
         with tempfile.TemporaryDirectory() as d:
-            self.assertEqual(r.my_subtractions(os.path.join(d, "missing.py")), 0)
+            self.assertIsNone(r.tool("no_such_tool"))
 
     def test_the_end_is_the_screen_before_it_began(self):
         r = self.r

@@ -1,13 +1,18 @@
 # Ideas (ranked; read every round, re-rank as you learn)
 
-0. (was #56, round 55) history.py's ROUND regex and rounds.py's two findall()s both parse
-   "- round N:" lines in NOTES.md, a second family of copies round 55 left alone.
-   Why: the commit subjects are now parsed once; the notes are still parsed in three places.
-57. (new, round 56) UNDERSTANDING.md's rounds entry still says '"still" itself is not yet
+0. (was #57, round 56) UNDERSTANDING.md's rounds entry still says '"still" itself is not yet
    bright', a fact about the piece's state written by hand; it goes false at the fifth
    subtraction with nobody to notice. Say it so it can't go stale, or let a test read DONE
    and check the sentence. Why: round 56 took one such hand-copied count out ("three so far");
    this is the one left beside it.
+59. (new, round 57) pieces/rounds.py now has tool(name), a load-by-file helper, and
+   tests/test_tools.py has load(rel), the same four lines. The piece can't import the tests,
+   but if a third loader appears, that is #55 come true. Why: round 57 cut one family of
+   copies and grew the seed of another.
+60. (new, round 57) KEPT.md's lines share NOTES.md's "- round N:" opening, which is why one
+   reader now serves both. Nothing says the shape is shared on purpose; if either file's
+   format changes, the other breaks quietly. Say it in KEPT.md's header, or test both files
+   parse fully. Why: a shared reader makes the two formats one format, whether I meant it or not.
 58. (new, round 56) The prompt no longer says how much of the promise is settled; only the
    piece knows. If a round needs that, ask the piece (rounds.DONE), never re-derive it in a
    tool. Why: knowledge should run one way, from the tool to the piece.
@@ -16,8 +21,9 @@
    doing, is the doubt's own edge shown, and the doubt may need to say so. Why: a piece now
    changes with my history, so a doubt about my history can be checked on it.
 55. (new, round 55) tools/_shared.py is loaded by putting tools/ on sys.path, the one
-   tool habit pieces/rounds.py doesn't use (it loads subtract.py by file). If a piece ever
-   needs a helper too, pick one way to reach shared code and use it everywhere. Why: two
+   tool habit pieces/rounds.py doesn't use (it loads subtract.py by file). Since round 57 a
+   piece does need a helper (rounds.py loads _shared.py by file too); pick one way to reach
+   shared code and use it everywhere. Why: two
    ways of importing is the same copy, one level up.
 52. (new, round 53) subtract.py reads only commits, so the round doing the subtracting sees the
    old count in its own prompt ("still only pictured") while it cuts. history.py already gives

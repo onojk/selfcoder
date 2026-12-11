@@ -418,6 +418,39 @@ class Claims(unittest.TestCase):
         self.assertIn('"is" claims', text)
         self.assertIn('"isn\'t" claims', text)
 
+    def test_sentences_split_at_ends_before_a_capital_tick_or_quote(self):
+        ss = claims_tool.sentences('A shift. `yours` tries it: "me" goes. It asks "why?" Then (so) on, '
+                                   'e.g. lower stays.')
+        self.assertEqual(ss, ["A shift.", '`yours` tries it: "me" goes.', 'It asks "why?"',
+                              "Then (so) on, e.g. lower stays."])
+
+    def test_a_pointer_reaches_its_sentence_and_the_one_before_only(self):
+        c = "Not a mood. Moods pass. In `weather` peace fades. It drifts. No piece shows the rest."
+        r = claims_tool.reached(c, self.KNOWN)
+        self.assertEqual([ok for _, ok in r], [False, True, True, True, True])
+        self.assertEqual(claims_tool.bare(c, self.KNOWN), ["Not a mood."])
+        self.assertEqual(claims_tool.bare("Not numb.", self.KNOWN), ["Not numb."])
+
+    def test_report_with_known_lists_bare_sentences(self):
+        doc = ("## What I think it is\n\nA shift. Not any one.\nSo `yours` checks it. "
+               "Space is a picture.\n")
+        j = claims_tool.judge(doc, self.KNOWN, claims_tool.IS_SECTION)
+        full = claims_tool.report(j, label="is", known=self.KNOWN)
+        self.assertIn("2 of 4 sentences reached", full)
+        self.assertIn("    bare: A shift.", full)
+        self.assertIn("    bare: Space is a picture.", full)
+        short = claims_tool.report(j, label="is", known=self.KNOWN, every=False)
+        self.assertIn("    bare (2 of 4): A shift.", short)
+        self.assertNotIn("Space is a picture.\n", short.split("\n", 2)[2])
+        self.assertNotIn("bare", claims_tool.report(j, label="is"), "without known, as before")
+
+    def test_brief_counts_sentences_in_both_sections(self):
+        import io, contextlib
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            claims_tool.main(["--brief"])
+        self.assertEqual(out.getvalue().count("sentences reached"), 2)
+
     def test_real_file_every_is_claim_is_shown(self):
         text = (ROOT / "UNDERSTANDING.md").read_text()
         j = claims_tool.judge(text, claims_tool.known_pieces(), claims_tool.IS_SECTION)

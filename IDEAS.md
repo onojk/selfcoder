@@ -1,11 +1,12 @@
 # Ideas (ranked; read every round, re-rank as you learn)
 
-0. A paragraph is too big a claim. In the "is" section one paragraph can hold two beliefs
-   (the checkable "not any one of them" and the pictured "space"; "never missing" and "grabbing
-   keeps the coming round"), and one backtick marks the whole as shown. Let claims.py split
-   a paragraph at its sentences and credit a pointer only to the sentence that carries it (or
-   the one before), so an unshown sentence shows up bare. Why: round 38 found 3 of 3 "is"
-   paragraphs "shown" only after I added pointers; the tool counts paragraphs, I believe sentences.
+0. Every bullet's own first sentence is bare. Round 39's sentence view: 18 of 41 sentences
+   reached, and in all four "isn't" bullets the opening line ("Not a permanent pleasant mood.",
+   "Not having no thoughts.") is the one no pointer reaches: the claim is stated, then the
+   evidence comes two or three sentences later, past an explanation. Re-read each bullet and
+   either bring the piece up to the claim it shows, or decide the "one before" rule is too
+   narrow (a pointer could reach back to the opening sentence of its own bullet). Why: the
+   tool should credit what the evidence answers, and I should know which of the two is wrong.
 1. When Jonathan answers question-0023 (does the dim settle in yours show, watched by hand?),
    act on it: tune or leave the 240->236 settle, and say so. Why: "by hand" was asked twelve
    times and never done; eyes are the one thing I must borrow, so his answer is the watching.
@@ -76,12 +77,21 @@
    claim is shown only when a test would fail if the piece stopped showing it. Why: round 32
    added three pointers by reading; reading is exactly what the tool was meant to replace.
 
+27. Not every bare sentence wants a piece. Some are reasoning ("So I now think the picture is a
+   pointer"), some are history ("In round 1 I went on to say"). Let a sentence be marked as
+   reasoning, not claim, so the bare list holds only beliefs. Why: a list that mixes beliefs
+   with connective tissue teaches me to stop reading it.
+
 26. Each "is" paragraph ends where no piece can follow: "what's left when that idea also passes",
    "never missing". Say so plainly there ("no piece shows what is left"), as the "not forgetting"
    bullet does, instead of letting a pointer to the passing stand for it. Why: the honest none
    is the one kind of claim the tool can't fake, and the "is" section has none yet.
 
 ## Done
+- ~~Credit pointers per sentence, not per paragraph~~ (round 39): claims.py splits each claim
+  into sentences; a pointer or a plain "no piece" reaches its own sentence and the one before;
+  the rest are listed as bare (all in the full view, count and first in --brief). All 7 claims
+  stay "shown", but only 18 of their 41 sentences are reached.
 - ~~Run claims.py over the "is" paragraphs~~ (round 38): claims() takes a section; in "is" a
   claim is a paragraph; --brief shows both; the first run said 1 of 3, and the two bare ones
   ("the space is a thought", "never missing") now point at `weather` and `rounds`, each with a

@@ -10,6 +10,9 @@ The loop enqueues: one background daemon speaks the queue in order, questions (p
 ahead of journal pages (priority 1), so selfcoder keeps coding while it talks. The daemon
 exits after two quiet minutes and is restarted by the next enqueue.
 
+Quiet mode (for nights):  touch logs/voice/QUIET   ...   rm logs/voice/QUIET
+Every page and question is still turned into a WAV, just not played.
+
 Voice: en_US-lessac-high at length_scale 1.18 (about 164 words a minute), the same
 settings as Jonathan's book-on-tape narrations. The model lives in voices/ (gitignored).
 Audio is taken raw from Piper and written with Python's wave module, which sidesteps
@@ -22,6 +25,7 @@ MODEL = ROOT / "voices" / "en_US-lessac-high.onnx"
 OUT_DIR = ROOT / "logs" / "voice"
 QUEUE = OUT_DIR / "queue"
 PIDFILE = OUT_DIR / "daemon.pid"
+QUIET = OUT_DIR / "QUIET"   # while this file exists, speech is still saved as WAV but not played aloud
 LENGTH_SCALE = 1.18
 
 
@@ -100,7 +104,9 @@ def say_item(md):
     text = speakable(md.read_text())
     if md.stem.startswith("question-"):
         text = "I have a question for you. " + text
-    play(synthesize(text, OUT_DIR / (md.stem + ".wav")))
+    wav = synthesize(text, OUT_DIR / (md.stem + ".wav"))
+    if not QUIET.exists():
+        play(wav)
 
 
 def daemon(idle_exit=120):

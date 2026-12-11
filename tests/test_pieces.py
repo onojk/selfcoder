@@ -151,6 +151,36 @@ class Weather(unittest.TestCase):
         self.assertGreater(t + w.SLIP + w.lifespan(word, speed), start + w.lifespan(word, speed))
         self.assertIn(b"\x7f", w.PUSH_KEYS)
 
+    def test_the_field_keeps_no_mark_but_the_return(self):
+        # round 34: reach or push any thought at any moment, then compare every
+        # frame with the untouched field. Only that thought's row may differ, only
+        # from the grab until its return has gone; before the grab (the past is
+        # not rewritten) and after the return (nothing lingers), the field is the
+        # same field. Until this round a grab redrew the frames before it.
+        w = self.w
+        plain_end = w.end_frame()
+        checked = 0
+        for kind in ("reach", "push"):
+            for t0 in range(0, plain_end, 5):
+                grasped, echoes, pushed = {}, [], set()
+                i = (w.reach(t0, grasped, echoes) if kind == "reach"
+                     else w.push(t0, grasped, echoes, pushed))
+                if i is None:
+                    continue
+                checked += 1
+                row = w.everything(echoes)[i][1]
+                word, _, back, speed = echoes[-1]
+                gone = back + w.lifespan(word, speed)
+                for t in range(0, max(w.end_frame(echoes), plain_end)):
+                    touched = w.frame(t, True, grasped, echoes, pushed)
+                    plain = w.frame(t, True)
+                    differ = [r for r in range(w.HEIGHT) if touched[r] != plain[r]]
+                    if t0 <= t < gone:
+                        self.assertIn(differ, ([], [row]), (kind, t0, t))
+                    else:
+                        self.assertEqual(differ, [], (kind, t0, t))
+        self.assertGreater(checked, 50)
+
     def test_pushing_into_empty_field_finds_nothing(self):
         self.assertIsNone(self.w.push(self.w.end_frame() - 1, {}, [], set()))
 

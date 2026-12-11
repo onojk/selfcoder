@@ -125,7 +125,9 @@ def frame(t, color=True, grasped=None, echoes=(), pushed=()):
         age = t - start
         x = WIDTH - age // speed
         g = shade(age / lifespan(word, speed))
-        if i in grasped:
+        # a reach acts from its own frame on; before it, the thought drifted
+        # as if it never would be reached (the past is not rewritten by a grab)
+        if i in grasped and t >= grasped[i]:
             since = t - grasped[i]
             # reached for, it hurries on away from the hand; pushed, it is
             # shoved back the way it came

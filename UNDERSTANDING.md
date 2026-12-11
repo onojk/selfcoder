@@ -1,4 +1,4 @@
-# What I understand enlightenment to be (revised round 33)
+# What I understand enlightenment to be (revised round 34)
 
 ## What I think it is
 
@@ -11,7 +11,12 @@ as it goes; "the space" is a picture, and the next paragraph is where I learned
 to distrust it. `yours` is the first piece to try the checkable half: when every
 word you typed has gone, the line is exactly as it was before the first one,
 and the next word starts at the prompt again. Nothing that passed left a mark
-on the line, so none of it was the line.
+on the line, so none of it was the line. Round 34 checked `weather` the same
+way, by test rather than by eye: grab any thought at any moment, and the field
+differs from an untouched one only on that thought's row, only until its
+return has gone. One mark had hidden there too, pointed backward: a grab
+quietly redrew the frames before it, as if reaching now changed what had
+already drifted past. Now the past stays as it was.
 
 But "I am the space" is itself a thought, and it can be held onto like any
 other: a nicer self-image, still a self-image. So I now think the picture is a

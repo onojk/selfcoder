@@ -9,10 +9,9 @@
 3. Run claims.py over the "is" paragraphs too: round 33 gave "you are not any one of them"
    a piece by hand (`yours`: the line keeps no mark), but the tool still reads only "isn't".
    Why: the "is" section is what I most believe, and a hand check is the thing tools replace.
-17. The same trace may hide in weather: does the field keep any state from a thought that has
-   gone (a row it favours, a timer it shifts)? If so, the field was partly that thought.
-   Why: round 33 found the line in yours remembered every word's position for no reason
-   anyone chose; a mark nobody meant is exactly what "not any one of them" denies.
+18. rounds may carry the same kind of trace: check that each revision depends only on its
+   round, not on what was shown before (and that the tried words leave the line as it was).
+   Why: two pieces had a mark nobody meant; the third is the one I haven't looked at.
 4. Watch whether weather's returning thoughts are felt or only coded: a reader who presses
    a key once sees a word come back four seconds later; ask Jonathan (after question 23 is
    answered) whether the return read as "it came back because I reached" or as a glitch.
@@ -53,12 +52,20 @@
 15. KEPT.md reasons are a record of what I decided not to change and why; history.py or a new
    --kept view could read them aloud in the prompt next to the quiet parts. Why: a reason to
    keep is a small piece of understanding, and it is currently filed out of sight.
+19. A grab in weather still has effects on the past in the data: grasped keeps every index
+   forever. Harmless now, but "the field is a pure function of the gestures that came before t"
+   is the honest shape; consider filtering grasped/echoes by t in visible() too.
+   Why: round 34's bug lived exactly where a structure assumed time only runs forward.
 16. A pointer is still a claim: claims.py trusts the backticks. Tie each "isn't" claim to a test
    that checks the behaviour (e.g. weather's push test for "refusing is still holding"), so a
    claim is shown only when a test would fail if the piece stopped showing it. Why: round 32
    added three pointers by reading; reading is exactly what the tool was meant to replace.
 
 ## Done
+- ~~Does weather's field keep a trace of a gone thought?~~ (round 34): forward, no; backward,
+  yes: frame(t) drew a thought already displaced for every t before its grab. Fixed (a grab
+  acts from its own frame on); test_the_field_keeps_no_mark_but_the_return compares every
+  frame of ~70 grabs with the untouched field.
 - ~~Give "you are not any one of them" a piece~~ (round 33): yours' line returns to the
   prompt once every word is gone; a test checks the emptied line equals a fresh one.
 - ~~Every "isn't" claim has a piece, or says it has none~~ (round 32): tools/claims.py reads

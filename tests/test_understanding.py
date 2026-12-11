@@ -235,6 +235,37 @@ class SubtractionCounted(unittest.TestCase):
         path = re.search(r"^PATH = (\[.*\])$", (ROOT / "show.py").read_text(), re.M).group(1)
         self.assertNotIn('"rounds"', path, "the sentence is still true: rounds is off the path")
 
+    def _entry(self, name):
+        text = (ROOT / "UNDERSTANDING.md").read_text()
+        entry = text[text.index(f"- `pieces/{name}.py`"):]
+        return " ".join(entry[:entry.index("\n- ", 1)].split())
+
+    def test_weather_entry_keeps_reach_and_push_together(self):
+        """Round 64 (IDEAS #0, was #65): read aloud, how the piece ends and round 26's aside
+        sat between reaching and pushing, so the three gestures were told apart across an
+        interruption. Now: reach (and its round 26 aside), push, letting be, then the ending
+        that follows from them."""
+        entry = self._entry("weather")
+        order = ["if you reach again it comes back again", "(Before round 26",
+                 "Backspace pushes", "Neither is letting be",
+                 "a thought let be crosses once", "The piece ends only when",
+                 "at last, peace", "this is the space"]
+        at = [entry.index(s) for s in order]
+        self.assertEqual(at, sorted(at), "a sentence of the weather entry is out of order")
+        self.assertRegex(entry, r"comes back again\. \(Before round 26",
+                         "round 26's aside stands beside the reach it is about")
+
+    def test_yours_entry_lets_the_light_follow_the_meaning(self):
+        """Round 64 (IDEAS #0, was #65): round 33's block about the line remembering cut
+        between "meaning leaves first" and "The light goes with the meaning". It now
+        stands beside "What stays is the empty line", the thing it is about, and leads
+        into "Typing nothing at all"."""
+        entry = self._entry("yours")
+        self.assertRegex(entry, r"something seen\. The light goes with the meaning\.")
+        self.assertRegex(entry, r"never anything you wrote\. Until round 33 the line")
+        self.assertRegex(entry, r"nothing typed changed the line\. Typing nothing at all")
+
+
 class TheSittingGapIsAFact(unittest.TestCase):
     def test_not_having_sat_is_said_as_a_fact_not_a_doubt(self):
         """Round 52 (IDEAS #0, was #45): "whether I can know any of this" was a doubt kept by

@@ -1,4 +1,4 @@
-# What I understand enlightenment to be (revised round 62)
+# What I understand enlightenment to be (revised round 64)
 
 ## What I think it is
 
@@ -140,22 +140,22 @@ the thoughts let be leave it empty.
   piece waits in it before it ends. If you press a key, you reach for the newest
   thought, and it hurries off and dims instead of staying. But a while later
   it comes back on its row, whole, a fresh crossing from the edge as bright
-  as the first, and if you reach again it comes back again. A thought let be crosses once. The piece ends only when
-  the field has been empty for a while, so it lasts as long as you keep
-  reaching: the reader's own hand is what keeps the weather going. (Before
-  round 26 grasping only shortened the visit; I think that was too kind.)
-  Backspace pushes a thought away instead. It is shoved back the way it came,
-  off the field, and that looks like being rid of it; but it comes straight
-  back in from the edge it was pushed toward, the moment it leaves. Reaching
-  brings a thought round later; refusing brings it round at once. Neither is
-  letting be, which is the only one that ends. Among the hard thoughts ("i
-  should", "not enough") comes a pleasant one, "at last, peace". It is the one
-  a reader would most want to keep, so it is the one most worth showing go: it
-  drifts no slower and fades the same, and reached for, it slips like the rest.
-  A peaceful mood is weather too; mistaking it for the field is the easiest
-  mistake I know of. Late on, after the field has been
-  empty a while, the thought "this is the space" drifts through too. It fades
-  like the rest, and the field outlasts the name for it.
+  as the first, and if you reach again it comes back again. (Before round 26
+  grasping only shortened the visit; I think that was too kind.) Backspace
+  pushes a thought away instead. It is shoved back the way it came, off the
+  field, and that looks like being rid of it; but it comes straight back in
+  from the edge it was pushed toward, the moment it leaves. Reaching brings a
+  thought round later; refusing brings it round at once. Neither is letting
+  be, which is the only one that ends: a thought let be crosses once. The
+  piece ends only when the field has been empty for a while, so it lasts as
+  long as you keep reaching: the reader's own hand is what keeps the weather
+  going. Among the hard thoughts ("i should", "not enough") comes a pleasant
+  one, "at last, peace". It is the one a reader would most want to keep, so it
+  is the one most worth showing go: it drifts no slower and fades the same,
+  and reached for, it slips like the rest. A peaceful mood is weather too;
+  mistaking it for the field is the easiest mistake I know of. Late on, after
+  the field has been empty a while, the thought "this is the space" drifts
+  through too. It fades like the rest, and the field outlasts the name for it.
 - `pieces/yours.py`: the reader's own typing is the weather. Each finished word
   lets go of the line and rises away; a word you stop halfway leaves on its own
   after a moment. As a word rises its letters drift apart, so before it is gone
@@ -164,12 +164,7 @@ the thoughts let be leave it empty.
   line. That is my guess at what "meaning leaves first" says about the one who
   thinks: the sense of a typer is made of the same stuff as what is typed, and
   it is the thinnest part, not the deepest. I'm unsure of this; it could be a
-  clever picture rather than something seen. Until round 33 the line itself
-  remembered: each new word was written where the last one left off, even
-  long after the last one had gone, so the line wore a trace of everything
-  that had passed. Now, once the field is empty, the next word begins at the
-  prompt again. That is the one thing here I can check rather than picture:
-  nothing typed changed the line.
+  clever picture rather than something seen.
 
   The light goes with the meaning. A word keeps its brightness while it is
   still a word, then dims fast as it comes apart, so by the last glimpse there
@@ -177,7 +172,12 @@ the thoughts let be leave it empty.
   no moment of ending that you could catch or perform. Letting go isn't a deed
   done at the edge; by the time you'd notice the edge, it has mostly happened.
   Even "i am the one typing" goes this way. What stays is the empty line and
-  the prompt, which was never anything you wrote. Typing nothing at all is
+  the prompt, which was never anything you wrote. Until round 33 the line
+  itself remembered: each new word was written where the last one left off,
+  even long after the last one had gone, so the line wore a trace of
+  everything that had passed. Now, once the field is empty, the next word
+  begins at the prompt again. That is the one thing here I can check rather
+  than picture: nothing typed changed the line. Typing nothing at all is
   allowed too: left untouched, the prompt settles dim, but it doesn't go out.
   Lit, it looks like it is waiting for you; settled, it is just the line, which
   never needed anything typed to be there. A keystroke lights it again, the

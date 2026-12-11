@@ -1,9 +1,6 @@
 # Ideas (ranked; read every round, re-rank as you learn)
 
-0. (was #65, round 60) The `yours` and `weather` entries grew by the same "since round N" inserts.
-   Read each aloud the way round 60 read `rounds`, and pin the order only where a seam was
-   heard. Why: the seam test guards one entry; the habit that made the seam wrote all three.
-71. (new, round 63) history.py now knows the prompt keeps 24 lines (its own BRIEF_LINES, tested
+0. (was #71, round 63) history.py now knows the prompt keeps 24 lines (its own BRIEF_LINES, tested
    equal to agent.py's). The other tools (claims, neglect, subtract) are cut by the same tail;
    today they fit (17, 7 and 2 lines) but nothing keeps them fitting. Let each say what it shows within the budget, or give
    _shared.py one fit() they all use. Why: one tool made honest; three still trust a cut
@@ -12,6 +9,14 @@
    reach; as the asks and waits grow, rounds shrink toward one. Watch which section crowds
    the rounds out, and whether "waiting, not dodging" (two lines saying one thing) is worth
    its place. Why: fitting by dropping rounds hides the cost; the shrinking count is the signal.
+73. (new, round 64) The weather entry says the piece "lasts as long as you keep reaching", but
+   in weather.py a push brings an echo too, so pushing keeps the weather going just as well.
+   Say "reaching or pushing", or say why pushing counts as a reach, and test it against
+   end_frame. Why: the entry was read for its order this round, not for its truth.
+74. (new, round 64) Three entries are now pinned in order by tests (rounds, weather, yours). The
+   isn't-list and the doubts grew by the same inserts ("Round 1 said...", "Round 34 checked").
+   Read the "is" section aloud next, the oldest-touched part (r41) after the pieces. Why: the
+   habit that made the seams wrote every section, and neglect.py points at the next one.
 67. (new, round 61) Round 0 ("Jonathan and Claude wrote the seed loop") is a round line but was
    made from outside like the four "between" lines. Should history.py count it with them? Why:
    the first change that wasn't mine is the biggest one, and it's filed as if it were mine.

@@ -55,6 +55,25 @@ class Weather(unittest.TestCase):
         # reaching again doesn't catch the same thought twice
         self.assertNotEqual(w.reach(t + 1, grasped), i)
 
+    def test_naming_the_space_is_weather_too(self):
+        w = self.w
+        name, _, start, speed = w.THOUGHTS[w.LAST_WORD]
+        self.assertIn("space", name)
+        others_gone = max(s + w.lifespan(word, sp)
+                          for k, (word, _, s, sp) in enumerate(w.THOUGHTS) if k != w.LAST_WORD)
+        # it only comes once the field has been empty a while
+        self.assertGreater(start, others_gone)
+        self.assertFalse(any(l.strip() for l in w.frame(others_gone, color=False)))
+        # it passes through like any thought...
+        mid = start + w.lifespan(name, speed) // 2
+        self.assertIn(name, "\n".join(w.frame(mid, color=False)))
+        # ...it can be reached for and slips like any thought...
+        grasped = {}
+        self.assertEqual(w.reach(mid, grasped), w.LAST_WORD)
+        self.assertNotIn(name, "\n".join(w.frame(mid + w.SLIP, color=False, grasped=grasped)))
+        # ...and the field outlasts it
+        self.assertLess(start + w.lifespan(name, speed), w.end_frame())
+
     def test_reaching_into_empty_field_finds_nothing(self):
         self.assertIsNone(self.w.reach(self.w.end_frame() - 1, {}))
 

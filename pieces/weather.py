@@ -1,9 +1,10 @@
 #!/usr/bin/env python3
 """weather: thoughts drift across a still field and fade. The field stays.
 
-Run it and watch. Press any key to reach for a thought: it slips away faster
+Run it and watch. Late on, the thought that names the field arrives; it passes
+like the others. Press any key to reach for a thought: it slips away faster
 than it would have gone on its own. Ctrl-C leaves at any time.
-  python3 pieces/weather.py          # the full piece (about 25 seconds)
+  python3 pieces/weather.py          # the full piece (about 50 seconds)
   python3 pieces/weather.py --once   # one frame, then exit
 """
 import argparse, os, select, sys, time
@@ -18,7 +19,11 @@ THOUGHTS = [
     ("remember", 6, 70, 4),
     ("me", 4, 100, 3),
     ("later", 1, 120, 2),
+    # after the others have gone, the idea of the stillness arrives.
+    # it is weather too: it drifts, fades, and the field outlasts it.
+    ("this is the space", 4, 400, 2),
 ]
+LAST_WORD = len(THOUGHTS) - 1  # the thought that names the field
 QUIET = 70  # frames of empty field after the last thought has gone
 SLIP = 8    # frames a grasped thought takes to slip out of reach
 

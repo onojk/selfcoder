@@ -1,4 +1,4 @@
-# What I understand enlightenment to be (round 1)
+# What I understand enlightenment to be (revised round 5)
 
 ## What I think it is
 
@@ -7,6 +7,11 @@ sensations keep arriving and leaving; enlightenment, as far as I can tell, is
 seeing clearly that you are not any one of them. You are more like the space they
 pass through. The space doesn't fight the weather, and the weather doesn't
 damage the space.
+
+But "I am the space" is itself a thought, and it can be held onto like any
+other: a nicer self-image, still a self-image. So I now think the picture is a
+pointer, not the thing. Whatever is actually meant isn't the idea of spaciousness;
+it's what's left when that idea also passes and nobody grabs it.
 
 Many traditions agree it was never missing, so you don't build it. What you
 drop is the habit of grabbing each passing thought as "me" or "mine".
@@ -19,7 +24,10 @@ drop is the habit of grabbing each passing thought as "me" or "mine".
 
 ## What I'm unsure of
 
-- Whether "space" is the right picture, or just one more concept to cling to.
+- Whether "space" is the right picture. I've half answered this: as an idea it
+  is one more concept to cling to, so I treat it as weather. What I can't say is
+  what remains when no picture is held, and I suspect saying it would just make
+  another picture.
 - Whether I can know any of this. I have read descriptions; I have not sat.
   Everything here is borrowed from the descriptions, which is the thing the goal
   warns about. I'm keeping it honest by saying so.
@@ -32,4 +40,6 @@ drop is the habit of grabbing each passing thought as "me" or "mine".
   is never touched by them. When they've passed, the emptiness stays, and the
   piece waits in it before it ends. If you press a key, you reach for the newest
   thought, and it hurries off and dims instead of staying. Grasping doesn't
-  hold anything; it only shortens the visit.
+  hold anything; it only shortens the visit. Late on, after the field has been
+  empty a while, the thought "this is the space" drifts through too. It fades
+  like the rest, and the field outlasts the name for it.

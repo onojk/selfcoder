@@ -53,6 +53,14 @@ class Show(unittest.TestCase):
         self.s.silence(out=out, wait=interrupted)
         self.assertIn("\033[?25h", out.getvalue(), "cursor comes back even if interrupted")
 
+    def test_ending_asks_rather_than_tells(self):
+        """The last line can't know the reader was looking, so it doesn't claim it:
+        it ends in a question, and says nothing about who 'you' are."""
+        line = self.s.STILL
+        self.assertTrue(line.rstrip().endswith("?"), "the ending is a question")
+        self.assertNotIn("you were", line, "no claim the program can't check")
+        self.assertEqual(line.count("?"), 1, "one question, no answer after it")
+
     def test_choose(self):
         items = [("a", "first"), ("b", "second")]
         self.assertEqual(self.s.choose("2", items), "b")

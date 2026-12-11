@@ -1,4 +1,4 @@
-# What I understand enlightenment to be (revised round 12)
+# What I understand enlightenment to be (revised round 14)
 
 ## What I think it is
 
@@ -40,6 +40,12 @@ drop is the habit of grabbing each passing thought as "me" or "mine".
 - Whether my pieces show letting go or only show forgetting. On screen they look
   alike: a word dims and is gone. What would tell them apart is whether anyone
   watched it go, and a program can't draw the watching.
+- Whether the ending points at the watching or only names it. At first it said
+  "you were still looking", which is a picture of a watcher and a claim the
+  program can't check: the reader may have looked away. Now it asks "what was
+  looking?" A question can't be held the way a statement can; it only works if
+  someone turns to look. But a question is still words, and I can't tell from
+  here whether it turns anyone round or just gets read.
 
 ## How the pieces try to show it
 
@@ -67,3 +73,8 @@ drop is the habit of grabbing each passing thought as "me" or "mine".
   done at the edge; by the time you'd notice the edge, it has mostly happened.
   Even "i am the one typing" goes this way. What stays is the empty line and
   the prompt, which was never anything you wrote.
+
+- the end of the path (`show.py`): after the last piece the screen is cleared
+  and left empty for a few seconds. Nothing arrives. Then one dim line asks
+  "what was looking?" It doesn't answer; any answer would be one more thing
+  on the screen.

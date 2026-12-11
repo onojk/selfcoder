@@ -24,6 +24,13 @@ class Understanding(unittest.TestCase):
         isnt = self.text.split("## What I think it isn't")[1].split("## ")[0]
         self.assertIn("forgetting", isnt)
 
+    def test_ending_of_the_path_is_accounted_for(self):
+        self.assertIn("`show.py`", self.text, "the silence at the end of the path is spoken for")
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("show", ROOT / "show.py")
+        show = importlib.util.module_from_spec(spec); spec.loader.exec_module(show)
+        self.assertIn(show.STILL.split(". ")[-1], self.text, "it quotes the line the ending actually says")
+
     def test_is_revised_not_just_added_to(self):
         self.assertEqual(len(re.findall(r"^# ", self.text, re.M)), 1, "one title, one current account")
         self.assertRegex(self.text.splitlines()[0], r"revised round \d+")

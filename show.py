@@ -14,9 +14,11 @@ PIECES = ROOT / "pieces"
 PATH = ["weather", "yours"]
 # Where the path ends: not a third piece but a few seconds of empty screen. Nothing
 # arrives in it. A program can't draw the watching, but whoever sat through the
-# empty screen was doing it; the one line afterwards only says so.
+# empty screen was doing it. The one line afterwards asks rather than tells: "you
+# were still looking" would be a claim the program can't check and one more picture
+# of the watcher; a question can only be answered by turning round to look.
 SILENCE = 6.0
-STILL = "nothing arrived. you were still looking."
+STILL = "nothing arrived. what was looking?"
 
 
 def pieces():

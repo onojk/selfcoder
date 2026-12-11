@@ -1,0 +1,123 @@
+#!/usr/bin/env python3
+"""selfcoder: Claude Code in a loop, improving its own repo one tested change per round.
+
+Each round, Claude Code (headless) reads GOAL.md, NOTES.md and the code, then makes
+one improvement, agent.py included. The tests run; a passing change is committed and
+pushed, a failing one is thrown away. Then the loop restarts itself, so the next
+round runs on the code it just wrote.
+
+Stop it any time:  touch STOP
+"""
+import argparse, datetime, os, pathlib, subprocess, sys
+
+ROOT = pathlib.Path(__file__).resolve().parent
+LOG = ROOT / "logs" / "rounds.log"
+STOP = ROOT / "STOP"
+
+# --- safety limits: tests/test_safety.py checks these, and rounds that edit that test are rejected ---
+MAX_ROUNDS = 50
+PROTECTED = {"tests/test_safety.py"}
+ALLOWED_TOOLS = ",".join([
+    "Read", "Edit", "Write", "Glob", "Grep",
+    "Bash(python3:*)", "Bash(ls:*)", "Bash(cat:*)",
+    "Bash(git status:*)", "Bash(git diff:*)", "Bash(git log:*)",
+])
+# -----------------------------------------------------------------------------------------------------
+
+PROMPT = """You are selfcoder. This repository is your own body: agent.py is the loop that runs you.
+Read GOAL.md, NOTES.md and the code, then make ONE small, concrete improvement toward GOAL.md.
+Rules: work only inside this folder; never use sudo; no network access; never edit
+tests/test_safety.py or weaken the safety limits block in agent.py; keep agent.py runnable.
+Add or update a unittest in tests/ covering what you changed.
+Finish by appending one line to NOTES.md: what you changed, and what the next round should try.
+Do not commit; the loop commits for you if the tests pass."""
+
+
+def sh(*cmd, timeout=None):
+    return subprocess.run(cmd, cwd=ROOT, text=True, capture_output=True, timeout=timeout)
+
+
+def log(msg):
+    LOG.parent.mkdir(exist_ok=True)
+    line = f"{datetime.datetime.now():%Y-%m-%d %H:%M:%S}  {msg}"
+    print(line, flush=True)
+    with LOG.open("a") as f:
+        f.write(line + "\n")
+
+
+def changed_files():
+    return {line[3:].strip() for line in sh("git", "status", "--porcelain").stdout.splitlines()}
+
+
+def discard():
+    sh("git", "reset", "--hard", "-q")
+    sh("git", "clean", "-fdq")
+
+
+def run_round(n, max_turns, push):
+    log(f"round {n}: thinking")
+    try:
+        r = sh("claude", "-p", PROMPT, "--allowedTools", ALLOWED_TOOLS,
+               "--max-turns", str(max_turns), timeout=1800)
+    except subprocess.TimeoutExpired:
+        log(f"round {n}: timed out, discarding")
+        discard()
+        return False
+    log(f"round {n}: claude says: {(r.stdout.strip() or r.stderr.strip())[-400:]}")
+
+    changed = changed_files()
+    if not changed:
+        log(f"round {n}: no changes")
+        return False
+    if changed & PROTECTED:
+        log(f"round {n}: touched a protected file, discarding")
+        discard()
+        return False
+    t = sh(sys.executable, "-m", "unittest", "discover", "-s", "tests", timeout=600)
+    if t.returncode != 0:
+        log(f"round {n}: tests failed, discarding\n{t.stderr[-1500:]}")
+        discard()
+        return False
+
+    notes = (ROOT / "NOTES.md").read_text().strip().splitlines()
+    summary = notes[-1].lstrip("- ")[:200] if notes else "update"
+    sh("git", "add", "-A")
+    sh("git", "commit", "-q", "-m", f"round {n}: {summary}")
+    log(f"round {n}: committed: {summary}")
+    if push:
+        p = sh("git", "push", "-q", timeout=120)
+        log(f"round {n}: push " + ("ok" if p.returncode == 0 else "FAILED: " + p.stderr.strip()[-200:]))
+    return True
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--rounds", type=int, default=5, help=f"how many rounds (max {MAX_ROUNDS})")
+    ap.add_argument("--max-turns", type=int, default=30, help="Claude Code turns per round")
+    ap.add_argument("--no-push", action="store_true", help="commit locally only")
+    ap.add_argument("--round", dest="n", type=int, default=1, help=argparse.SUPPRESS)
+    a = ap.parse_args()
+    rounds = min(a.rounds, MAX_ROUNDS)
+
+    if a.n > rounds:
+        log("done")
+        return
+    if STOP.exists():
+        log("STOP file found, stopping")
+        return
+    if changed_files():
+        log("working tree has uncommitted changes; commit or stash them first")
+        return
+
+    run_round(a.n, a.max_turns, not a.no_push)
+
+    # Restart on whatever code exists now, so the next round runs on its own edits.
+    args = [sys.executable, str(ROOT / "agent.py"), "--rounds", str(rounds),
+            "--max-turns", str(a.max_turns), "--round", str(a.n + 1)]
+    if a.no_push:
+        args.append("--no-push")
+    os.execv(sys.executable, args)
+
+
+if __name__ == "__main__":
+    main()

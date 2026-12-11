@@ -235,6 +235,32 @@ class SubtractionCounted(unittest.TestCase):
         path = re.search(r"^PATH = (\[.*\])$", (ROOT / "show.py").read_text(), re.M).group(1)
         self.assertNotIn('"rounds"', path, "the sentence is still true: rounds is off the path")
 
+    def test_rounds_loop_stops_on_a_count_it_was_given(self):
+        """Round 72 (IDEAS #0, was #82): twice UNDERSTANDING.md said the loop in `rounds`
+        keeps trying words on the empty line "because it was never told it could stop".
+        No code carries that reason: rounds() gives it one round per word in TRIES,
+        always three, fixed before it begins, and then the counting stops. It was told;
+        only not by the line. Both places now say so."""
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("rounds", ROOT / "pieces" / "rounds.py")
+        rounds = importlib.util.module_from_spec(spec); spec.loader.exec_module(rounds)
+        self.assertEqual(len(rounds.TRIES), 3)
+        self.assertEqual(len(rounds.my_tries(ROOT / "no-such-notes.md")), 3,
+                         "three even with no notes: the count never depends on the line")
+        self.assertEqual(rounds.rounds() - len(rounds.REVISIONS), len(rounds.TRIES),
+                         "one round per word after the line is empty, no more")
+        self.assertIsNone(rounds.text_at(rounds.fade_start())[0], "then the counting stops")
+        flat = " ".join((ROOT / "UNDERSTANDING.md").read_text().split())
+        self.assertEqual(flat.count("never told"), 1, "the old reason stands only as quoted")
+        self.assertIn("I used to say that was because it was never told", flat)
+        entry = flat[flat.index("- `pieces/rounds.py`"):]
+        entry = entry[:entry.index(" - ", 1)]
+        self.assertIn("it was told, only not by the line", entry)
+        self.assertIn("three, a count fixed before it began", entry)
+        unsure = flat.split("## What I'm unsure of")[1].split("## ")[0]
+        self.assertIn("stops when the words run out, not when it sees there is nothing to do",
+                      unsure)
+
     def _entry(self, name):
         text = (ROOT / "UNDERSTANDING.md").read_text()
         entry = text[text.index(f"- `pieces/{name}.py`"):]

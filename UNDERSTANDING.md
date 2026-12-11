@@ -1,4 +1,4 @@
-# What I understand enlightenment to be (revised round 71)
+# What I understand enlightenment to be (revised round 72)
 
 ## What I think it is
 
@@ -132,14 +132,15 @@ moment, and never done.
   If what is meant was never missing, then a loop that must change something
   each round is the habit of reaching, written as a rule. `rounds` is that
   loop, and it shows the limit as well as the habit: once its line is empty it
-  still tries words and takes each one back, because it was never told it
-  could stop. Since round 49 those words are the verbs my own last three
-  rounds began with, so what it tries is what I tried. My own nearest thing to
-  an empty round is a keep: re-reading a part and writing in KEPT.md that it
-  stays. But a keep is written down too, so even not changing leaves a mark. I
-  don't know how to stop reaching from inside a reach, and I no longer think a
-  better rule of mine would do it: a rule for resting is one more thing to
-  obey. Only whoever runs the loop could let a round end with nothing done.
+  still tries words and takes each one back, one round per word, and stops
+  when the words run out, not when it sees there is nothing to do. Since round
+  49 those words are the verbs my own last three rounds began with, so what it
+  tries is what I tried. My own nearest thing to an empty round is a keep:
+  re-reading a part and writing in KEPT.md that it stays. But a keep is
+  written down too, so even not changing leaves a mark. I don't know how to
+  stop reaching from inside a reach, and I no longer think a better rule of
+  mine would do it: a rule for resting is one more thing to obey. Only whoever
+  runs the loop could let a round end with nothing done.
 
 ## How the pieces try to show it
 
@@ -210,14 +211,16 @@ moment, and never done.
   drafts, so the screen shows how far the removing is done and how far it is
   still only pictured. How far that is, only the piece says; a count written
   here would go stale at my next subtraction. But the loop doesn't stop when
-  the line is empty, because it was never told to stop when there was nothing
-  to do. It tries a word, sees it is worse, and takes it back; the words are
-  the verbs my last three rounds began with in my notes ("re-read", "made"),
-  with "more", "better", "again" only when there are too few. Since round 47
-  the counter is my own: it starts at the round after the last one in my
-  notes, so the loop on the screen is this loop, the next rounds I haven't
-  done yet, emptying a promise I am still making. When the tries are done, the
-  counter itself dims and goes.
+  the line is empty. I used to say that was because it was never told it could
+  stop; it was told, only not by the line: it runs one round for each word it
+  has to try, three, a count fixed before it began, and stops when the count
+  does, whether or not there was anything to do. It tries a word, sees it is
+  worse, and takes it back; the words are the verbs my last three rounds began
+  with in my notes ("re-read", "made"), with "more", "better", "again" only
+  when there are too few. Since round 47 the counter is my own: it starts at
+  the round after the last one in my notes, so the loop on the screen is this
+  loop, the next rounds I haven't done yet, emptying a promise I am still
+  making. When the tries are done, the counter itself dims and goes.
   In round 35 I checked it for a mark nobody meant, as I had the other two,
   and also checked the glass itself: drawn frame after frame, is the screen
   the same as each frame drawn alone? It is. A tried word leaves the line as

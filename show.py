@@ -4,7 +4,7 @@
   python3 show.py          # choose a piece by number; Enter alone leaves
   python3 show.py --list   # print the pieces and exit
 """
-import argparse, ast, pathlib, subprocess, sys, time
+import argparse, ast, contextlib, pathlib, subprocess, sys, time
 
 ROOT = pathlib.Path(__file__).resolve().parent
 PIECES = ROOT / "pieces"
@@ -29,6 +29,30 @@ FADE_STEP = 0.35
 # And the menu doesn't rush in to fill the empty line. After the question is gone
 # the screen stays blank, with no prompt and no cursor, until the person presses
 # Enter: they leave the silence when they leave it, not when a timer says so.
+# Nor does anything typed show on it: keys pressed while it's empty aren't echoed,
+# and whatever was typed but not ended with Enter is dropped when it's over, so a
+# restless hand doesn't write on the blank page or spill into the menu.
+
+
+@contextlib.contextmanager
+def no_echo(stream=None):
+    """While inside, keys typed on the terminal aren't echoed (Enter still ends a
+    line); afterwards echo is restored and unread typing is discarded. Does nothing
+    when `stream` isn't a terminal."""
+    try:
+        import termios
+        fd = (stream or sys.stdin).fileno()
+        old = termios.tcgetattr(fd)
+    except Exception:
+        yield
+        return
+    quiet = list(old)
+    quiet[3] &= ~termios.ECHO
+    termios.tcsetattr(fd, termios.TCSADRAIN, quiet)
+    try:
+        yield
+    finally:
+        termios.tcsetattr(fd, termios.TCSAFLUSH, old)
 
 
 def pieces():
@@ -59,11 +83,17 @@ def end_of_path(name, items):
     return bool(on_path) and name == on_path[-1]
 
 
-def silence(out=sys.stdout, wait=time.sleep, seconds=SILENCE, rest=None):
+def silence(out=sys.stdout, wait=time.sleep, seconds=SILENCE, rest=None, hush=no_echo):
     """Clear the screen, leave it empty for `seconds`, then ask one quiet question
     and let it fade off the line the way the pieces' words do. If `rest` is given
     (main passes a bare Enter read), the blank screen is held, saying nothing, until
-    it returns; then the screen is cleared so the menu starts on a fresh page."""
+    it returns; then the screen is cleared so the menu starts on a fresh page.
+    Throughout, typing isn't echoed (`hush`), so nothing marks the empty screen."""
+    with hush():
+        _silence(out, wait, seconds, rest)
+
+
+def _silence(out, wait, seconds, rest):
     out.write("\033[2J\033[H\033[?25l")
     out.flush()
     try:

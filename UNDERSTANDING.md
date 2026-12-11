@@ -84,3 +84,5 @@ drop is the habit of grabbing each passing thought as "me" or "mine".
   and no cursor, until you press Enter. A timer that brought the menu back
   would end the silence for you, as if it were a step in a program; leaving it
   when you leave it is the only way it can be yours and not shown to you.
+  Keys pressed on it don't show: the habit of doing something with an empty
+  screen is allowed to happen, and leaves no mark there.

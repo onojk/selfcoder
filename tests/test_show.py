@@ -97,6 +97,32 @@ class Show(unittest.TestCase):
         src = (ROOT / "show.py").read_text()
         self.assertIn("silence(rest=input)", src, "main holds the blank screen for Enter")
 
+    def test_typing_does_not_mark_the_blank_screen(self):
+        """Echo is off for the whole silence and restored after, on a real terminal."""
+        import io, os, termios
+        master, slave = os.openpty()
+        try:
+            tty = os.fdopen(slave, "r", closefd=False)
+            echoing = lambda: bool(termios.tcgetattr(slave)[3] & termios.ECHO)
+            self.assertTrue(echoing())
+            seen = []
+            self.s.silence(out=io.StringIO(), wait=lambda _: seen.append(echoing()),
+                           rest=lambda: seen.append(echoing()),
+                           hush=lambda: self.s.no_echo(tty))
+            self.assertTrue(seen and not any(seen), "no echo while the screen is empty")
+            self.assertTrue(echoing(), "echo comes back afterwards")
+
+            def gone():
+                raise KeyboardInterrupt
+            self.s.silence(out=io.StringIO(), wait=lambda _: None, rest=gone,
+                           hush=lambda: self.s.no_echo(tty))
+            self.assertTrue(echoing(), "echo comes back after Ctrl-C too")
+        finally:
+            os.close(master)
+            os.close(slave)
+        with self.s.no_echo(io.StringIO()):
+            pass  # not a terminal: does nothing, doesn't fail
+
     def test_ending_asks_rather_than_tells(self):
         """The last line can't know the reader was looking, so it doesn't claim it:
         it ends in a question, and says nothing about who 'you' are."""

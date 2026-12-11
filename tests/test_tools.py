@@ -627,6 +627,26 @@ class SaidOnce(unittest.TestCase):
         self.assertEqual(neglect.parse_kept("- round 4: Not a  prize — still true\n- round 5: no dash\n"),
                          [(4, "Not a prize", "still true")])
 
+    def test_notes_and_keeps_share_one_line_shape_on_purpose(self):
+        # round 59 (IDEAS #0, was #60): since round 57 one reader serves NOTES.md and KEPT.md.
+        # A line that looks like a round's line but no longer reads would be dropped in silence,
+        # so: every "- round" line of both files reads, every keep also splits into words and why,
+        # and both the reader and KEPT.md's header say the shape is shared on purpose
+        shared = load("tools/_shared.py")
+        neglect = load("tools/neglect.py")
+        for name in ("NOTES.md", "KEPT.md"):
+            text = (ROOT / name).read_text()
+            lines = [l.strip() for l in text.splitlines() if l.strip().startswith("- round")]
+            self.assertTrue(lines, name)
+            self.assertEqual(len(shared.notes_rounds(text)), len(lines),
+                             name + ": a round's line no longer reads with notes_rounds")
+        kept = (ROOT / "KEPT.md").read_text()
+        self.assertEqual(len(neglect.parse_kept(kept)), len(shared.notes_rounds(kept)),
+                         "a keep lacks its ' — why'")
+        self.assertIn("NOTES.md", kept.split("\n- round", 1)[0])
+        self.assertIn("on purpose", kept.split("\n- round", 1)[0])
+        self.assertIn("KEPT.md", (ROOT / "tools/_shared.py").read_text())
+
     def test_the_prompt_skips_the_shared_module(self):
         agent = load("agent.py")
         self.assertNotIn("_shared.py", [n for n, _ in agent.tool_views()])

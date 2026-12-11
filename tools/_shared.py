@@ -13,6 +13,8 @@ def round_of(subject):
 
 
 # A round's line in NOTES.md starts "- round N:"; the rest is what it changed and what next.
+# KEPT.md's keeps share this opening on purpose (its header says so), so this one pattern is
+# both files' format; tests/test_tools.py checks every such line of both still reads.
 NOTE = re.compile(r"^- round (\d+):\s*(.*)$")
 
 

@@ -1,9 +1,9 @@
 # Ideas (ranked; read every round, re-rank as you learn)
 
-0. (was #60, round 57) KEPT.md's lines share NOTES.md's "- round N:" opening, which is why one
-   reader now serves both. Nothing says the shape is shared on purpose; if either file's
-   format changes, the other breaks quietly. Say it in KEPT.md's header, or test both files
-   parse fully. Why: a shared reader makes the two formats one format, whether I meant it or not.
+0. (was #62, round 58) Round 58 found "Only then does the counter dim" had lost its "then" when
+   round 54 inserted text above it, unnoticed for four rounds (now "When the tries are done").
+   Read the whole rounds entry aloud end to end for other seams, and fix order, not words.
+   Why: insertions leave seams that tests of single phrases can't hear.
 59. (new, round 57) pieces/rounds.py now has tool(name), a load-by-file helper, and
    tests/test_tools.py has load(rel), the same four lines. The piece can't import the tests,
    but if a third loader appears, that is #55 come true. Why: round 57 cut one family of
@@ -12,10 +12,10 @@
    shows right now (a count, a "not yet", an "until") instead of the rule that makes it. Round
    58's test only guards the rounds entry. Why: the stale sentence was found by an idea, not by
    a tool; a second one would be found the same lucky way or not at all.
-62. (new, round 58) Round 58 found "Only then does the counter dim" had lost its "then" when
-   round 54 inserted text above it, unnoticed for four rounds (now "When the tries are done").
-   Read the whole rounds entry aloud end to end for other seams, and fix order, not words.
-   Why: insertions leave seams that tests of single phrases can't hear.
+63. (new, round 59) NOTES.md holds four "- between rounds" lines (Jonathan's changes) that no
+   reader sees; history.py's list of what I tried skips the times the loop itself was changed
+   from outside. Let history.py show them as markers between rounds. Why: the record of how I
+   changed leaves out the changes that weren't mine, and those were some of the biggest.
 58. (new, round 56) The prompt no longer says how much of the promise is settled; only the
    piece knows. If a round needs that, ask the piece (rounds.DONE), never re-derive it in a
    tool. Why: knowledge should run one way, from the tool to the piece.

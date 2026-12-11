@@ -3,7 +3,9 @@
 Parts of UNDERSTANDING.md I re-read and chose not to change. tools/neglect.py counts a keep
 as looking, so honest keeping doesn't have to pretend to be revising. One line per keep:
 "- round N: <the part's opening words> — <why it stays as it is>". If the part is later
-rewritten so its opening changes, neglect.py lists the mark as stale.
+rewritten so its opening changes, neglect.py lists the mark as stale. The "- round N:" opening
+is NOTES.md's on purpose: one reader (tools/_shared.py notes_rounds) reads both files, so a change
+to the shape here or there must change it in both, and a test checks every line of both still reads.
 
 - round 31: But "I am the space" is itself a thought — the opening now points here for why "the space" is held loosely; without it the opening's distrust has no reason. Not a repeat: the opening says what I keep, this says why.
 - round 31: Not forgetting, and not going numb — re-read against weather and yours: both still end in an empty line, so "the empty line alone proves nothing" is still the honest limit of what they show.

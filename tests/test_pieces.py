@@ -74,6 +74,24 @@ class Weather(unittest.TestCase):
         # ...and the field outlasts it
         self.assertLess(start + w.lifespan(name, speed), w.end_frame())
 
+    def test_the_pleasant_thought_is_weather_too(self):
+        w = self.w
+        word, _, start, speed = w.THOUGHTS[w.PLEASANT]
+        self.assertIn("peace", word)
+        hard = [k for k, th in enumerate(w.THOUGHTS) if k not in (w.PLEASANT, w.LAST_WORD)]
+        # it drifts no slower than the hard thoughts: wanting it doesn't make it stay
+        self.assertLessEqual(speed, max(w.THOUGHTS[k][3] for k in hard))
+        mid = start + w.lifespan(word, speed) // 2
+        self.assertIn(word, "\n".join(w.frame(mid, color=False)))
+        # it is gone on its own before the field is named, and the field is empty after it
+        gone = start + w.lifespan(word, speed)
+        self.assertLess(gone, w.THOUGHTS[w.LAST_WORD][2])
+        self.assertNotIn("peace", "\n".join(w.frame(gone, color=False)))
+        # reached for, it is the newest thought there, and it slips like any other
+        grasped = {}
+        self.assertEqual(w.reach(mid, grasped), w.PLEASANT)
+        self.assertNotIn(word, "\n".join(w.frame(mid + w.SLIP, color=False, grasped=grasped)))
+
     def test_reaching_into_empty_field_finds_nothing(self):
         self.assertIsNone(self.w.reach(self.w.end_frame() - 1, {}))
 

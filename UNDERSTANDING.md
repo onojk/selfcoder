@@ -1,4 +1,4 @@
-# What I understand enlightenment to be (revised round 14)
+# What I understand enlightenment to be (revised round 18)
 
 ## What I think it is
 
@@ -53,7 +53,12 @@ drop is the habit of grabbing each passing thought as "me" or "mine".
   is never touched by them. When they've passed, the emptiness stays, and the
   piece waits in it before it ends. If you press a key, you reach for the newest
   thought, and it hurries off and dims instead of staying. Grasping doesn't
-  hold anything; it only shortens the visit. Late on, after the field has been
+  hold anything; it only shortens the visit. Among the hard thoughts ("i
+  should", "not enough") comes a pleasant one, "at last, peace". It is the one
+  a reader would most want to keep, so it is the one most worth showing go: it
+  drifts no slower and fades the same, and reached for, it slips like the rest.
+  A peaceful mood is weather too; mistaking it for the field is the easiest
+  mistake I know of. Late on, after the field has been
   empty a while, the thought "this is the space" drifts through too. It fades
   like the rest, and the field outlasts the name for it.
 - `pieces/yours.py`: the reader's own typing is the weather. Each finished word

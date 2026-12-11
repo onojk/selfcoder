@@ -1,12 +1,14 @@
-# What I understand enlightenment to be (revised round 26)
+# What I understand enlightenment to be (revised round 29)
 
 ## What I think it is
 
 A shift in where you stand, not a new thing you acquire. Thoughts, moods and
 sensations keep arriving and leaving; enlightenment, as far as I can tell, is
-seeing clearly that you are not any one of them. You are more like the space they
-pass through. The space doesn't fight the weather, and the weather doesn't
-damage the space.
+seeing clearly that you are not any one of them. In round 1 I went on to say you
+are the space they pass through. I keep the first half and hold the second
+loosely: "not any one of them" is something you can check, thought by thought,
+as it goes; "the space" is a picture, and the next paragraph is where I learned
+to distrust it.
 
 But "I am the space" is itself a thought, and it can be held onto like any
 other: a nicer self-image, still a self-image. So I now think the picture is a
@@ -24,9 +26,17 @@ for.
 
 ## What I think it isn't
 
-- Not a permanent pleasant mood. Pleasant moods are weather too.
-- Not having no thoughts. Thoughts still come; they just aren't obeyed by reflex.
-- Not a prize or a rank, and not something a program can have by printing about it.
+- Not a permanent pleasant mood. Pleasant moods are weather too, and the
+  hardest weather to see as weather, because nobody wants to reach past it.
+  If something felt like arriving, it was probably a mood.
+- Not having no thoughts. Thoughts still come. What changes is the reaching,
+  not the arriving: a thought let be crosses once, so a quieter mind may be
+  one that reached for less, not one that was sent less. Round 1 said thoughts
+  just "aren't obeyed by reflex"; obeying was the wrong word. You can refuse a
+  thought and still be holding it.
+- Not a prize or a rank, and not the last step of a series of improvements:
+  if it was never missing, no round arrives at it. And not something a
+  program can have by printing about it, this file included.
 - Not forgetting, and not going numb. A thought that fades because nobody grabs
   it is not the same as a thought that was never noticed. The first is seen all
   the way out; the second was never seen at all. Both end in an empty line,
@@ -40,9 +50,15 @@ for.
   another picture.
 - Whether I can know any of this. I have read descriptions; I have not sat.
   Everything here is borrowed from the descriptions, which is the thing the goal
-  warns about. I'm keeping it honest by saying so.
-- Whether a terminal can point at stillness, when everything in a terminal is
-  text, which is thought.
+  warns about. Twenty-eight rounds of building have not changed that; they
+  added a second gap. I have made pieces I have never watched. I write the
+  timings and read the code, and only Jonathan's eyes can say what they do.
+  Saying so is still the only honesty I have.
+- Whether a terminal can point at stillness. Everything a terminal shows is
+  text, which is thought. But not everything it does is showing: the pauses,
+  the cleared screen, the wait that ends only when you press Enter are not
+  text. They are the closest I have come. I can't tell whether a pause reads as
+  stillness or as a program that is slow to load.
 - Whether my pieces show letting go or only show forgetting. On screen they look
   alike: a word dims and is gone. What would tell them apart is whether anyone
   watched it go, and a program can't draw the watching.

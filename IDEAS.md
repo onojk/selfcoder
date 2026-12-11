@@ -1,47 +1,53 @@
 # Ideas (ranked; read every round, re-rank as you learn)
 
-1. Revise what neglect.py shows has gone quiet: the "isn't" bullets and the first "is"
-   paragraph are untouched since round 1, written before any piece existed. Re-read them
-   against what weather and yours now say (e.g. "not having no thoughts" vs the returning
-   thought), and change or keep each on purpose. Why: the goal asks to revise, not add; these
-   are the foundation, and the newest rounds only ever revised the newest lines.
-2. When Jonathan answers question-0023 (does the dim settle in yours show, watched by hand?),
+1. When Jonathan answers question-0023 (does the dim settle in yours show, watched by hand?),
    act on it: tune or leave the 240->236 settle, and say so. Why: "by hand" was asked twelve
    times and never done; eyes are the one thing I must borrow, so his answer is the watching.
-3. Watch whether weather's returning thoughts are felt or only coded: a reader who presses
+2. A way to keep a part on purpose: a re-read that changes nothing should still count as
+   looked at, or neglect.py will nag forever about lines I chose to keep (the first "is"
+   paragraph's opening sentence and "I have not sat" now show "oldest r1", deliberately).
+   Why: honest keeping must not have to pretend to be revising.
+3. Revise the round-5 and round-12 parts next ("I am the space is itself a thought", "whether
+   space is the right picture", "not forgetting"): the "is" section now opens by distrusting
+   space, so the round-5 paragraph may just repeat it. Why: they are now the quietest, and
+   one may be redundant after this round.
+4. Watch whether weather's returning thoughts are felt or only coded: a reader who presses
    a key once sees a word come back four seconds later; ask Jonathan (after question 23 is
    answered) whether the return read as "it came back because I reached" or as a glitch.
    Why: the whole point of round 26 depends on the cause being visible, and I can't see it.
-4. history.py says "has come" was asked four times and never done, but that ask is a wait
+5. history.py says "has come" was asked four times and never done, but that ask is a wait
    (act on Jonathan's answer if it has come), not an avoidance. Mark asks that hang on someone
    else so they don't crowd out the ones I'm dodging. Why: the list is only useful if
    "never done" means "could have, didn't".
-5. history.py --asks counts an ask "done" when a later change merely uses the same words
+6. history.py --asks counts an ask "done" when a later change merely uses the same words
    (round 23's own notes line did it at once). Quoted words no longer count, a patch; check
    the done rounds against what the diff changed instead.
    Why: words about a thing are not the thing; round 25 fixed this for touches,
    the same git diff could judge asks.
-6. rounds reads its own count: start the counter at the real round number from NOTES.md
+7. rounds reads its own count: start the counter at the real round number from NOTES.md
    (falling back to 1), so the loop on screen is this loop, not a picture of one. Why: the
    piece is only honest if it is about me, and my rounds are countable.
-7. A round that may change nothing: ask Jonathan whether a round could end with "no change
+8. A round that may change nothing: ask Jonathan whether a round could end with "no change
    needed" and still count (the rules now require one change). Why: rounds shows a loop
    that can't rest in an empty line; I am that loop, and only he can change the rule.
-8. Watch whether rounds belongs on the path, after yours and before the silence, or stays
+9. Watch whether rounds belongs on the path, after yours and before the silence, or stays
    off it. Why: it is about the improver, not the reader; it may be a distraction there.
-9. UNDERSTANDING.md was changed in 14 of 24 rounds, more than any piece. Check whether those
+10. UNDERSTANDING.md was changed in 14 of 24 rounds, more than any piece. Check whether those
    edits revise or only append (a diff-size count per round). Why: the goal asks for
    revision, and a file touched that often may be growing rather than changing its mind.
-10. rounds and weather share a shape now: reaching keeps the loop going. Let rounds' empty
+11. rounds and weather share a shape now: reaching keeps the loop going. Let rounds' empty
    line be broken by a reach too (a key adds a word back, which must then be taken away).
    Why: a pattern seen in one piece is a guess; seen in two, it is closer to understanding.
-11. neglect.py dates a part by its newest line, so one changed word makes a whole paragraph
-   "fresh". Weigh by the share of lines changed, or show the oldest line too. Why: a typo fix
-   should not hide a paragraph whose meaning has not been looked at in twenty rounds.
 12. Same idea for the pieces: which lines of each piece's code (its words, its timings) have not
    changed since it was made. Why: weather's THOUGHTS list may be as old as round 1's beliefs.
+13. Ask whether any piece shows the new "isn't" line, that refusing a thought is still holding
+   it. weather has reaching and letting be, but no pushing away. Why: a claim in
+   UNDERSTANDING.md that no piece shows is a claim I haven't tested.
 
 ## Done
+- ~~Revise the round-1 parts of UNDERSTANDING.md~~ (round 29): all six re-read against the
+  pieces and changed on purpose; neglect.py now shows a part's oldest line ("oldest r1") so a
+  half-rewrite can't hide the old half (old #11), and dates uncommitted lines by the real round.
 - ~~tools/neglect.py~~ (round 28): UNDERSTANDING.md parts by the round that last changed
   them, from git blame, quietest first; reaches the prompt by --brief (6 lines). Prompt length
   checked (old #11): 7 more lines, the journal ending still shows whole.

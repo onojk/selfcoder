@@ -6,6 +6,8 @@ for twenty rounds. This reads git blame, gives each line the round of the commit
 changed it ("round N:" subjects; the last number when a subject was renumbered), and gives
 each paragraph or bullet the newest round among its lines. Lines not yet committed belong to
 the round in progress. Quietest first: what I wrote long ago and have not looked at since.
+A part whose lines span rounds also shows its oldest line's round ("oldest r1"), so rewriting
+half a paragraph doesn't hide the half that has not been looked at.
 
     python3 tools/neglect.py          # every part, quietest first
     python3 tools/neglect.py --brief  # the quietest few, for the prompt
@@ -38,16 +40,20 @@ def parse_blame(porcelain):
     return out
 
 
-def parts(lines):
-    """[(section, round or None, text)]: one per paragraph or bullet, headings skipped.
-    A bullet runs until the next bullet, heading or blank line; so does a paragraph."""
+def parts(lines, now=None):
+    """[(section, newest round or None, text, oldest round or None)]: one per paragraph or
+    bullet, headings skipped. A bullet runs until the next bullet, heading or blank line;
+    so does a paragraph. Lines no round can be named for count toward neither round.
+    now: the round in progress, for uncommitted lines; guessed from this file's own blame
+    if not given, which is too early when the last rounds left the file alone."""
     committed = [r for r, _, _ in lines if r is not None]
-    now = (max(committed) + 1) if committed else None
+    if now is None:
+        now = (max(committed) + 1) if committed else None
     out, section, cur = [], "", None
 
     def close():
         if cur and cur[2]:
-            out.append((section, cur[1], " ".join(cur[2])))
+            out.append((section, cur[1], " ".join(cur[2]), cur[3]))
 
     for r, uncommitted, text in lines:
         r = now if uncommitted else r
@@ -60,11 +66,13 @@ def parts(lines):
             continue
         if s.startswith("- ") or cur is None:
             close()
-            cur = [section, r, [s[2:] if s.startswith("- ") else s]]
+            cur = [section, r, [s[2:] if s.startswith("- ") else s], r]
         else:
             cur[2].append(s)
             if r is not None and (cur[1] is None or r > cur[1]):
                 cur[1] = r
+            if r is not None and (cur[3] is None or r < cur[3]):
+                cur[3] = r
     close()
     return out
 
@@ -105,8 +113,11 @@ def report(ps, width=90, limit=None, latest=None):
         return "no parts found"
     latest = max([p[1] for p in ps if p[1] is not None] + [latest or 0])
     lines = [f"{FILE}, quietest parts first (last changed in round, rounds since):"]
-    for section, r, text in quietest(ps)[:limit]:
+    for section, r, text, *rest in quietest(ps)[:limit]:
         when = f"r{r:>2} ({latest - r:>2} ago)" if r is not None else "r -  (unknown)"
+        oldest = rest[0] if rest else None
+        if r is not None and oldest is not None and oldest < r:
+            text = f"(oldest r{oldest}) {text}"
         sec = section.replace("What I think it is", "is").replace("What I think it isn't", "isn't") \
                      .replace("What I'm unsure of", "unsure").replace("How the pieces try to show it", "pieces")
         lines.append(f"  {when}  [{shorten(sec, 10)}] {shorten(text, width)}")
@@ -122,8 +133,9 @@ def main(argv=None):
     if text is None:  # no git: say so rather than fail, so the prompt still gets a line
         print(f"{FILE}: git blame unavailable, can't tell what has gone quiet")
         return
-    ps = parts(parse_blame(text))
-    print(report(ps, 60 if a.brief else a.width, BRIEF_PARTS if a.brief else None, latest_round()))
+    latest = latest_round()
+    ps = parts(parse_blame(text), None if latest is None else latest + 1)
+    print(report(ps, 60 if a.brief else a.width, BRIEF_PARTS if a.brief else None, latest))
 
 
 if __name__ == "__main__":

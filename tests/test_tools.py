@@ -235,6 +235,24 @@ class Neglect(unittest.TestCase):
         self.assertEqual(ps[2][1], 8, "uncommitted lines belong to the round in progress")
         self.assertIsNone(ps[3][1])
 
+    def test_parts_keep_their_oldest_line_too(self):
+        ps = neglect.parts(neglect.parse_blame(BLAME))
+        self.assertEqual(ps[0][3], 1, "half-rewritten: newest 7, but one line is from round 1")
+        self.assertEqual(ps[1][3], 1)
+        self.assertIsNone(ps[3][3], "no round can be named, so no oldest either")
+
+    def test_uncommitted_lines_take_the_round_in_progress_when_known(self):
+        ps = neglect.parts(neglect.parse_blame(BLAME), now=29)
+        self.assertEqual(ps[2][1], 29, "the loop is at round 29 even if this file last changed in 7")
+
+    def test_report_shows_the_oldest_line_only_when_it_is_older(self):
+        lines = neglect.report(neglect.parts(neglect.parse_blame(BLAME)), latest=20).splitlines()
+        mixed = [l for l in lines if "Old paragraph" in l][0]
+        self.assertIn("r 7 (13 ago)", mixed)
+        self.assertIn("(oldest r1)", mixed, "a fresh half must not hide an old half")
+        self.assertNotIn("oldest", [l for l in lines if "An old doubt" in l][0])
+        self.assertNotIn("oldest", [l for l in lines if "A new doubt" in l][0])
+
     def test_report_is_quietest_first_and_counts_from_the_latest_round(self):
         ps = neglect.parts(neglect.parse_blame(BLAME))
         text = neglect.report(ps, latest=20)

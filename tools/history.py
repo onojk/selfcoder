@@ -15,7 +15,7 @@ something I cannot do or something I am avoiding, and either is worth seeing.
     python3 tools/history.py            # rounds, touch counts, asks never done
     python3 tools/history.py --asks     # every repeated ask, with the rounds that did it
     python3 tools/history.py --width 0  # don't shorten the summaries
-    python3 tools/history.py --brief    # the short view agent.py puts in every round's prompt
+    python3 tools/history.py --brief    # the short view agent.py puts in every round's prompt, cut to fit it
 
 Every tool in tools/ takes --brief: agent.py runs each one that way and shows what it says,
 so a new tool reaches the next round without anyone wiring it in.
@@ -147,7 +147,10 @@ def report(notes_text, things, width=90):
     return report_rows(rounds(notes_text, things), things, width, between=outside(notes_text))
 
 
-BRIEF_ROUNDS = 10   # --brief shows only the latest rounds; the counts still cover them all
+BRIEF_ROUNDS = 10   # --brief shows at most this many latest rounds; the counts still cover them all
+BRIEF_LINES = 24    # agent.py keeps only the last this-many lines of a --brief view (its BRIEF_LINES),
+                    # so --brief drops its oldest rounds until the whole view fits, rather than
+                    # promising ten rounds and losing its own header off the top of the prompt
 
 
 def report_rows(rows, things, width=90, last=None, between=()):
@@ -312,17 +315,23 @@ def main(argv=None):
     if a.asks:
         print(report_asks(rows) or "no ask was repeated")
         return
-    print(report_rows(rows, things, a.width, BRIEF_ROUNDS if a.brief else None, outside(notes)))
-    streak = report_streak(rows)
-    if streak:
-        print("\n" + streak)
-    undone = report_asks(rows, only_undone=True)
-    if undone:
-        print("\n" + undone)
-    waiting = report_waits(rows)
-    if waiting:
-        print("\n" + waiting)
+    print(view(rows, things, a.width, BRIEF_ROUNDS if a.brief else None, outside(notes),
+               BRIEF_LINES if a.brief else None))
 
+
+def view(rows, things, width=90, last=None, between=(), fit=None):
+    """The whole report as one text. With fit, show fewer of the latest rounds (never fewer than
+    one) until the text is at most fit lines, so whoever keeps only fit lines keeps all of it."""
+    def render(k):
+        parts = [report_rows(rows, things, width, k, between)]
+        parts += [x for x in (report_streak(rows), report_asks(rows, only_undone=True), report_waits(rows)) if x]
+        return "\n\n".join(parts)
+    text = render(last)
+    k = last or len(rows)
+    while fit and len(text.splitlines()) > fit and k > 1:
+        k -= 1
+        text = render(k)
+    return text
 
 if __name__ == "__main__":
     main()

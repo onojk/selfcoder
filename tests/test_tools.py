@@ -264,6 +264,31 @@ class BriefConvention(unittest.TestCase):
         self.assertTrue(all(len(l) < 130 for l in shown))
 
 
+    def test_history_brief_fits_what_the_prompt_keeps(self):
+        import io, contextlib, importlib.util
+        import pathlib as _p
+        root = _p.Path(history.__file__).resolve().parent.parent
+        spec = importlib.util.spec_from_file_location("agent_for_fit", root / "agent.py")
+        agent = importlib.util.module_from_spec(spec); spec.loader.exec_module(agent)
+        self.assertEqual(history.BRIEF_LINES, agent.BRIEF_LINES)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            history.main(["--brief"])
+        lines = out.getvalue().rstrip().splitlines()
+        self.assertLessEqual(len(lines), agent.BRIEF_LINES)
+        self.assertEqual(lines[0], "rounds:")  # the header survives the prompt's cut
+
+    def test_history_view_drops_oldest_rounds_to_fit(self):
+        rows = [(n, f"did {n}", "", ["x"]) for n in range(1, 21)]
+        full = history.view(rows, ["x"], last=10)
+        fitted = history.view(rows, ["x"], last=10, fit=8)
+        self.assertGreater(len(full.splitlines()), 8)
+        self.assertLessEqual(len(fitted.splitlines()), 8)
+        self.assertIn("did 20", fitted)       # the newest stays
+        self.assertNotIn("did 11", fitted)    # the oldest of the ten goes first
+        tiny = history.view(rows, ["x"], last=10, fit=1)
+        self.assertIn("did 20", tiny)         # never fewer than one round
+
 if __name__ == "__main__":
     unittest.main()
 

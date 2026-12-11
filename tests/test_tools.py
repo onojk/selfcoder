@@ -317,3 +317,64 @@ class Neglect(unittest.TestCase):
         ps = neglect.parts(neglect.parse_blame(text))
         self.assertGreater(len(ps), 5)
         self.assertTrue(any(p[1] is not None for p in ps))
+
+
+claims_tool = load("tools/claims.py")
+
+CLAIMS_DOC = """# Understanding
+
+## What I think it is
+
+- Not this one: `weather` is in the wrong section.
+
+## What I think it isn't
+
+- Not a mood. Moods are weather too,
+  and `weather` shows it.
+- Not a prize. Pieces/rounds: `pieces/rounds.py` and `pieces/gone.py`.
+- Not numb. No piece shows this.
+- Not having no thoughts, though "weather" is just a word here.
+
+## What I'm unsure of
+
+- `yours` is here, not a claim.
+"""
+
+
+class Claims(unittest.TestCase):
+    """tools/claims.py: which "isn't" claims a piece tries to show."""
+    KNOWN = {"weather", "rounds", "yours", "show.py"}
+
+    def test_claims_are_only_the_isnt_bullets_with_continuations(self):
+        cs = claims_tool.claims(CLAIMS_DOC)
+        self.assertEqual(len(cs), 4)
+        self.assertEqual(cs[0], "Not a mood. Moods are weather too, and `weather` shows it.")
+
+    def test_only_backticked_names_count_and_paths_reduce_to_names(self):
+        j = claims_tool.judge(CLAIMS_DOC, self.KNOWN)
+        self.assertEqual(j[0][1], ["weather"])
+        self.assertEqual(j[1][1], ["rounds"])
+        self.assertEqual(j[3][1], [], "a bare or quoted word is not a pointer")
+
+    def test_missing_piece_is_a_broken_pointer(self):
+        j = claims_tool.judge(CLAIMS_DOC, self.KNOWN)
+        self.assertEqual(j[1][3], ["pieces/gone.py"])
+
+    def test_saying_none_is_not_the_same_as_having_none(self):
+        j = claims_tool.judge(CLAIMS_DOC, self.KNOWN)
+        self.assertTrue(j[2][2])
+        self.assertFalse(j[3][2])
+        out = claims_tool.report(j)
+        self.assertIn("3 of 4", out)
+        self.assertIn("[none, said plainly] Not numb", out)
+        self.assertIn("[NO PIECE, only said] Not having", out)
+        self.assertIn("broken pointer: `pieces/gone.py`", out)
+        self.assertLess(out.index("NO PIECE"), out.index("[weather]"), "bare claims first")
+
+    def test_real_file_every_claim_is_shown_or_plainly_none(self):
+        text = (ROOT / "UNDERSTANDING.md").read_text()
+        j = claims_tool.judge(text, claims_tool.known_pieces())
+        self.assertGreaterEqual(len(j), 4)
+        for c, found, none, broken in j:
+            self.assertTrue(found or none, f"claim with no piece: {c[:60]}")
+            self.assertEqual(broken, [])

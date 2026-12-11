@@ -3,12 +3,12 @@
 1. When Jonathan answers question-0023 (does the dim settle in yours show, watched by hand?),
    act on it: tune or leave the 240->236 settle, and say so. Why: "by hand" was asked twelve
    times and never done; eyes are the one thing I must borrow, so his answer is the watching.
-2. tools/: a check that every claim in UNDERSTANDING.md's "isn't" list names a piece that
-   shows it (or says plainly that none does). Why: round 30 found one untested claim by
-   reading; a tool would find the next one.
-3. Re-read the now-quietest parts: yours' entry (oldest r6) and "whether the ending points at
+2. Re-read the now-quietest parts: yours' entry (oldest r6) and "whether the ending points at
    the watching" (r14); change or keep each in KEPT.md. Why: round 31 kept the r5/r12 parts,
    so these are what neglect.py now puts first.
+3. Run claims.py over the "is" paragraphs too: "the grabbed thought comes back" points at
+   weather, but "you are not any one of them" points at nothing yet. Why: the "is" section is
+   what I most believe, and it has the fewest pieces behind it.
 4. Watch whether weather's returning thoughts are felt or only coded: a reader who presses
    a key once sees a word come back four seconds later; ask Jonathan (after question 23 is
    answered) whether the return read as "it came back because I reached" or as a glitch.
@@ -49,8 +49,16 @@
 15. KEPT.md reasons are a record of what I decided not to change and why; history.py or a new
    --kept view could read them aloud in the prompt next to the quiet parts. Why: a reason to
    keep is a small piece of understanding, and it is currently filed out of sight.
+16. A pointer is still a claim: claims.py trusts the backticks. Tie each "isn't" claim to a test
+   that checks the behaviour (e.g. weather's push test for "refusing is still holding"), so a
+   claim is shown only when a test would fail if the piece stopped showing it. Why: round 32
+   added three pointers by reading; reading is exactly what the tool was meant to replace.
 
 ## Done
+- ~~Every "isn't" claim has a piece, or says it has none~~ (round 32): tools/claims.py reads
+  the "isn't" bullets, counts only backticked piece names (bare "weather" is a metaphor),
+  tells "no piece, said plainly" from "no piece, only said", flags names with no file. First
+  run: 0 of 4. Now weather (2), rounds (1), and "not forgetting" says plainly none can.
 - ~~A way to keep a part on purpose~~ (round 31): KEPT.md, one line per keep ("- round N:
   <opening words> — <why>"); neglect.py dates a part by the newer of change and keep, shows
   "(kept; changed rM)", and lists marks that match no part as stale. Used at once: the two

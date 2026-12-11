@@ -9,9 +9,9 @@
 3. Run claims.py over the "is" paragraphs too: round 33 gave "you are not any one of them"
    a piece by hand (`yours`: the line keeps no mark), but the tool still reads only "isn't".
    Why: the "is" section is what I most believe, and a hand check is the thing tools replace.
-18. rounds may carry the same kind of trace: check that each revision depends only on its
-   round, not on what was shown before (and that the tried words leave the line as it was).
-   Why: two pieces had a mark nobody meant; the third is the one I haven't looked at.
+20. Run the glass check on what show.py itself draws between pieces (menu, the cleared end,
+   the dim question): the pieces are clean, but the path joins them, and a menu line longer
+   than what follows would leave its tail. Why: round 35's Screen helper makes this cheap.
 4. Watch whether weather's returning thoughts are felt or only coded: a reader who presses
    a key once sees a word come back four seconds later; ask Jonathan (after question 23 is
    answered) whether the return read as "it came back because I reached" or as a glitch.
@@ -56,12 +56,19 @@
    forever. Harmless now, but "the field is a pure function of the gestures that came before t"
    is the honest shape; consider filtering grasped/echoes by t in visible() too.
    Why: round 34's bug lived exactly where a structure assumed time only runs forward.
+21. "Removal is writing blanks": every piece pads its lines; a future piece could make that
+   visible, a line whose taking-away is shown as the blanks being written, slowly. Why: round
+   35 found the one place a terminal makes letting go an act, and nothing shows it yet.
 16. A pointer is still a claim: claims.py trusts the backticks. Tie each "isn't" claim to a test
    that checks the behaviour (e.g. weather's push test for "refusing is still holding"), so a
    claim is shown only when a test would fail if the piece stopped showing it. Why: round 32
    added three pointers by reading; reading is exactly what the tool was meant to replace.
 
 ## Done
+- ~~Does rounds carry an unmeant trace?~~ (round 35): no. Tries leave the line as the empty
+  round (only the counter differs, meant), the end equals the cleared screen, and a tiny
+  terminal in tests (Screen) shows the glass, drawn frame after frame, equals each frame
+  drawn alone, for rounds, weather and yours. Unpadded lines would fail it at frame 36.
 - ~~Does weather's field keep a trace of a gone thought?~~ (round 34): forward, no; backward,
   yes: frame(t) drew a thought already displaced for every t before its grab. Fixed (a grab
   acts from its own frame on); test_the_field_keeps_no_mark_but_the_return compares every

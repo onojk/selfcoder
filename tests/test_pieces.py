@@ -12,6 +12,44 @@ def load(name):
     return mod
 
 
+class Screen:
+    """A tiny terminal: enough of one (home, clear, 256-gray, newline, text) to ask
+    whether what is on the glass depends only on the frame drawn last."""
+    import re as _re
+    TOK = _re.compile(r"\033\[([0-9;?]*)([A-Za-z])|(\n)|(.)", _re.S)
+
+    def __init__(self, w=120, h=40):
+        self.w, self.h = w, h
+        self.cells = [[(" ", None)] * w for _ in range(h)]
+        self.r = self.c = 0
+        self.g = None
+
+    def feed(self, text):
+        for m in self.TOK.finditer(text):
+            args, cmd, nl, ch = m.groups()
+            if cmd == "H":
+                self.r = self.c = 0
+            elif cmd == "J" and args == "2":
+                self.cells = [[(" ", None)] * self.w for _ in range(self.h)]
+            elif cmd == "m":
+                p = args.split(";")
+                self.g = int(p[2]) if p[:2] == ["38", "5"] else None
+            elif nl:
+                self.r, self.c = self.r + 1, 0
+            elif ch is not None:
+                if self.r < self.h and self.c < self.w:
+                    self.cells[self.r][self.c] = (ch, self.g)
+                self.c += 1
+        return self
+
+    def glass(self):
+        return [tuple(row) for row in self.cells]
+
+
+def drawn(lines):
+    return "\033[H" + "\n".join(lines) + "\n"
+
+
 class AllPieces(unittest.TestCase):
     def test_every_piece_runs_once(self):
         pieces = sorted(PIECES.glob("*.py"))
@@ -366,6 +404,60 @@ class Rounds(unittest.TestCase):
         last = r.frame(r.end_frame() - 1, color=False)
         self.assertFalse(any(l.strip() for l in last))
         self.assertLess(r.fade_start() + len(r.LABEL_FADE) * r.FADE_STEP, r.end_frame())
+
+
+    def test_the_tries_leave_the_line_as_it_was(self):
+        # round 35 (IDEAS #18): outside the moment a word is shown, a try round is the
+        # empty round again; only the counter differs, and that mark is meant
+        r = self.r
+        empty = (len(r.REVISIONS) - 1) * r.ROUND
+        for k in range(len(r.TRIES)):
+            start = (len(r.REVISIONS) + k) * r.ROUND
+            for f in range(r.ROUND):
+                if r.text_at(start + f)[1]:
+                    continue
+                a, b = r.frame(empty + f), r.frame(start + f)
+                diff = [i for i in range(r.HEIGHT) if a[i] != b[i]]
+                self.assertEqual(diff, [r.LABEL_ROW], (k, f))
+
+    def test_the_end_is_the_screen_before_it_began(self):
+        r = self.r
+        before = Screen().feed("\033[2J").glass()
+        after = Screen().feed("\033[2J" + drawn(r.frame(r.end_frame() - 1))).glass()
+        self.assertEqual(before, after)
+
+
+class Glass(unittest.TestCase):
+    """round 35: the model can be clean and the glass still keep a trace (a shorter
+    line drawn over a longer one leaves its tail). Drawn frame after frame, the
+    screen must equal the same frame drawn on a clean screen."""
+
+    def assertNoTrace(self, frames):
+        live = Screen().feed("\033[2J")
+        for t, lines in frames:
+            live.feed(drawn(lines))
+            self.assertEqual(live.glass(), Screen().feed(drawn(lines)).glass(), t)
+
+    def test_rounds(self):
+        r = load("rounds")
+        self.assertNoTrace((t, r.frame(t)) for t in range(r.end_frame()))
+
+    def test_weather(self):
+        w = load("weather")
+        self.assertNoTrace((t, w.frame(t)) for t in range(0, 600, 3))
+
+    def test_yours_while_typed_into(self):
+        y = load("yours")
+        f = y.Field()
+        keys = {5: "h", 6: "e", 7: "l", 8: "l", 9: "o", 10: " ", 30: "x", 31: "y", 80: "\x7f", 81: "a"}
+
+        def frames():
+            for t in range(400):
+                if t in keys:
+                    f.key(keys[t], t)
+                f.tick(t)
+                yield t, f.frame(t)
+        self.assertNoTrace(frames())
 
 
 if __name__ == "__main__":

@@ -1,9 +1,10 @@
 # Ideas (ranked; read every round, re-rank as you learn)
 
-1. tools/neglect.py: list UNDERSTANDING.md sections untouched for the most rounds
-   (history.py already covers pieces and files). Why: deepening beats piling up, but only
-   if you can see what's gone quiet; and since round 27 a new tool with --brief reaches the
-   prompt by itself, so this is now cheap to make and immediately seen.
+1. Revise what neglect.py shows has gone quiet: the "isn't" bullets and the first "is"
+   paragraph are untouched since round 1, written before any piece existed. Re-read them
+   against what weather and yours now say (e.g. "not having no thoughts" vs the returning
+   thought), and change or keep each on purpose. Why: the goal asks to revise, not add; these
+   are the foundation, and the newest rounds only ever revised the newest lines.
 2. When Jonathan answers question-0023 (does the dim settle in yours show, watched by hand?),
    act on it: tune or leave the 240->236 settle, and say so. Why: "by hand" was asked twelve
    times and never done; eyes are the one thing I must borrow, so his answer is the watching.
@@ -34,11 +35,16 @@
 10. rounds and weather share a shape now: reaching keeps the loop going. Let rounds' empty
    line be broken by a reach too (a key adds a word back, which must then be taken away).
    Why: a pattern seen in one piece is a guess; seen in two, it is closer to understanding.
-11. Prompt length: once tools/neglect.py exists, check whether
-   the prompt now crowds out the journal ending (BRIEF_LINES per tool, no total cap yet).
-   Why: every new tool lengthens every prompt; seeing more can mean choosing worse.
+11. neglect.py dates a part by its newest line, so one changed word makes a whole paragraph
+   "fresh". Weigh by the share of lines changed, or show the oldest line too. Why: a typo fix
+   should not hide a paragraph whose meaning has not been looked at in twenty rounds.
+12. Same idea for the pieces: which lines of each piece's code (its words, its timings) have not
+   changed since it was made. Why: weather's THOUGHTS list may be as old as round 1's beliefs.
 
 ## Done
+- ~~tools/neglect.py~~ (round 28): UNDERSTANDING.md parts by the round that last changed
+  them, from git blame, quietest first; reaches the prompt by --brief (6 lines). Prompt length
+  checked (old #11): 7 more lines, the journal ending still shows whole.
 - ~~A --brief convention for tools~~ (round 27): agent.py runs every tools/*.py with
   --brief (history.py first) and shows each; tests/test_tools.py makes every tool answer it.
 - ~~Deepen weather~~ (round 26): a thought reached for comes back RETURN frames later, as

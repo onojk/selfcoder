@@ -198,3 +198,57 @@ class BriefConvention(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+neglect = load("tools/neglect.py")
+
+SHA_A, SHA_B, ZERO = "a" * 40, "b" * 40, "0" * 40
+BLAME = "\n".join([
+    f"{SHA_A} 1 1 1", "summary round 1: round 1: wrote it", "\t# Title",
+    f"{SHA_A} 2 2 1", "summary round 1: round 1: wrote it", "\t## What I think it is",
+    f"{SHA_A} 3 3 1", "summary round 1: round 1: wrote it", "\tOld paragraph, first line",
+    f"{SHA_B} 4 4 1", "summary round 7: revised a line", "\tand a second line changed later.",
+    f"{SHA_A} 5 5 1", "summary round 1: round 1: wrote it", "\t",
+    f"{SHA_A} 6 6 1", "summary round 1: round 1: wrote it", "\t## What I'm unsure of",
+    f"{SHA_A} 7 7 1", "summary round 1: round 1: wrote it", "\t- An old doubt",
+    f"{SHA_A} 8 8 1", "summary round 1: round 1: wrote it", "\t  still old.",
+    f"{ZERO} 9 9 1", "summary Version of UNDERSTANDING.md from UNDERSTANDING.md", "\t- A new doubt",
+    f"{SHA_B} 10 10 1", "summary Quiet mode: not a round", "\t- Touched outside any round",
+])
+
+
+class Neglect(unittest.TestCase):
+    """tools/neglect.py: which parts of UNDERSTANDING.md have gone quiet."""
+
+    def test_round_of_takes_the_last_number(self):
+        self.assertEqual(neglect.round_of("round 4: round 9: yours.py ..."), 9)
+        self.assertEqual(neglect.round_of("round 26: deepened weather"), 26)
+        self.assertIsNone(neglect.round_of("Quiet mode: save speech"))
+
+    def test_parts_take_the_newest_round_of_their_lines(self):
+        ps = neglect.parts(neglect.parse_blame(BLAME))
+        self.assertEqual([p[2] for p in ps], [
+            "Old paragraph, first line and a second line changed later.",
+            "An old doubt still old.", "A new doubt", "Touched outside any round"])
+        self.assertEqual(ps[0][:2], ("What I think it is", 7))
+        self.assertEqual(ps[1][:2], ("What I'm unsure of", 1))
+        self.assertEqual(ps[2][1], 8, "uncommitted lines belong to the round in progress")
+        self.assertIsNone(ps[3][1])
+
+    def test_report_is_quietest_first_and_counts_from_the_latest_round(self):
+        ps = neglect.parts(neglect.parse_blame(BLAME))
+        text = neglect.report(ps, latest=20)
+        lines = text.splitlines()[1:]
+        self.assertIn("unknown", lines[0])
+        self.assertIn("r 1 (19 ago)", lines[1])
+        self.assertIn("An old doubt", lines[1])
+        self.assertIn("A new doubt", lines[-1])
+        self.assertEqual(len(neglect.report(ps, limit=2).splitlines()), 3)
+
+    def test_real_file_has_parts_with_rounds(self):
+        text = neglect.blame()
+        if text is None:
+            self.skipTest("no git")
+        ps = neglect.parts(neglect.parse_blame(text))
+        self.assertGreater(len(ps), 5)
+        self.assertTrue(any(p[1] is not None for p in ps))

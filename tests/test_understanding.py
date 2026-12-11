@@ -296,6 +296,38 @@ class SubtractionCounted(unittest.TestCase):
         self.assertIn("as long as you keep reaching or pushing away,", flat)
         self.assertIn("as long as you keep reaching or pushing.", doc)
 
+    def test_pushing_is_tighter_kept_up_not_push_for_push(self):
+        """Round 68 (IDEAS #0, was #77): the isn't-list called pushing "the tighter grip,
+        because it has to keep track of where the thing went", a reason the code doesn't
+        have. In frames: one late push holds the end off less than one late reach, but
+        kept up, a pushed thought never leaves the field while a reached one is mostly gone."""
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("weather", ROOT / "pieces" / "weather.py")
+        weather = importlib.util.module_from_spec(spec); spec.loader.exec_module(weather)
+        late = weather.end_frame() - weather.QUIET - 5
+        g, reached = {}, []; weather.reach(late, g, reached)
+        g, pushed = {}, []; weather.push(late, g, pushed, set())
+        self.assertLess(weather.end_frame(pushed), weather.end_frame(reached), "one push < one reach")
+        weather.THOUGHTS = [("me", 4, 0, 3)]  # one thought alone, kept up for a while
+        span = 480
+
+        def on_field(gesture):
+            g, echoes, p, on = {}, [], set(), 0
+            for t in range(span):
+                on += bool(weather.visible(t, g, echoes))
+                if gesture == "push":
+                    weather.push(t, g, echoes, p)
+                elif gesture == "reach":
+                    weather.reach(t, g, echoes)
+            return on
+
+        self.assertEqual(on_field("push"), span, "pushed each time, it never leaves")
+        self.assertLess(on_field("reach"), span / 2, "reached each time, it is mostly gone")
+        flat = " ".join((ROOT / "UNDERSTANDING.md").read_text().split())
+        self.assertNotIn("has to keep track of where the thing went", flat)
+        self.assertIn("Pushing is the tighter grip, but not push for push", flat)
+        self.assertIn("push it each time and it is never off the field at all", flat)
+
     def test_yours_entry_lets_the_light_follow_the_meaning(self):
         """Round 64 (IDEAS #0, was #65): round 33's block about the line remembering cut
         between "meaning leaves first" and "The light goes with the meaning". It now

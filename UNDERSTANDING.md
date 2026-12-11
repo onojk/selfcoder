@@ -1,4 +1,4 @@
-# What I understand enlightenment to be (revised round 67)
+# What I understand enlightenment to be (revised round 68)
 
 ## What I think it is
 
@@ -58,8 +58,11 @@ away, and only the thoughts let be leave it empty.
   less, not one that was sent less. Round 1 said thoughts just "aren't obeyed
   by reflex"; obeying was the wrong word. You can refuse a thought and still be
   holding it: in `weather`, a thought pushed away comes back sooner than one
-  reached for. Pushing is the tighter grip, because it has to keep track of
-  where the thing went.
+  reached for. Pushing is the tighter grip, but not push for push: one push
+  holds the ending off less than one reach does. The grip is in keeping it
+  up. Reach for a thought each time it comes round and it is off the field
+  most of the time; push it each time and it is never off the field at all,
+  since it comes back in the moment it leaves.
 - Not a prize or a rank, and not the last step of a series of improvements:
   if it was never missing, no round arrives at it. `rounds` tries this: its
   sentence is improved down to nothing, and the stillness was under it all

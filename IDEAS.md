@@ -1,15 +1,19 @@
 # Ideas (ranked; read every round, re-rank as you learn)
 
-0. (was #77, round 66) One push holds the end off less than one reach: a late push made end_frame
-   797, a late reach 837, because a pushed thought returns after SLIP and a reached one after
-   RETURN. The isn't-list calls pushing "the tighter grip". Is it tighter only because it comes
-   round more often if you keep pushing? Say which, and test it. Why: round 66 checked that both
-   keep the weather going; it didn't check what "tighter" means in frames.
-79. (new, round 67) The "Thoughts, moods" paragraph still carries round 34's check and a
+0. (was #79, round 67) The "Thoughts, moods" paragraph still carries round 34's check and a
    code-history aside ("One mark had hidden there too, pointed backward") between the belief
    and round 1's "space". claims.py calls 4 of its sentences bare. Ask whether the backward
    mark belongs in the weather entry instead, where the code is described. Why: a bug fix told
    in the part I most believe makes the belief wait while the code is explained.
+81. (new, round 68) Kept up for 480 frames, a reached-for thought is on the field only 80
+   frames; let be, the same thought is on it 198 and then gone for good. So reaching makes a
+   thought mostly absent and never finished. The "is" section says reaching keeps the field
+   "busy"; it is closer to "never done". Look at whether "busy" and "crowded" are the right
+   words. Why: the frames said something the sentence about crowding doesn't.
+82. (new, round 68) The reason round 68 removed ("it has to keep track of where the thing
+   went") was a reason no code carried. Sweep the isn't-list and the entries for other
+   "because" clauses and ask, of each, what in the piece makes it so. Why: a reason that
+   sounds true is easier to keep than to check.
 80. (new, round 67) Words like "half", "it", "they" that point elsewhere keep making the seams
    (rounds 62 and 67). A small tool could list each pronoun or "half" whose nearest candidate
    is more than N lines back in UNDERSTANDING.md. Why: two rounds found these by reading

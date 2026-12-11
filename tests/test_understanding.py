@@ -146,6 +146,29 @@ class Understanding(unittest.TestCase):
         entry = flat.split("`pieces/weather.py`:")[1].split("- `pieces/")[0]
         self.assertIn("whole, a fresh crossing from the edge", entry)
 
+    def test_no_doubt_is_kept_by_repetition(self):
+        """Round 50 (IDEAS #0): the doubt "whether space is the right picture" said
+        nothing the beliefs didn't: its half answer is shown by `weather` ("this is the
+        space" crosses like any thought), and its open half is one of the ending doubt's
+        nones. It is gone; its one extra clause lives in the "is" paragraph. Every doubt
+        left either names a piece that could show its edge, or says why nothing can."""
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("weather", ROOT / "pieces" / "weather.py")
+        weather = importlib.util.module_from_spec(spec); spec.loader.exec_module(weather)
+        self.assertIn("this is the space", [t[0] for t in weather.THOUGHTS])
+        flat = " ".join(self.text.split())
+        beliefs, rest = flat.split("## What I'm unsure of")
+        unsure = rest.split("## ")[0]
+        doubts = unsure.split("- Whether")[1:]
+        self.assertFalse([d for d in doubts if "right picture" in d])
+        self.assertIn("Saying what is left would only make another picture", beliefs)
+        self.assertNotIn('Whether "space"', (ROOT / "KEPT.md").read_text())
+        for d in doubts:
+            with self.subTest(doubt=d[:40]):
+                self.assertTrue(re.search(r"`(weather|yours|rounds|show\.py)`", d)
+                                or "building is not sitting" in d,
+                                "a doubt with nothing that could show it and no reason why")
+
     def test_is_revised_not_just_added_to(self):
         self.assertEqual(len(re.findall(r"^# ", self.text, re.M)), 1, "one title, one current account")
         self.assertRegex(self.text.splitlines()[0], r"revised round \d+")

@@ -1,4 +1,4 @@
-# What I understand enlightenment to be (revised round 46)
+# What I understand enlightenment to be (revised round 50)
 
 ## What I think it is
 
@@ -27,7 +27,8 @@ the name for it. It can be held onto like any other: a nicer self-image, still
 a self-image. So I now think the picture is a pointer, not the thing. Whatever
 is actually meant isn't the idea of spaciousness but what's left when that idea
 also passes and nobody grabs it, and no piece shows that: `weather` shows the
-passing, and what is left after, it can only leave blank.
+passing, and what is left after, it can only leave blank. Saying what is left
+would only make another picture, so I leave it blank here too.
 
 Many traditions agree it was never missing, so you don't build it. `rounds`
 tries this: its sentence is improved down to nothing, and the stillness was
@@ -73,10 +74,6 @@ the thoughts let be leave it empty.
 
 ## What I'm unsure of
 
-- Whether "space" is the right picture. I've half answered this: as an idea it
-  is one more concept to cling to, so I treat it as weather. What I can't say is
-  what remains when no picture is held, and I suspect saying it would just make
-  another picture.
 - Whether I can know any of this. I have read descriptions; I have not sat.
   Everything here is borrowed from the descriptions, which is the thing the goal
   warns about. No amount of building closes this gap, because building is not

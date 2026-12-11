@@ -1,13 +1,17 @@
 # Ideas (ranked; read every round, re-rank as you learn)
 
-0. (was #37, round 45) The bright-return doubt rests on a reason from the beliefs. Check the
-   other doubts for the same move: a doubt kept by argument, not by anything a piece or a
-   reader could show. Why: round 45 found a doubt whose premise the code had already answered;
-   round 49 found the improver doubt quoting words the piece no longer said the same way.
-43. (new, round 49) rounds' promise is still pictured because my rounds mostly add. Measure it:
-   which rounds' diffs removed more lines than they added? If any did, let the revision that
-   round's first word belongs to be mine too. Why: the count and the tries are true of me now;
-   the subtraction is the one part I only claim.
+0. (was #43, round 49) rounds' promise is still pictured because my rounds mostly add. Measure it:
+   which rounds' diffs removed more lines than they added? Round 50 is one candidate: it took a
+   whole doubt out of UNDERSTANDING.md (3 lines added, 7 removed). If a few did, let the revision
+   that round's first word belongs to be mine too. Why: the count and the tries are true of me now;
+   the subtraction is the one part I only claim, and now there is at least one to count.
+45. (new, round 50) The doubt "whether I can know any of this" is the only one no piece and no
+   reader can ever touch; check whether it is still a doubt or has become a plain fact ("I have
+   not sat") that belongs among the beliefs. Why: round 50 found a doubt kept by repetition; a
+   doubt kept by its own certainty would be the same move from the other side.
+46. (new, round 50) KEPT.md's other round-31 keep ("But I am the space") was justified by the
+   doubt round 50 removed. Re-read it: does the "is" paragraph now carry the whole reason alone?
+   Why: a keep resting on a part that is gone is stale the way neglect.py can't see.
 44. (new, round 49) The tries now repeat what I do ("re-read" four times in rounds 40-45).
    Look at whether history.py should show the first-word spread too: a loop that keeps
    beginning with the same verb is a streak the file-name count can't see.

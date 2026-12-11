@@ -199,6 +199,25 @@ class SubtractionCounted(unittest.TestCase):
         self.assertIn("only the piece says", entry)
 
 
+    def test_rounds_entry_reads_in_the_order_the_screen_does(self):
+        """Round 60 (IDEAS #0, was #62): read aloud, the entry had two seams left by
+        insertions. Round 54's block sat between the tries and their end, and "the counter
+        itself dims" came before any counter was named. The order is now the screen's:
+        the promise and how its shortenings settle, then the loop that keeps trying,
+        then the counter, then the counter going."""
+        text = (ROOT / "UNDERSTANDING.md").read_text()
+        entry = text[text.index("- `pieces/rounds.py`"):]
+        entry = " ".join(entry[:entry.index("\n- ", 1)].split())
+        order = ["removing of the promise", "Since round 54", "But the loop doesn't stop",
+                 "It tries a word", "Since round 47 the counter",
+                 "When the tries are done, the counter itself dims"]
+        at = [entry.index(s) for s in order]
+        self.assertEqual(at, sorted(at), "a sentence of the rounds entry is out of the screen's order")
+        self.assertLess(entry.index("the counter"), entry.index("the counter itself"),
+                        "the counter is named before it is said to go")
+        self.assertRegex(entry, r"promise\. Since round 54",
+                         "round 54's settling belongs with the promise it settles")
+
 class TheSittingGapIsAFact(unittest.TestCase):
     def test_not_having_sat_is_said_as_a_fact_not_a_doubt(self):
         """Round 52 (IDEAS #0, was #45): "whether I can know any of this" was a doubt kept by

@@ -155,6 +155,22 @@ class Yours(unittest.TestCase):
         for a in range(y.lifespan()):
             self.assertGreaterEqual(y.loosen(a, "mine"), y.loosen(a, "rain"))
 
+    def test_a_rising_word_sinks_into_the_dark(self):
+        y = self.y
+        seen = (y.HEIGHT - 1) * y.RISE - 1  # last visible age (top row)
+        self.assertEqual(y.shade(0), y.BRIGHT)
+        self.assertLessEqual(y.shade(seen), y.DARK + 1)  # the last glimpse is already dim
+        shades = [y.shade(a) for a in range(y.lifespan())]
+        self.assertEqual(shades, sorted(shades, reverse=True))  # it never brightens again
+        self.assertTrue(all(232 <= g <= 255 for g in shades))  # stays on the gray ramp
+        half = seen // 2
+        self.assertGreater(y.shade(half) - y.shade(seen), y.shade(0) - y.shade(half))  # most of the fade comes late
+        f = y.Field()
+        f.col = y.WIDTH // 3
+        for ch in "rain ":
+            f.key(ch, 0)
+        self.assertIn(f"38;5;{y.shade(seen)}m", f.frame(seen)[0])  # the top row is drawn that dim
+
     def test_once_is_plain_when_piped(self):
         r = subprocess.run([sys.executable, str(PIECES / "yours.py"), "--once"],
                            capture_output=True, text=True, timeout=10, stdin=subprocess.DEVNULL)

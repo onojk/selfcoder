@@ -39,6 +39,20 @@ def loosen(age, word=""):
     return max(0, (age - start) // RISE)
 
 
+BRIGHT, DARK = 250, 234  # a word's gray as it leaves the line, and just before it is gone
+
+
+def shade(age):
+    """A released word's gray at `age`: it keeps most of its light low down,
+    then sinks toward the dark as it comes apart, nearly gone by the top row.
+
+    The fade is measured against the rows it can actually be seen in, not its
+    whole lifespan, so the last glimpse of it is already dim."""
+    seen = (HEIGHT - 1) * RISE - 1  # the last age at which it is still on screen
+    k = min(1.0, max(0, age) / seen) ** 2
+    return BRIGHT - round(k * (BRIGHT - DARK))
+
+
 class Field:
     """The line you type on, and the words that have left it."""
 
@@ -88,7 +102,7 @@ class Field:
             if row < 0:
                 continue
             x = col - age // (RISE * 2)  # it drifts a little as it rises
-            g = 250 - int(age / lifespan() * 14)  # and dims toward the dark
+            g = shade(age)  # and dims toward the dark
             gap = loosen(age, word)  # high up, it comes apart into letters
             for i, ch in enumerate(word):
                 cx = x + i * (1 + gap)

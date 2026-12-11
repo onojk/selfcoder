@@ -19,6 +19,13 @@ PATH = ["weather", "yours"]
 # of the watcher; a question can only be answered by turning round to look.
 SILENCE = 6.0
 STILL = "nothing arrived. what was looking?"
+# The question isn't left standing either: it stays long enough to be read, then
+# dims down the same gray ramp the pieces' words do and is erased. An answer kept
+# on screen would be one more thing to look at instead of looking; so would the
+# question. What's left is the empty line it was on.
+LINGER = 4.0
+FADE = [242, 240, 238, 237, 236, 235, 234]
+FADE_STEP = 0.35
 
 
 def pieces():
@@ -50,17 +57,22 @@ def end_of_path(name, items):
 
 
 def silence(out=sys.stdout, wait=time.sleep, seconds=SILENCE):
-    """Clear the screen, leave it empty for `seconds`, then say one quiet line."""
+    """Clear the screen, leave it empty for `seconds`, then ask one quiet question
+    and let it fade off the line the way the pieces' words do."""
     out.write("\033[2J\033[H\033[?25l")
     out.flush()
     try:
         wait(seconds)
+        out.write("\n")
+        for i, gray in enumerate(FADE):
+            out.write(f"\r  \033[38;5;{gray}m{STILL}\033[0m")
+            out.flush()
+            wait(LINGER if i == 0 else FADE_STEP)
     except KeyboardInterrupt:
         pass
     finally:
-        out.write("\033[?25h")
-    out.write("\n  \033[38;5;242m" + STILL + "\033[0m\n")
-    out.flush()
+        out.write("\r\033[2K\n\033[?25h")
+        out.flush()
 
 
 def about(name):

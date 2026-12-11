@@ -39,12 +39,11 @@ class Show(unittest.TestCase):
         self.assertFalse(self.s.end_of_path("no-such-piece", items))
         out, waited = io.StringIO(), []
         self.s.silence(out=out, wait=waited.append, seconds=3)
-        self.assertEqual(waited, [3], "the empty screen is held, once")
+        self.assertEqual(waited[0], 3, "the empty screen is held first")
         text = out.getvalue()
-        before, _, rest = text.partition("\033[?25h")
-        self.assertIn("\033[2J", before, "screen is cleared first")
-        self.assertNotIn(self.s.STILL, before, "nothing is said during the silence")
-        self.assertIn(self.s.STILL, rest)
+        self.assertIn("\033[2J", text.split(self.s.STILL)[0], "screen is cleared first")
+        self.assertIn(self.s.STILL, text)
+        self.assertTrue(text.endswith("\033[?25h"), "cursor comes back at the end")
         self.assertGreaterEqual(self.s.SILENCE, 3)
 
         def interrupted(_):
@@ -52,6 +51,24 @@ class Show(unittest.TestCase):
         out = io.StringIO()
         self.s.silence(out=out, wait=interrupted)
         self.assertIn("\033[?25h", out.getvalue(), "cursor comes back even if interrupted")
+
+    def test_question_fades_and_is_not_left_standing(self):
+        """The question is read, then dims down the gray ramp like the pieces'
+        words and is erased: nothing stays on screen to hold."""
+        import io, re
+        out, waited = io.StringIO(), []
+        self.s.silence(out=out, wait=waited.append, seconds=3)
+        text = out.getvalue()
+        grays = [int(g) for g in re.findall(r"38;5;(\d+)m" + re.escape(self.s.STILL), text)]
+        self.assertEqual(grays, self.s.FADE, "it is drawn once per step of the fade")
+        self.assertEqual(grays, sorted(grays, reverse=True), "it only ever dims")
+        self.assertTrue(all(232 <= g <= 255 for g in grays), "on the gray ramp")
+        self.assertGreater(grays[0], grays[-1])
+        self.assertEqual(waited[1], self.s.LINGER, "it stays long enough to be read")
+        self.assertGreater(self.s.LINGER, 2 * self.s.FADE_STEP)
+        tail = text.rsplit(self.s.STILL, 1)[1]
+        self.assertIn("\033[2K", tail, "then the line is erased")
+        self.assertNotIn(self.s.STILL, tail)
 
     def test_ending_asks_rather_than_tells(self):
         """The last line can't know the reader was looking, so it doesn't claim it:

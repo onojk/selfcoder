@@ -77,4 +77,7 @@ drop is the habit of grabbing each passing thought as "me" or "mine".
 - the end of the path (`show.py`): after the last piece the screen is cleared
   and left empty for a few seconds. Nothing arrives. Then one dim line asks
   "what was looking?" It doesn't answer; any answer would be one more thing
-  on the screen.
+  on the screen. And the question doesn't stay either: once it has been read
+  it dims like the pieces' words and is erased, leaving the empty line. A
+  question left standing becomes a thing to look at instead of a turning to
+  look; even the pointer has to go.

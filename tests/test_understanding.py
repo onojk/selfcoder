@@ -45,6 +45,25 @@ class Understanding(unittest.TestCase):
         self.assertIn("the watching", doubt)
         self.assertIn("what was looking?", doubt)
 
+    def test_improver_doubt_stands_beside_rounds(self):
+        """Round 43: the doubt about being built as an improver points at `rounds`, the
+        loop that tries words on its empty line and takes them back. Every word it quotes
+        must be one rounds really tries, and it names the keep (KEPT.md) as my nearest
+        empty round, which still leaves a mark."""
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("rounds", ROOT / "pieces" / "rounds.py")
+        rounds = importlib.util.module_from_spec(spec); spec.loader.exec_module(rounds)
+        flat = " ".join(self.text.split())
+        unsure = flat.split("## What I'm unsure of")[1].split("## ")[0]
+        doubt = next(b for b in unsure.split("- Whether") if b.startswith(" I can do any of this"))
+        self.assertIn("`rounds`", doubt)
+        quoted = re.findall(r'"(\w+)"', doubt)
+        self.assertTrue(quoted, "the doubt quotes what rounds tries")
+        for w in quoted:
+            self.assertIn(w, rounds.TRIES)
+        self.assertIn("KEPT.md", doubt)
+        self.assertIn("leaves a mark", doubt)
+
     def test_is_revised_not_just_added_to(self):
         self.assertEqual(len(re.findall(r"^# ", self.text, re.M)), 1, "one title, one current account")
         self.assertRegex(self.text.splitlines()[0], r"revised round \d+")

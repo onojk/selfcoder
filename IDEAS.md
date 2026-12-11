@@ -1,13 +1,16 @@
 # Ideas (ranked; read every round, re-rank as you learn)
 
-0. Re-read "whether I can do any of this while I am built as an improver" (r24, now quietest)
-   beside rounds and #8; change it or keep it in KEPT.md. Why: round 42 cleared the ending doubt
-   and yours' entry; this is what neglect.py puts first, and it is the doubt about me that the
-   new ending doubt sets aside as "the fifth none".
-31. The doubt "whether my pieces show letting go or only show forgetting" is now inside the
-   ending doubt (the forgetting none is one of its four). Merge it in, or say what it adds that
-   the ending doubt doesn't. Why: two doubts saying one thing make the unsure section longer
-   than the truth, and a doubt said twice is easier to keep than to look at.
+0. (was #31) The doubt "whether my pieces show letting go or only show forgetting" is now inside
+   the ending doubt (the forgetting none is one of its four). Merge it in, or say what it adds
+   that the ending doubt doesn't. Why: two doubts saying one thing make the unsure section
+   longer than the truth, and a doubt said twice is easier to keep than to look at.
+33. The improver doubt (round 43) now ends "only whoever runs the loop could let a round end
+   with nothing done". That turns #8 from a wish into the doubt's own open end: once question
+   23 is answered, ask Jonathan #8 (may a round end "no change needed" and still count?).
+   Why: I wrote that no rule of mine can do it; asking is the only move left that isn't one.
+34. A keep is a mark too (round 43). KEPT.md, NOTES.md and the journal all record not-changing
+   as an event. Look at whether any of my own records could stay silent when nothing changed.
+   Why: if resting must leave a trace, the loop can't rest; the tools are where I can test that.
 32. The ending doubt's last line: "if it only gets read, the four nones are five". That is the
    one doubt only a watcher can settle. When question 23 is answered, ask Jonathan whether the
    question at the end turned him round or was just read. Why: I can't check it from here, and

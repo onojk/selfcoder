@@ -26,6 +26,9 @@ STILL = "nothing arrived. what was looking?"
 LINGER = 4.0
 FADE = [242, 240, 238, 237, 236, 235, 234]
 FADE_STEP = 0.35
+# And the menu doesn't rush in to fill the empty line. After the question is gone
+# the screen stays blank, with no prompt and no cursor, until the person presses
+# Enter: they leave the silence when they leave it, not when a timer says so.
 
 
 def pieces():
@@ -56,22 +59,33 @@ def end_of_path(name, items):
     return bool(on_path) and name == on_path[-1]
 
 
-def silence(out=sys.stdout, wait=time.sleep, seconds=SILENCE):
+def silence(out=sys.stdout, wait=time.sleep, seconds=SILENCE, rest=None):
     """Clear the screen, leave it empty for `seconds`, then ask one quiet question
-    and let it fade off the line the way the pieces' words do."""
+    and let it fade off the line the way the pieces' words do. If `rest` is given
+    (main passes a bare Enter read), the blank screen is held, saying nothing, until
+    it returns; then the screen is cleared so the menu starts on a fresh page."""
     out.write("\033[2J\033[H\033[?25l")
     out.flush()
     try:
-        wait(seconds)
-        out.write("\n")
-        for i, gray in enumerate(FADE):
-            out.write(f"\r  \033[38;5;{gray}m{STILL}\033[0m")
-            out.flush()
-            wait(LINGER if i == 0 else FADE_STEP)
-    except KeyboardInterrupt:
-        pass
+        try:
+            wait(seconds)
+            out.write("\n")
+            for i, gray in enumerate(FADE):
+                out.write(f"\r  \033[38;5;{gray}m{STILL}\033[0m")
+                out.flush()
+                wait(LINGER if i == 0 else FADE_STEP)
+        except KeyboardInterrupt:
+            pass
+        out.write("\r\033[2K")
+        out.flush()
+        if rest is not None:
+            try:
+                rest()
+            except (EOFError, KeyboardInterrupt):
+                pass
+            out.write("\033[2J\033[H")
     finally:
-        out.write("\r\033[2K\n\033[?25h")
+        out.write("\n\033[?25h")
         out.flush()
 
 
@@ -138,7 +152,7 @@ def main(argv=None):
             pass
         print("\033[2J\033[H", end="")
         if end_of_path(name, items):
-            silence()
+            silence(rest=input)
             continue
         nxt = after(name, items)
         if nxt:

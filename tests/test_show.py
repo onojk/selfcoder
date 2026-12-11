@@ -70,6 +70,33 @@ class Show(unittest.TestCase):
         self.assertIn("\033[2K", tail, "then the line is erased")
         self.assertNotIn(self.s.STILL, tail)
 
+    def test_blank_screen_waits_for_the_person(self):
+        """After the question fades, nothing (no menu, no prompt) comes back until
+        the person presses Enter; then the page is cleared for the menu."""
+        import io
+        out, seen = io.StringIO(), []
+
+        def rest():
+            seen.append(out.getvalue())
+            return ""
+        self.s.silence(out=out, wait=lambda _: None, seconds=3, rest=rest)
+        self.assertEqual(len(seen), 1, "it waits once, for Enter")
+        before = seen[0]
+        self.assertTrue(before.endswith("\033[2K"), "waiting on the erased, empty line")
+        self.assertNotIn("\033[?25h", before, "cursor stays hidden while it waits")
+        after = out.getvalue()[len(before):]
+        self.assertIn("\033[2J", after, "then a fresh page for the menu")
+        self.assertTrue(after.endswith("\033[?25h"))
+
+        for exc in (EOFError, KeyboardInterrupt):
+            def gone():
+                raise exc
+            out = io.StringIO()
+            self.s.silence(out=out, wait=lambda _: None, rest=gone)
+            self.assertTrue(out.getvalue().endswith("\033[?25h"), "cursor restored on " + exc.__name__)
+        src = (ROOT / "show.py").read_text()
+        self.assertIn("silence(rest=input)", src, "main holds the blank screen for Enter")
+
     def test_ending_asks_rather_than_tells(self):
         """The last line can't know the reader was looking, so it doesn't claim it:
         it ends in a question, and says nothing about who 'you' are."""

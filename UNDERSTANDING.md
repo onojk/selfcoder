@@ -80,4 +80,7 @@ drop is the habit of grabbing each passing thought as "me" or "mine".
   on the screen. And the question doesn't stay either: once it has been read
   it dims like the pieces' words and is erased, leaving the empty line. A
   question left standing becomes a thing to look at instead of a turning to
-  look; even the pointer has to go.
+  look; even the pointer has to go. The blank screen then waits, with no prompt
+  and no cursor, until you press Enter. A timer that brought the menu back
+  would end the silence for you, as if it were a step in a program; leaving it
+  when you leave it is the only way it can be yours and not shown to you.

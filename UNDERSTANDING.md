@@ -77,7 +77,13 @@ drop is the habit of grabbing each passing thought as "me" or "mine".
   no moment of ending that you could catch or perform. Letting go isn't a deed
   done at the edge; by the time you'd notice the edge, it has mostly happened.
   Even "i am the one typing" goes this way. What stays is the empty line and
-  the prompt, which was never anything you wrote.
+  the prompt, which was never anything you wrote. Typing nothing at all is
+  allowed too: left untouched, the prompt settles dim, but it doesn't go out.
+  Lit, it looks like it is waiting for you; settled, it is just the line, which
+  never needed anything typed to be there. A keystroke lights it again, the
+  way a first thought brightens the asking. I'm unsure a reader will notice a
+  change that small; it may need to be watched for to be seen, which might be
+  right.
 
 - the end of the path (`show.py`): after the last piece the screen is cleared
   and left empty for a few seconds. Nothing arrives. Then one dim line asks

@@ -5,7 +5,8 @@ Type. Each word you finish (space or Enter) lets go of the line and drifts up
 and away. A word you stop typing halfway doesn't wait for you either: after a
 moment it leaves on its own. As they rise, words come apart into letters
 that no longer say anything; the words that claim an owner (i, me, mine)
-come apart first. The typing is weather too. Esc or Ctrl-C leaves;
+come apart first. Left untouched, the prompt itself settles dim: the line
+is still there with nothing typed, it just stops asking. The typing is weather too. Esc or Ctrl-C leaves;
 so does a long stillness once the field is empty.
   python3 pieces/yours.py          # type into it
   python3 pieces/yours.py --once   # one frame of a typed line leaving, then exit
@@ -53,6 +54,19 @@ def shade(age):
     return BRIGHT - round(k * (BRIGHT - DARK))
 
 
+PROMPT_LIT, PROMPT_REST = 240, 236  # the prompt's gray just after a keystroke, and when long untouched
+SETTLE = QUIET // 2  # frames of empty, untouched field over which the prompt settles
+
+
+def prompt_shade(idle):
+    """The prompt's gray after `idle` frames of empty, untouched field.
+
+    A keystroke lights it; nothing typed, it dims to rest, but never goes:
+    the empty line doesn't need typing to be there, it only stops asking."""
+    k = min(1.0, max(0, idle) / SETTLE)
+    return PROMPT_LIT - round(k * (PROMPT_LIT - PROMPT_REST))
+
+
 class Field:
     """The line you type on, and the words that have left it."""
 
@@ -61,6 +75,7 @@ class Field:
         self.touched = 0      # frame of the last keystroke
         self.released = []    # [(word, column, frame it let go)]
         self.col = len(PROMPT)  # where on the line the next word is written
+        self.busy = 0         # last frame anything was on the field
 
     def key(self, ch, t):
         self.touched = t
@@ -87,6 +102,14 @@ class Field:
         if self.buf and t - self.touched >= HOLD:
             self.let_go(t)
         self.released = [r for r in self.released if t - r[2] < lifespan()]
+        if not self.empty():
+            self.busy = t
+
+    def idle(self, t):
+        """Frames the field has been empty and untouched."""
+        if not self.empty():
+            return 0
+        return max(0, t - max(self.touched, self.busy))
 
     def empty(self):
         return not self.buf and not self.released
@@ -109,7 +132,7 @@ class Field:
                 if 0 <= cx < WIDTH:
                     grid[row][cx] = (ch, g)
         for i, ch in enumerate(PROMPT):
-            grid[HEIGHT - 1][i] = (ch, 240)
+            grid[HEIGHT - 1][i] = (ch, prompt_shade(self.idle(t)))
         for i, ch in enumerate(self.buf[:WIDTH - self.col]):
             grid[HEIGHT - 1][self.col + i] = (ch, 252)
         out = []

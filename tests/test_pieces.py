@@ -189,6 +189,29 @@ class Yours(unittest.TestCase):
             f.key(ch, 0)
         self.assertIn(f"38;5;{y.shade(seen)}m", f.frame(seen)[0])  # the top row is drawn that dim
 
+    def test_left_untouched_the_prompt_settles_but_stays(self):
+        y = self.y
+        self.assertEqual(y.prompt_shade(0), y.PROMPT_LIT)
+        shades = [y.prompt_shade(i) for i in range(y.QUIET)]
+        self.assertEqual(shades, sorted(shades, reverse=True))  # it only settles
+        self.assertEqual(y.prompt_shade(y.SETTLE), y.PROMPT_REST)
+        self.assertLess(y.PROMPT_REST, y.PROMPT_LIT)
+        self.assertGreater(y.PROMPT_REST, y.DARK)  # dim, never gone
+        f = y.Field()  # nothing typed at all
+        f.tick(y.SETTLE)
+        bottom = f.frame(y.SETTLE)[-1]
+        self.assertIn(f"38;5;{y.PROMPT_REST}m>", bottom)
+        self.assertEqual(f.frame(y.SETTLE, color=False)[-1].strip(), y.PROMPT.strip())
+        f.key("a", y.SETTLE)  # a keystroke lights it again
+        self.assertIn(f"38;5;{y.PROMPT_LIT}m>", f.frame(y.SETTLE)[-1])
+        f.key(" ", y.SETTLE)  # while a word is rising, it stays lit
+        f.tick(y.SETTLE + y.lifespan() - 1)
+        self.assertIn(f"38;5;{y.PROMPT_LIT}m>", f.frame(y.SETTLE + y.lifespan() - 1)[-1])
+        end = y.SETTLE + y.lifespan()
+        f.tick(end)  # the field empties; it settles from then, not from the keystroke
+        self.assertLessEqual(f.idle(end), 1)
+        self.assertEqual(f.idle(end + 5) - f.idle(end), 5)
+
     def test_once_is_plain_when_piped(self):
         r = subprocess.run([sys.executable, str(PIECES / "yours.py"), "--once"],
                            capture_output=True, text=True, timeout=10, stdin=subprocess.DEVNULL)

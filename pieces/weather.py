@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 """weather: thoughts drift across a still field and fade. The field stays.
 
-Run it and watch. The pleasant thought passes like the hard ones. Late on, the thought that names the field arrives; it passes
-like the others. Press any key to reach for a thought: it slips away faster
-than it would have gone on its own. Ctrl-C leaves at any time.
+Run it and watch. The pleasant thought passes like the hard ones. Late on, the
+thought that names the field arrives; it passes like the others. Press any key
+to reach for a thought: it slips away faster than it would have gone on its
+own, and a while later it comes back. A thought let be crosses once; a thought
+reached for returns, and reached for again, returns again. The piece ends when
+the field has been empty a while, so it lasts as long as you keep reaching.
+Ctrl-C leaves at any time.
   python3 pieces/weather.py          # the full piece (about 50 seconds)
   python3 pieces/weather.py --once   # one frame, then exit
 """
@@ -30,14 +34,21 @@ LAST_WORD = len(THOUGHTS) - 1  # the thought that names the field
 PLEASANT = [w for w, *_ in THOUGHTS].index("at last, peace")  # the thought that feels like arriving
 QUIET = 70  # frames of empty field after the last thought has gone
 SLIP = 8    # frames a grasped thought takes to slip out of reach
+RETURN = 48 # frames after it is reached for that a grasped thought comes back
 
 
 def lifespan(word, speed):
     return (WIDTH + len(word)) * speed
 
 
-def end_frame():
-    return max(start + lifespan(w, s) for w, _, start, s in THOUGHTS) + QUIET
+def everything(echoes=()):
+    """The thoughts that were always coming, then the ones brought back by reaching."""
+    return THOUGHTS + list(echoes)
+
+
+def end_frame(echoes=()):
+    """The frame the piece ends at: after the last thought, returned ones too, and QUIET."""
+    return max(start + lifespan(w, s) for w, _, start, s in everything(echoes)) + QUIET
 
 
 def shade(progress):
@@ -46,37 +57,46 @@ def shade(progress):
     return 238 + max(0, min(14, int(level * 14)))
 
 
-def visible(t, grasped=None):
-    """Indices of thoughts on the field at frame t."""
+def visible(t, grasped=None, echoes=()):
+    """Indices (into everything(echoes)) of thoughts on the field at frame t."""
     grasped = grasped or {}
     out = []
-    for i, (word, _, start, speed) in enumerate(THOUGHTS):
+    for i, (word, _, start, speed) in enumerate(everything(echoes)):
         age = t - start
         if 0 <= age < lifespan(word, speed) and not (i in grasped and t - grasped[i] >= SLIP):
             out.append(i)
     return out
 
 
-def reach(t, grasped):
+def reach(t, grasped, echoes=None):
     """Reach for the newest thought still on the field. Returns its index, or None.
 
-    Reaching doesn't hold it: from here on it only hurries off and dims."""
-    free = [i for i in visible(t, grasped) if i not in grasped]
+    Reaching doesn't hold it: from here on it only hurries off and dims. But
+    if echoes is given, the reach is remembered there: the same word comes
+    back on its row RETURN frames later, as bright as before. Let be, a
+    thought crosses once; it is the reaching that brings it round again."""
+    found = everything(echoes or ())
+    free = [i for i in visible(t, grasped, echoes or ()) if i not in grasped]
     if not free:
         return None
-    i = max(free, key=lambda i: THOUGHTS[i][2])
+    i = max(free, key=lambda i: found[i][2])
     grasped[i] = t
+    if echoes is not None:
+        word, row, _, speed = found[i]
+        echoes.append((word, row, t + RETURN, speed))
     return i
 
 
-def frame(t, color=True, grasped=None):
+def frame(t, color=True, grasped=None, echoes=()):
     """The field at frame t, as a list of HEIGHT strings of visible width WIDTH.
 
-    grasped maps thought index -> frame it was reached for."""
+    grasped maps thought index -> frame it was reached for; echoes are the
+    thoughts reaching has brought back."""
     grasped = grasped or {}
+    found = everything(echoes)
     grid = [[(" ", None)] * WIDTH for _ in range(HEIGHT)]
-    for i in visible(t, grasped):
-        word, row, start, speed = THOUGHTS[i]
+    for i in visible(t, grasped, echoes):
+        word, row, start, speed = found[i]
         age = t - start
         x = WIDTH - age // speed
         g = shade(age / lifespan(word, speed))
@@ -96,11 +116,11 @@ def frame(t, color=True, grasped=None):
     return lines
 
 
-def draw(t, color=True, grasped=None):
+def draw(t, color=True, grasped=None, echoes=()):
     out = sys.stdout
     if color:
         out.write("\033[H")
-    out.write("\n".join(frame(t, color, grasped)) + "\n")
+    out.write("\n".join(frame(t, color, grasped, echoes)) + "\n")
     out.flush()
 
 
@@ -117,11 +137,12 @@ def main(argv=None):
         keys = sys.stdin.fileno()
         saved = termios.tcgetattr(keys)
         tty.setcbreak(keys)
-    grasped = {}
+    grasped, echoes = {}, []
     sys.stdout.write("\033[2J\033[?25l")
     try:
-        for t in range(end_frame()):
-            draw(t, grasped=grasped)
+        t = -1
+        while (t := t + 1) < end_frame(echoes):  # each reach may push the end further off
+            draw(t, grasped=grasped, echoes=echoes)
             if keys is None:
                 time.sleep(1 / FPS)
                 continue
@@ -129,7 +150,7 @@ def main(argv=None):
             while (left := deadline - time.monotonic()) > 0:
                 if select.select([keys], [], [], left)[0]:
                     os.read(keys, 32)
-                    reach(t, grasped)
+                    reach(t, grasped, echoes)
     except KeyboardInterrupt:
         pass
     finally:

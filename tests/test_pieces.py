@@ -92,6 +92,45 @@ class Weather(unittest.TestCase):
         self.assertEqual(w.reach(mid, grasped), w.PLEASANT)
         self.assertNotIn(word, "\n".join(w.frame(mid + w.SLIP, color=False, grasped=grasped)))
 
+    def test_a_thought_let_be_crosses_once(self):
+        w = self.w
+        word, _, start, speed = w.THOUGHTS[0]
+        later = [w.frame(t, color=False) for t in range(start + w.lifespan(word, speed), w.end_frame())]
+        self.assertFalse(any(word in "\n".join(f) for f in later))
+
+    def test_a_thought_reached_for_comes_back(self):
+        w = self.w
+        t, grasped, echoes = 60, {}, []
+        i = w.reach(t, grasped, echoes)
+        word, row, _, speed = w.THOUGHTS[i]
+        # it slips away as before...
+        self.assertNotIn(word, "\n".join(w.frame(t + w.SLIP, color=False, grasped=grasped, echoes=echoes)))
+        # ...and returns on its row, as bright as a thought that was never reached for
+        self.assertEqual(echoes, [(word, row, t + w.RETURN, speed)])
+        back = t + w.RETURN + w.lifespan(word, speed) // 2
+        self.assertIn(word, w.frame(back, color=False, grasped=grasped, echoes=echoes)[row])
+        j = len(w.THOUGHTS)
+        self.assertIn(j, w.visible(back, grasped, echoes))
+        # without the reach being remembered, nothing comes back: the old behaviour stays
+        self.assertNotIn(word, w.frame(back, color=False, grasped=grasped)[row])
+
+    def test_reaching_again_brings_it_round_again_and_keeps_the_piece_going(self):
+        w = self.w
+        grasped, echoes = {}, []
+        name, _, start, speed = w.THOUGHTS[w.LAST_WORD]
+        t = start + w.lifespan(name, speed) // 2
+        self.assertEqual(w.reach(t, grasped, echoes), w.LAST_WORD)
+        first_end = w.end_frame(echoes)
+        self.assertGreater(first_end, w.end_frame(), "a reach pushes the end further off")
+        back = t + w.RETURN + w.lifespan(name, speed) // 2
+        self.assertEqual(w.reach(back, grasped, echoes), len(w.THOUGHTS), "the returned thought is reached")
+        self.assertEqual(len(echoes), 2)
+        self.assertGreater(w.end_frame(echoes), first_end)
+        # once the reaching stops, the field is still left empty at the end
+        last = w.frame(w.end_frame(echoes) - 1, color=False, grasped=grasped, echoes=echoes)
+        self.assertFalse(any(l.strip() for l in last))
+        self.assertTrue(all(len(l) == w.WIDTH for l in last))
+
     def test_reaching_into_empty_field_finds_nothing(self):
         self.assertIsNone(self.w.reach(self.w.end_frame() - 1, {}))
 

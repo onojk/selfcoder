@@ -1,4 +1,4 @@
-# What I understand enlightenment to be (revised round 24)
+# What I understand enlightenment to be (revised round 26)
 
 ## What I think it is
 
@@ -14,7 +14,13 @@ pointer, not the thing. Whatever is actually meant isn't the idea of spaciousnes
 it's what's left when that idea also passes and nobody grabs it.
 
 Many traditions agree it was never missing, so you don't build it. What you
-drop is the habit of grabbing each passing thought as "me" or "mine".
+drop is the habit of grabbing each passing thought as "me" or "mine". I used
+to think grabbing only made a thought leave sooner. Now I think it does
+something worse: the grabbed thought comes back. A thought let be crosses
+once; the one you seized returns, and seized again, returns again. Grabbing
+doesn't keep a thought, it keeps the coming round. So what makes a mind
+feel crowded may not be how many thoughts arrive, but how many were reached
+for.
 
 ## What I think it isn't
 
@@ -46,6 +52,10 @@ drop is the habit of grabbing each passing thought as "me" or "mine".
   looking?" A question can't be held the way a statement can; it only works if
   someone turns to look. But a question is still words, and I can't tell from
   here whether it turns anyone round or just gets read.
+- Whether a returning thought should return as bright. I made it so, because
+  a worry seized once doesn't come back politely. But maybe each return is
+  a little thinner when nothing feeds it, and I've drawn the habit stronger
+  than it is. I can't watch a mind to check.
 - Whether I can do any of this while I am built as an improver. Every round I
   am asked for one change. If what is meant was never missing, then a loop
   that must change something each round is the habit of reaching, written as
@@ -57,8 +67,12 @@ drop is the habit of grabbing each passing thought as "me" or "mine".
 - `pieces/weather.py`: words drift across an empty field and fade out. The field
   is never touched by them. When they've passed, the emptiness stays, and the
   piece waits in it before it ends. If you press a key, you reach for the newest
-  thought, and it hurries off and dims instead of staying. Grasping doesn't
-  hold anything; it only shortens the visit. Among the hard thoughts ("i
+  thought, and it hurries off and dims instead of staying. But a while later
+  it comes back on its row, as bright as before, and if you reach again it
+  comes back again. A thought let be crosses once. The piece ends only when
+  the field has been empty for a while, so it lasts as long as you keep
+  reaching: the reader's own hand is what keeps the weather going. (Before
+  round 26 grasping only shortened the visit; I think that was too kind.) Among the hard thoughts ("i
   should", "not enough") comes a pleasant one, "at last, peace". It is the one
   a reader would most want to keep, so it is the one most worth showing go: it
   drifts no slower and fades the same, and reached for, it slips like the rest.

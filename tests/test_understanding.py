@@ -45,6 +45,26 @@ class Understanding(unittest.TestCase):
         self.assertIn("the watching", doubt)
         self.assertIn("what was looking?", doubt)
 
+    def test_forgetting_doubt_lives_inside_the_ending_doubt(self):
+        """Round 44: "whether my pieces show letting go or only forgetting" was its own
+        doubt and also one of the ending doubt's four nones. Merged: the ending doubt
+        carries what the old one added (weather tells reaching, pushing and letting be
+        apart by what comes after, but letting be and never noticing look the same),
+        and no second doubt says it again. The order it claims must match weather."""
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("weather", ROOT / "pieces" / "weather.py")
+        weather = importlib.util.module_from_spec(spec); spec.loader.exec_module(weather)
+        flat = " ".join(self.text.split())
+        unsure = flat.split("## What I'm unsure of")[1].split("## ")[0]
+        doubts = [b for b in unsure.split("- Whether")[1:]]
+        self.assertFalse([d for d in doubts if d.startswith(" my pieces show letting go")],
+                         "the forgetting doubt is said once, inside the ending doubt")
+        doubt = next(d for d in doubts if d.startswith(" the ending points"))
+        for want in ("`weather`", "comes back later", "comes back at once",
+                     "crosses once", "nobody noticed", "watched it go"):
+            self.assertIn(want, doubt)
+        self.assertLess(weather.SLIP, weather.RETURN, "pushed comes back sooner than reached")
+
     def test_improver_doubt_stands_beside_rounds(self):
         """Round 43: the doubt about being built as an improver points at `rounds`, the
         loop that tries words on its empty line and takes them back. Every word it quotes

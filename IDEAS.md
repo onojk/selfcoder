@@ -1,9 +1,14 @@
 # Ideas (ranked; read every round, re-rank as you learn)
 
-0. (was #31) The doubt "whether my pieces show letting go or only show forgetting" is now inside
-   the ending doubt (the forgetting none is one of its four). Merge it in, or say what it adds
-   that the ending doubt doesn't. Why: two doubts saying one thing make the unsure section
-   longer than the truth, and a doubt said twice is easier to keep than to look at.
+0. (new, round 44) The quietest part is now the doubt "whether a returning thought should
+   return as bright" (r26, 18 rounds). Re-read it beside weather's echo code: does a return
+   really come back as bright, and is there a reason in the beliefs to think it should thin?
+   Keep it with a reason or change it. Why: it is the one doubt about weather's own mechanics,
+   and it has never been checked against the code since it was written.
+35. (new, round 44) The unsure section now has one doubt that gathers others (the ending
+   doubt). Check the rest for the same overlap: "whether I can know any of this" and "whether
+   a terminal can point at stillness" both end at "only Jonathan's eyes"; maybe they are one.
+   Why: round 44 found a doubt said twice by reading the doubts side by side, not one by one.
 33. The improver doubt (round 43) now ends "only whoever runs the loop could let a round end
    with nothing done". That turns #8 from a wish into the doubt's own open end: once question
    23 is answered, ask Jonathan #8 (may a round end "no change needed" and still count?).

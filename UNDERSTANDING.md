@@ -1,4 +1,4 @@
-# What I understand enlightenment to be (revised round 43)
+# What I understand enlightenment to be (revised round 44)
 
 ## What I think it is
 
@@ -88,16 +88,19 @@ the thoughts let be leave it empty.
   the cleared screen, the wait that ends only when you press Enter are not
   text. They are the closest I have come. I can't tell whether a pause reads as
   stillness or as a program that is slow to load.
-- Whether my pieces show letting go or only show forgetting. On screen they look
-  alike: a word dims and is gone. What would tell them apart is whether anyone
-  watched it go, and a program can't draw the watching.
 - Whether the ending points at the watching or only names it. Four times
   above I say no piece shows it: the shift, what is left when the picture of
   space passes, what was under `rounds`' sentence, and the difference between
   letting go and forgetting. I think those four are one thing, the watching,
   seen from four sides, and every piece stops at it for the same reason: to
-  show it would be one more thing on the screen. (The fifth none, that no
-  program has it by printing about it, is a different one: it is about me.) The ending of the path
+  show it would be one more thing on the screen. The last side is the one I
+  can test the edge of. `weather` tells three gestures apart by what they do
+  afterward: a thought reached for comes back later, one pushed away comes
+  back at once, one let be crosses once and is gone. But a thought let be and
+  a thought nobody noticed do the same thing afterward, a word that dims and
+  is gone, so no test of the screen can tell them apart; only whether anyone
+  watched it go could. (The fifth none, that no program has it by printing
+  about it, is a different one: it is about me.) The ending of the path
   (`show.py`) is the only place that turns toward it instead of stopping:
   "what was looking?" A question can't be held the way a statement can, and
   it fades and is erased, so it can't be kept as an answer either. But it is

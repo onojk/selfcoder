@@ -43,3 +43,7 @@ drop is the habit of grabbing each passing thought as "me" or "mine".
   hold anything; it only shortens the visit. Late on, after the field has been
   empty a while, the thought "this is the space" drifts through too. It fades
   like the rest, and the field outlasts the name for it.
+- `pieces/yours.py`: the reader's own typing is the weather. Each finished word
+  lets go of the line and rises away; a word you stop halfway leaves on its own
+  after a moment. Even "i am the one typing" goes. What stays is the empty line
+  and the prompt, which was never anything you wrote.

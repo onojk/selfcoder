@@ -1,0 +1,162 @@
+#!/usr/bin/env python3
+"""yours: what you type rises off the line and fades. None of it stays yours.
+
+Type. Each word you finish (space or Enter) lets go of the line and drifts up
+and away. A word you stop typing halfway doesn't wait for you either: after a
+moment it leaves on its own. The typing is weather too. Esc or Ctrl-C leaves;
+so does a long stillness once the field is empty.
+  python3 pieces/yours.py          # type into it
+  python3 pieces/yours.py --once   # one frame of a typed line leaving, then exit
+"""
+import argparse, os, select, sys, time
+
+WIDTH, HEIGHT = 64, 9
+FPS = 12
+RISE = 6      # frames per row a released word rises
+HOLD = 36     # frames an untouched, unfinished word waits before it leaves anyway
+QUIET = 120   # frames of empty, untouched field after which the piece ends
+PROMPT = "> "
+# what the piece types for itself when nobody is there (frame, keys)
+SCRIPT = [(0, "this "), (14, "is "), (24, "mine "), (40, "i am "), (56, "the one typing")]
+
+
+def lifespan():
+    return HEIGHT * RISE  # frames from leaving the line to being gone
+
+
+class Field:
+    """The line you type on, and the words that have left it."""
+
+    def __init__(self):
+        self.buf = ""
+        self.touched = 0      # frame of the last keystroke
+        self.released = []    # [(word, column, frame it let go)]
+        self.col = len(PROMPT)  # where on the line the next word is written
+
+    def key(self, ch, t):
+        self.touched = t
+        if ch in (" ", "\n", "\r"):
+            self.let_go(t)
+        elif ch in ("\x7f", "\b"):
+            self.buf = self.buf[:-1]
+        elif ch.isprintable():
+            self.buf += ch
+            if self.col + len(self.buf) >= WIDTH:
+                self.let_go(t)
+
+    def let_go(self, t):
+        """The word on the line leaves it, from where it was written."""
+        if self.buf.strip():
+            self.released.append((self.buf, self.col, t))
+            self.col += len(self.buf) + 1
+            if self.col >= WIDTH - 8:
+                self.col = len(PROMPT)
+        self.buf = ""
+
+    def tick(self, t):
+        """Time passes: an unfinished word left alone goes anyway; gone words are forgotten."""
+        if self.buf and t - self.touched >= HOLD:
+            self.let_go(t)
+        self.released = [r for r in self.released if t - r[2] < lifespan()]
+
+    def empty(self):
+        return not self.buf and not self.released
+
+    def frame(self, t, color=True):
+        """HEIGHT rows of visible width WIDTH; the bottom row is the line you type on."""
+        grid = [[(" ", None)] * WIDTH for _ in range(HEIGHT)]
+        for word, col, start in self.released:
+            age = t - start
+            if not 0 <= age < lifespan():
+                continue
+            row = HEIGHT - 1 - (age // RISE + 1)
+            if row < 0:
+                continue
+            x = col - age // (RISE * 2)  # it drifts a little as it rises
+            g = 250 - int(age / lifespan() * 14)  # and dims toward the dark
+            for i, ch in enumerate(word):
+                if 0 <= x + i < WIDTH:
+                    grid[row][x + i] = (ch, g)
+        for i, ch in enumerate(PROMPT):
+            grid[HEIGHT - 1][i] = (ch, 240)
+        for i, ch in enumerate(self.buf[:WIDTH - self.col]):
+            grid[HEIGHT - 1][self.col + i] = (ch, 252)
+        out = []
+        for cells in grid:
+            if color:
+                out.append("".join(f"\033[38;5;{g}m{c}\033[0m" if g else c for c, g in cells))
+            else:
+                out.append("".join(c for c, _ in cells))
+        return out
+
+
+def play(script, until):
+    """Run a script of (frame, keys) up to frame `until`; returns the Field."""
+    f = Field()
+    for t in range(until + 1):
+        for at, keys in script:
+            if at == t:
+                for ch in keys:
+                    f.key(ch, t)
+        f.tick(t)
+    return f
+
+
+def draw(f, t, color=True):
+    if color:
+        sys.stdout.write("\033[H")
+    sys.stdout.write("\n".join(f.frame(t, color)) + "\n")
+    sys.stdout.flush()
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--once", action="store_true", help="render one frame and exit")
+    a = ap.parse_args(argv)
+    if a.once:
+        t = 60
+        draw(play(SCRIPT, t), t, color=sys.stdout.isatty())
+        return 0
+    keys, saved = None, None
+    if sys.stdin.isatty():
+        import termios, tty
+        keys = sys.stdin.fileno()
+        saved = termios.tcgetattr(keys)
+        tty.setcbreak(keys)
+    f = Field()
+    script = list(SCRIPT) if keys is None else []
+    sys.stdout.write("\033[2J\033[?25l")
+    try:
+        t = 0
+        while True:
+            for at, ks in script:
+                if at == t:
+                    for ch in ks:
+                        f.key(ch, t)
+            f.tick(t)
+            draw(f, t)
+            if f.empty() and t - f.touched >= QUIET:
+                break
+            deadline = time.monotonic() + 1 / FPS
+            while (left := deadline - time.monotonic()) > 0:
+                if keys is None:
+                    time.sleep(left)
+                    break
+                if select.select([keys], [], [], left)[0]:
+                    for ch in os.read(keys, 32).decode(errors="ignore"):
+                        if ch == "\x1b":
+                            return 0
+                        f.key(ch, t)
+            t += 1
+    except KeyboardInterrupt:
+        pass
+    finally:
+        if saved is not None:
+            termios.tcsetattr(keys, termios.TCSADRAIN, saved)
+        sys.stdout.write("\033[?25h\033[0m\n")
+        sys.stdout.flush()
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

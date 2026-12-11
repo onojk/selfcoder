@@ -83,5 +83,48 @@ class Weather(unittest.TestCase):
         self.assertNotIn("\033", r.stdout)
 
 
+class Yours(unittest.TestCase):
+    def setUp(self):
+        self.y = load("yours")
+
+    def test_a_finished_word_leaves_the_line(self):
+        y = self.y
+        f = y.Field()
+        for ch in "mine":
+            f.key(ch, 0)
+        self.assertIn("mine", f.frame(0, color=False)[-1])
+        f.key(" ", 0)
+        lines = f.frame(y.RISE, color=False)
+        self.assertNotIn("mine", lines[-1])          # gone from the line...
+        self.assertIn("mine", "\n".join(lines[:-1]))  # ...rising above it
+        self.assertTrue(all(len(l) == y.WIDTH for l in lines))
+        self.assertEqual(len(lines), y.HEIGHT)
+
+    def test_an_unfinished_word_does_not_wait_for_you(self):
+        y = self.y
+        f = y.Field()
+        for ch in "holding":
+            f.key(ch, 0)
+        f.tick(y.HOLD - 1)
+        self.assertEqual(f.buf, "holding")
+        f.tick(y.HOLD)
+        self.assertEqual(f.buf, "")
+        self.assertIn("holding", "\n".join(f.frame(y.HOLD + y.RISE, color=False)))
+
+    def test_everything_typed_is_gone_and_the_field_stays(self):
+        y = self.y
+        end = max(at for at, _ in y.SCRIPT) + y.HOLD + y.lifespan() + 1
+        f = y.play(y.SCRIPT, end)
+        self.assertTrue(f.empty())
+        lines = f.frame(end, color=False)
+        self.assertEqual([l.strip() for l in lines], [""] * (y.HEIGHT - 1) + [y.PROMPT.strip()])
+
+    def test_once_is_plain_when_piped(self):
+        r = subprocess.run([sys.executable, str(PIECES / "yours.py"), "--once"],
+                           capture_output=True, text=True, timeout=10, stdin=subprocess.DEVNULL)
+        self.assertNotIn("\033", r.stdout)
+        self.assertIn("typing", r.stdout)
+
+
 if __name__ == "__main__":
     unittest.main()

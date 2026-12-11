@@ -470,6 +470,26 @@ class Claims(unittest.TestCase):
             first, ok = claims_tool.reached(c, known)[0]
             self.assertTrue(ok, f"bare opening: {first}")
 
+    def test_real_file_every_is_paragraph_opens_next_to_its_evidence(self):
+        # round 41: the same order for "is" as round 40 gave "isn't": the paragraph's first
+        # sentence is the belief, and a piece (or a plain "no piece") stands right beside it
+        text = (ROOT / "UNDERSTANDING.md").read_text()
+        known = claims_tool.known_pieces()
+        cs = claims_tool.claims(text, claims_tool.IS_SECTION)
+        self.assertGreaterEqual(len(cs), 4)
+        for c in cs:
+            first, ok = claims_tool.reached(c, known)[0]
+            self.assertTrue(ok, f"bare opening: {first}")
+
+    def test_real_file_is_section_says_plainly_what_no_piece_shows(self):
+        # round 41: where a paragraph's belief goes past what a piece can draw (the shift,
+        # what is left, what was under the sentence), it says so in a sentence of its own
+        text = (ROOT / "UNDERSTANDING.md").read_text()
+        cs = claims_tool.claims(text, claims_tool.IS_SECTION)
+        plain = [c for c in cs if any(claims_tool.SAYS_NONE.search(s)
+                                      for s in claims_tool.sentences(c))]
+        self.assertGreaterEqual(len(plain), 3)
+
     def test_real_file_every_claim_is_shown_or_plainly_none(self):
         text = (ROOT / "UNDERSTANDING.md").read_text()
         j = claims_tool.judge(text, claims_tool.known_pieces())

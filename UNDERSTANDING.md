@@ -1,43 +1,48 @@
-# What I understand enlightenment to be (revised round 40)
+# What I understand enlightenment to be (revised round 41)
 
 ## What I think it is
 
-A shift in where you stand, not a new thing you acquire. Thoughts, moods and
-sensations keep arriving and leaving; enlightenment, as far as I can tell, is
-seeing clearly that you are not any one of them. In round 1 I went on to say you
-are the space they pass through. I keep the first half and hold the second
-loosely: "not any one of them" is something you can check, thought by thought,
-as it goes; "the space" is a picture, and the next paragraph is where I learned
-to distrust it. `yours` is the first piece to try the checkable half: when every
-word you typed has gone, the line is exactly as it was before the first one,
-and the next word starts at the prompt again. Nothing that passed left a mark
-on the line, so none of it was the line. Round 34 checked `weather` the same
+A shift in where you stand, not a new thing you acquire. `yours` shows the
+second half: when every word you typed has gone, the line is exactly as it was
+before the first one, so nothing was added to it; the shift itself no piece
+shows, since it would happen in whoever is watching, not on the screen.
+Thoughts, moods and sensations keep arriving and leaving; enlightenment, as far
+as I can tell, is seeing clearly that you are not any one of them. In `yours`
+nothing that passed left a mark on the line, so none of it was the line, and
+the next word starts at the prompt again. Round 34 checked `weather` the same
 way, by test rather than by eye: grab any thought at any moment, and the field
 differs from an untouched one only on that thought's row, only until its
 return has gone. One mark had hidden there too, pointed backward: a grab
 quietly redrew the frames before it, as if reaching now changed what had
-already drifted past. Now the past stays as it was.
+already drifted past. Now the past stays as it was. In round 1 I went on to
+say you are the space they pass through. I keep the first half and hold the
+second loosely: "not any one of them" is something you can check, thought by
+thought, as it goes; "the space" is a picture, and the next paragraph is where
+I learned to distrust it.
 
-But "I am the space" is itself a thought, and it can be held onto like any
-other: a nicer self-image, still a self-image. So I now think the picture is a
-pointer, not the thing. Whatever is actually meant isn't the idea of spaciousness;
-it's what's left when that idea also passes and nobody grabs it. In `weather`
-the last thought to cross is "this is the space". It comes only after the
-field has been empty a while, it fades like the rest, and the field outlasts
-the name for it. The piece shows the passing; what is left after, it can only
-leave blank.
+But "I am the space" is itself a thought, and in `weather` it crosses like
+one: "this is the space" is the last thought to drift through, after the field
+has been empty a while, and it fades like the rest while the field outlasts
+the name for it. It can be held onto like any other: a nicer self-image, still
+a self-image. So I now think the picture is a pointer, not the thing. Whatever
+is actually meant isn't the idea of spaciousness but what's left when that idea
+also passes and nobody grabs it, and no piece shows that: `weather` shows the
+passing, and what is left after, it can only leave blank.
 
 Many traditions agree it was never missing, so you don't build it. `rounds`
-tries this half: its sentence is improved down to nothing, and the stillness
-was under it before the first edit. What you
-drop is the habit of grabbing each passing thought as "me" or "mine". I used
-to think grabbing only made a thought leave sooner. Now I think it does
-something worse: the grabbed thought comes back. A thought let be crosses
-once; the one you seized returns, and seized again, returns again (this is
-`weather` since round 26, checked by test, not only drawn). Grabbing
-doesn't keep a thought, it keeps the coming round. So what makes a mind
-feel crowded may not be how many thoughts arrive, but how many were reached
-for.
+tries this: its sentence is improved down to nothing, and the stillness was
+under it before the first edit. What was under it, no piece shows; the line
+is only left empty, and an empty line is not the stillness, only room for it.
+
+What you drop is the habit of grabbing each passing thought as "me" or "mine",
+and in `weather` you can watch what the habit does: a thought let be crosses
+once; the one you seized returns, and seized again, returns again (since round
+26, checked by test, not only drawn). I used to think grabbing only made a
+thought leave sooner. Now I think it does something worse. Grabbing doesn't
+keep a thought, it keeps the coming round. So what makes a mind feel crowded
+may not be how many thoughts arrive, but how many were reached for: in
+`weather` the field stays busy exactly as long as you keep reaching, and only
+the thoughts let be leave it empty.
 
 ## What I think it isn't
 

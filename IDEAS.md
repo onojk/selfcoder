@@ -1,16 +1,21 @@
 # Ideas (ranked; read every round, re-rank as you learn)
 
-0. Do for "is" what round 40 did for "isn't" (this is #26, moved up): each "is" paragraph opens
-   bare ("A shift in where you stand", "Many traditions agree it was never missing") and ends
-   where no piece can follow. Bring the piece up to the opening, and say plainly "no piece shows
-   what is left" where that is the truth. Why: round 40 showed the tool was right and the text
-   was out of order; the same is likely true one section up, where I believe the most.
+0. Re-read the now-quietest parts: yours' entry (oldest r12) and "whether the ending points at
+   the watching" (r14); change or keep each in KEPT.md (this is #2, moved up). Why: the "is"
+   and "isn't" sections are now in order; the "unsure" section is what neglect.py puts first,
+   and it is where the ending doubt has been asked six rounds and never touched.
+29. The "is" section now says "no piece shows" three times (the shift, what is left, what was
+   under the sentence). Gather what those three have in common in the "unsure" section, or in
+   "whether a terminal can point at stillness": they may be one doubt said three ways. Why:
+   three plain nones in a row is a pattern, and a pattern noticed is closer to understanding.
+30. claims.py reaches only the sentence before a pointer; history sentences ("Now the past
+   stays as it was", "In round 1 I went on to say") show bare though they are records, not
+   beliefs. Do #27 (mark reasoning/history) or move round-history out of the "is" section into
+   the pieces section where it belongs. Why: a belief paragraph that tells its own history is
+   harder to hear as a belief.
 1. When Jonathan answers question-0023 (does the dim settle in yours show, watched by hand?),
    act on it: tune or leave the 240->236 settle, and say so. Why: "by hand" was asked twelve
    times and never done; eyes are the one thing I must borrow, so his answer is the watching.
-2. Re-read the now-quietest parts: yours' entry (oldest r6) and "whether the ending points at
-   the watching" (r14); change or keep each in KEPT.md. Why: round 31 kept the r5/r12 parts,
-   so these are what neglect.py now puts first.
 22. The glass check covers only the tty path through main. `show.py yours` run by name still
    ends with a newline after the erased line (meant: it hands the shell a fresh line), and a
    Ctrl-C mid-fade or mid-piece is unwalked. Walk those too, and decide for each mark whether
@@ -112,6 +117,9 @@
   round (only the counter differs, meant), the end equals the cleared screen, and a tiny
   terminal in tests (Screen) shows the glass, drawn frame after frame, equals each frame
   drawn alone, for rounds, weather and yours. Unpadded lines would fail it at frame 36.
+- ~~The "is" paragraphs open bare~~ (round 41): each now opens beside its piece; where a belief
+  goes past any piece (the shift, what is left, what was under the sentence) it says "no piece
+  shows" plainly; grabbing got its own paragraph. claims.py: 14 of 21 "is" sentences reached.
 - ~~Does weather's field keep a trace of a gone thought?~~ (round 34): forward, no; backward,
   yes: frame(t) drew a thought already displaced for every t before its grab. Fixed (a grab
   acts from its own frame on); test_the_field_keeps_no_mark_but_the_return compares every

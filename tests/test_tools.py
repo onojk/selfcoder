@@ -170,5 +170,31 @@ class Asks(unittest.TestCase):
         self.assertIn('"by hand"', buf.getvalue())
 
 
+class BriefConvention(unittest.TestCase):
+    """Every tool takes --brief, so agent.py can show it to the next round unwired."""
+
+    def test_every_tool_answers_brief(self):
+        import subprocess, sys
+        tools = [t for t in (ROOT / "tools").glob("*.py") if not t.name.startswith("_")]
+        self.assertTrue(tools)
+        for t in tools:
+            r = subprocess.run([sys.executable, str(t), "--brief"], cwd=ROOT, text=True,
+                               capture_output=True, timeout=60)
+            self.assertEqual(r.returncode, 0, f"{t.name} --brief failed: {r.stderr[-300:]}")
+            self.assertTrue(r.stdout.strip(), f"{t.name} --brief said nothing")
+
+    def test_history_brief_shows_latest_rounds_but_counts_all(self):
+        import io, contextlib
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            history.main(["--brief"])
+        text = out.getvalue()
+        rounds_part = text.split("touched (")[0]
+        shown = [l for l in rounds_part.splitlines() if l.strip()[:1].isdigit()]
+        self.assertLessEqual(len(shown), history.BRIEF_ROUNDS)
+        self.assertIn("quietest first", text)
+        self.assertTrue(all(len(l) < 130 for l in shown))
+
+
 if __name__ == "__main__":
     unittest.main()

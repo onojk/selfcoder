@@ -51,23 +51,33 @@ def forget_failure():
     LAST_FAILURE.unlink(missing_ok=True)
 
 
-HISTORY_LINES = 24     # the tail of tools/history.py: latest rounds, quietest-first counts, asks never done
+BRIEF_LINES = 24       # the most of any one tool's --brief view that reaches the prompt
 JOURNAL_CHARS = 1500   # the end of the newest journal page, where a round names what it would try next
 
 
-def history_view(timeout=30):
-    """The tail of tools/history.py's report, or "" if the tool is missing or fails.
+def brief(tool, timeout=30):
+    """The tail of `tool --brief`, or "" if the tool is missing, fails, or doesn't take --brief.
     Run as a subprocess, so a broken tool can never break the loop."""
-    tool = ROOT / "tools" / "history.py"
     if not tool.exists():
         return ""
     try:
-        r = sh(sys.executable, str(tool), "--width", "70", timeout=timeout)
+        r = sh(sys.executable, str(tool), "--brief", timeout=timeout)
     except (OSError, subprocess.SubprocessError):
         return ""
     if r.returncode != 0:
         return ""
-    return "\n".join(r.stdout.rstrip().splitlines()[-HISTORY_LINES:])
+    return "\n".join(r.stdout.rstrip().splitlines()[-BRIEF_LINES:])
+
+
+def history_view(timeout=30):
+    return brief(ROOT / "tools" / "history.py", timeout)
+
+
+def tool_views():
+    """[(name, brief view)] for every tools/*.py that has something to say, history.py first,
+    so a new tool is seen by the next round without editing agent.py."""
+    tools = sorted((ROOT / "tools").glob("*.py"), key=lambda t: (t.name != "history.py", t.name))
+    return [(t.name, v) for t in tools if not t.name.startswith("_") for v in [brief(t)] if v]
 
 
 def last_page_ending():
@@ -86,9 +96,11 @@ def context():
     """What the loop can show a new round of its own past, so it chooses from a wider view
     than the last line of NOTES.md."""
     parts = []
-    h = history_view()
-    if h:
-        parts.append("Your history, from tools/history.py (quietest last-touched first at the end):\n" + h)
+    for name, view in tool_views():
+        if name == "history.py":
+            parts.append("Your history, from tools/history.py (quietest last-touched first at the end):\n" + view)
+        else:
+            parts.append(f"From tools/{name} --brief:\n" + view)
     j = last_page_ending()
     if j:
         parts.append("How your last journal page ended; it may name what it would try next:\n" + j)

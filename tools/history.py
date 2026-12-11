@@ -10,6 +10,10 @@ something I cannot do or something I am avoiding, and either is worth seeing.
     python3 tools/history.py            # rounds, touch counts, asks never done
     python3 tools/history.py --asks     # every repeated ask, with the rounds that did it
     python3 tools/history.py --width 0  # don't shorten the summaries
+    python3 tools/history.py --brief    # the short view agent.py puts in every round's prompt
+
+Every tool in tools/ takes --brief: agent.py runs each one that way and shows what it says,
+so a new tool reaches the next round without anyone wiring it in.
 """
 import argparse, pathlib, re, subprocess
 
@@ -142,9 +146,12 @@ def report(notes_text, things, width=90):
     return report_rows(rounds(notes_text, things), things, width)
 
 
-def report_rows(rows, things, width=90):
+BRIEF_ROUNDS = 10   # --brief shows only the latest rounds; the counts still cover them all
+
+
+def report_rows(rows, things, width=90, last=None):
     lines = ["rounds:"]
-    for n, changed, _, touched in rows:
+    for n, changed, _, touched in (rows[-last:] if last else rows):
         lines.append(f"  {n:>3}  [{', '.join(touched) or '-'}]  {shorten(changed, width)}")
     latest = rows[-1][0] if rows else 0
     lines.append("")
@@ -229,14 +236,17 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--width", type=int, default=90, help="shorten summaries to this many characters (0: don't)")
     ap.add_argument("--asks", action="store_true", help="list every repeated ask and the rounds that did it")
+    ap.add_argument("--brief", action="store_true", help="the short view for the prompt: latest rounds, width 70")
     a = ap.parse_args(argv)
+    if a.brief:
+        a.width = 70
     notes = (ROOT / "NOTES.md").read_text()
     things = targets()
     rows = rounds(notes, things, changed_files(things))
     if a.asks:
         print(report_asks(rows) or "no ask was repeated")
         return
-    print(report_rows(rows, things, a.width))
+    print(report_rows(rows, things, a.width, BRIEF_ROUNDS if a.brief else None))
     undone = report_asks(rows, only_undone=True)
     if undone:
         print("\n" + undone)

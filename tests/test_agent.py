@@ -87,7 +87,7 @@ class SeeingYourself(unittest.TestCase):
     def test_history_tool_output_is_shown_tail_only(self):
         self.write("tools/history.py", "for i in range(100): print('line', i)\n")
         h = agent.history_view()
-        self.assertEqual(len(h.splitlines()), agent.HISTORY_LINES)
+        self.assertEqual(len(h.splitlines()), agent.BRIEF_LINES)
         self.assertTrue(h.endswith("line 99"))
         self.assertIn("line 99", agent.context())
 
@@ -95,6 +95,22 @@ class SeeingYourself(unittest.TestCase):
         self.write("tools/history.py", "raise SystemExit('broken')\n")
         self.assertEqual(agent.history_view(), "")
         self.assertEqual(agent.prompt(), agent.PROMPT)
+
+    def test_every_tool_with_a_brief_is_shown_history_first(self):
+        self.write("tools/history.py", "print('the history view')\n")
+        self.write("tools/aardvark.py", "import sys\nprint('aardvark says', sys.argv[1:])\n")
+        self.write("tools/_helper.py", "print('a helper, not a tool')\n")
+        names = [n for n, _ in agent.tool_views()]
+        self.assertEqual(names, ["history.py", "aardvark.py"])
+        c = agent.context()
+        self.assertIn("aardvark says ['--brief']", c)
+        self.assertLess(c.index("the history view"), c.index("aardvark says"))
+        self.assertNotIn("helper", c)
+
+    def test_a_tool_without_brief_is_left_out_not_fatal(self):
+        self.write("tools/history.py", "print('the history view')\n")
+        self.write("tools/old.py", "import argparse\nargparse.ArgumentParser().parse_args()\nprint('old')\n")
+        self.assertEqual([n for n, _ in agent.tool_views()], ["history.py"])
 
     def test_rules_come_first_and_failure_still_follows(self):
         self.write("journal/round-0021.md", "an ending")

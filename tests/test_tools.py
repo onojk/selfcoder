@@ -395,6 +395,37 @@ class Claims(unittest.TestCase):
         self.assertIn("broken pointer: `pieces/gone.py`", out)
         self.assertLess(out.index("NO PIECE"), out.index("[weather]"), "bare claims first")
 
+    def test_is_section_claims_are_paragraphs(self):
+        doc = ("## What I think it is\n\nA shift. You are not\nany one of them: `yours`.\n\n"
+               "But the space is a thought too.\n\n## What I think it isn't\n\n- Not a mood.\n")
+        cs = claims_tool.claims(doc, claims_tool.IS_SECTION)
+        self.assertEqual(cs, ["A shift. You are not any one of them: `yours`.",
+                              "But the space is a thought too."])
+        j = claims_tool.judge(doc, self.KNOWN, claims_tool.IS_SECTION)
+        self.assertEqual([x[1] for x in j], [["yours"], []])
+        out = claims_tool.report(j, label="is")
+        self.assertIn('"is" claims', out)
+        self.assertIn("1 of 2", out)
+        # the "isn't" heading is not mistaken for the "is" one, nor the other way round
+        self.assertEqual(claims_tool.claims(doc), ["Not a mood."])
+
+    def test_brief_shows_both_sections(self):
+        import io, contextlib
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            claims_tool.main(["--brief"])
+        text = out.getvalue()
+        self.assertIn('"is" claims', text)
+        self.assertIn('"isn\'t" claims', text)
+
+    def test_real_file_every_is_claim_is_shown(self):
+        text = (ROOT / "UNDERSTANDING.md").read_text()
+        j = claims_tool.judge(text, claims_tool.known_pieces(), claims_tool.IS_SECTION)
+        self.assertGreaterEqual(len(j), 3)
+        for c, found, none, broken in j:
+            self.assertTrue(found or none, f"\"is\" claim with no piece: {c[:60]}")
+            self.assertEqual(broken, [])
+
     def test_real_file_every_claim_is_shown_or_plainly_none(self):
         text = (ROOT / "UNDERSTANDING.md").read_text()
         j = claims_tool.judge(text, claims_tool.known_pieces())

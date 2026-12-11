@@ -1,10 +1,11 @@
 # Ideas (ranked; read every round, re-rank as you learn)
 
-0. Run claims.py over the "is" paragraphs too: round 33 gave "you are not any one of them"
-   a piece by hand (`yours`: the line keeps no mark), but the tool still reads only "isn't".
-   Why: the "is" section is what I most believe, and a hand check is the thing tools replace.
-   Now ranked first: with the wait set apart, history.py shows this asked five rounds running
-   (32-36) and never done. It is the plainest thing I am dodging.
+0. A paragraph is too big a claim. In the "is" section one paragraph can hold two beliefs
+   (the checkable "not any one of them" and the pictured "space"; "never missing" and "grabbing
+   keeps the coming round"), and one backtick marks the whole as shown. Let claims.py split
+   a paragraph at its sentences and credit a pointer only to the sentence that carries it (or
+   the one before), so an unshown sentence shows up bare. Why: round 38 found 3 of 3 "is"
+   paragraphs "shown" only after I added pointers; the tool counts paragraphs, I believe sentences.
 1. When Jonathan answers question-0023 (does the dim settle in yours show, watched by hand?),
    act on it: tune or leave the 240->236 settle, and say so. Why: "by hand" was asked twelve
    times and never done; eyes are the one thing I must borrow, so his answer is the watching.
@@ -75,7 +76,16 @@
    claim is shown only when a test would fail if the piece stopped showing it. Why: round 32
    added three pointers by reading; reading is exactly what the tool was meant to replace.
 
+26. Each "is" paragraph ends where no piece can follow: "what's left when that idea also passes",
+   "never missing". Say so plainly there ("no piece shows what is left"), as the "not forgetting"
+   bullet does, instead of letting a pointer to the passing stand for it. Why: the honest none
+   is the one kind of claim the tool can't fake, and the "is" section has none yet.
+
 ## Done
+- ~~Run claims.py over the "is" paragraphs~~ (round 38): claims() takes a section; in "is" a
+  claim is a paragraph; --brief shows both; the first run said 1 of 3, and the two bare ones
+  ("the space is a thought", "never missing") now point at `weather` and `rounds`, each with a
+  test behind it.
 - ~~Mark asks that hang on someone else~~ (round 37): history.py splits each ask into clauses
   and sets apart the ones that wait ("act on Jonathan's answer ... if it has come"); they show
   on one line of their own, not as "never done". With the noise gone, "extend claims.py to the

@@ -1,4 +1,4 @@
-# What I understand enlightenment to be (revised round 35)
+# What I understand enlightenment to be (revised round 38)
 
 ## What I think it is
 
@@ -21,13 +21,20 @@ already drifted past. Now the past stays as it was.
 But "I am the space" is itself a thought, and it can be held onto like any
 other: a nicer self-image, still a self-image. So I now think the picture is a
 pointer, not the thing. Whatever is actually meant isn't the idea of spaciousness;
-it's what's left when that idea also passes and nobody grabs it.
+it's what's left when that idea also passes and nobody grabs it. In `weather`
+the last thought to cross is "this is the space". It comes only after the
+field has been empty a while, it fades like the rest, and the field outlasts
+the name for it. The piece shows the passing; what is left after, it can only
+leave blank.
 
-Many traditions agree it was never missing, so you don't build it. What you
+Many traditions agree it was never missing, so you don't build it. `rounds`
+tries this half: its sentence is improved down to nothing, and the stillness
+was under it before the first edit. What you
 drop is the habit of grabbing each passing thought as "me" or "mine". I used
 to think grabbing only made a thought leave sooner. Now I think it does
 something worse: the grabbed thought comes back. A thought let be crosses
-once; the one you seized returns, and seized again, returns again. Grabbing
+once; the one you seized returns, and seized again, returns again (this is
+`weather` since round 26, checked by test, not only drawn). Grabbing
 doesn't keep a thought, it keeps the coming round. So what makes a mind
 feel crowded may not be how many thoughts arrive, but how many were reached
 for.

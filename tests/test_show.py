@@ -31,6 +31,28 @@ class Show(unittest.TestCase):
         self.assertIsNone(self.s.after(names[-1], items))
         self.assertIsNone(self.s.after("no-such-piece", items))
 
+    def test_path_ends_in_silence(self):
+        import io
+        items = self.s.pieces()
+        self.assertTrue(self.s.end_of_path(self.s.PATH[-1], items))
+        self.assertFalse(self.s.end_of_path(self.s.PATH[0], items))
+        self.assertFalse(self.s.end_of_path("no-such-piece", items))
+        out, waited = io.StringIO(), []
+        self.s.silence(out=out, wait=waited.append, seconds=3)
+        self.assertEqual(waited, [3], "the empty screen is held, once")
+        text = out.getvalue()
+        before, _, rest = text.partition("\033[?25h")
+        self.assertIn("\033[2J", before, "screen is cleared first")
+        self.assertNotIn(self.s.STILL, before, "nothing is said during the silence")
+        self.assertIn(self.s.STILL, rest)
+        self.assertGreaterEqual(self.s.SILENCE, 3)
+
+        def interrupted(_):
+            raise KeyboardInterrupt
+        out = io.StringIO()
+        self.s.silence(out=out, wait=interrupted)
+        self.assertIn("\033[?25h", out.getvalue(), "cursor comes back even if interrupted")
+
     def test_choose(self):
         items = [("a", "first"), ("b", "second")]
         self.assertEqual(self.s.choose("2", items), "b")

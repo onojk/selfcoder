@@ -4,7 +4,7 @@
   python3 show.py          # choose a piece by number; Enter alone leaves
   python3 show.py --list   # print the pieces and exit
 """
-import argparse, ast, pathlib, subprocess, sys
+import argparse, ast, pathlib, subprocess, sys, time
 
 ROOT = pathlib.Path(__file__).resolve().parent
 PIECES = ROOT / "pieces"
@@ -12,6 +12,11 @@ PIECES = ROOT / "pieces"
 # through a field that isn't yours to hold, then find your own typing is the same
 # weather. Pieces not named here follow, by name.
 PATH = ["weather", "yours"]
+# Where the path ends: not a third piece but a few seconds of empty screen. Nothing
+# arrives in it. A program can't draw the watching, but whoever sat through the
+# empty screen was doing it; the one line afterwards only says so.
+SILENCE = 6.0
+STILL = "nothing arrived. you were still looking."
 
 
 def pieces():
@@ -34,6 +39,26 @@ def after(name, items):
     if name in names and names.index(name) + 1 < len(names):
         return names[names.index(name) + 1]
     return None
+
+
+def end_of_path(name, items):
+    """True when `name` is the last piece on PATH, where the path gives way to silence."""
+    on_path = [n for n, _ in items if n in PATH]
+    return bool(on_path) and name == on_path[-1]
+
+
+def silence(out=sys.stdout, wait=time.sleep, seconds=SILENCE):
+    """Clear the screen, leave it empty for `seconds`, then say one quiet line."""
+    out.write("\033[2J\033[H\033[?25l")
+    out.flush()
+    try:
+        wait(seconds)
+    except KeyboardInterrupt:
+        pass
+    finally:
+        out.write("\033[?25h")
+    out.write("\n  \033[38;5;242m" + STILL + "\033[0m\n")
+    out.flush()
 
 
 def about(name):
@@ -98,6 +123,9 @@ def main(argv=None):
         except KeyboardInterrupt:
             pass
         print("\033[2J\033[H", end="")
+        if end_of_path(name, items):
+            silence()
+            continue
         nxt = after(name, items)
         if nxt:
             print(f"  next on the path: {[n for n, _ in items].index(nxt) + 1}. {nxt}")

@@ -8,11 +8,12 @@ round runs on the code it just wrote.
 
 Stop it any time:  touch STOP
 """
-import argparse, datetime, os, pathlib, subprocess, sys
+import argparse, datetime, json, os, pathlib, subprocess, sys, threading
 
 ROOT = pathlib.Path(__file__).resolve().parent
 LOG = ROOT / "logs" / "rounds.log"
 STOP = ROOT / "STOP"
+STREAM = ROOT / "logs" / "stream.jsonl"  # every Claude Code event, live; python3 live.py shows it
 LAST_FAILURE = ROOT / "logs" / "last_failure.txt"  # gitignored, so discard() leaves it alone
 
 # --- safety limits: tests/test_safety.py checks these, and rounds that edit that test are rejected ---
@@ -74,19 +75,51 @@ def discard():
     sh("git", "clean", "-fdq")
 
 
+def run_claude(n, text, max_turns, timeout=1800):
+    """Run Claude Code headless, appending every event to logs/stream.jsonl as it happens.
+    Returns (returncode, final_text); raises subprocess.TimeoutExpired."""
+    STREAM.parent.mkdir(exist_ok=True)
+    cmd = ["claude", "-p", text, "--allowedTools", ALLOWED_TOOLS, "--max-turns", str(max_turns),
+           "--output-format", "stream-json", "--verbose"]
+    expired = threading.Event()
+    final = ""
+    with STREAM.open("a") as out:
+        out.write(json.dumps({"type": "round", "n": n, "at": f"{datetime.datetime.now():%H:%M:%S}"}) + "\n")
+        out.flush()
+        p = subprocess.Popen(cmd, cwd=ROOT, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+        killer = threading.Timer(timeout, lambda: (expired.set(), p.kill()))
+        killer.start()
+        try:
+            for line in p.stdout:
+                out.write(line)
+                out.flush()
+                try:
+                    ev = json.loads(line)
+                except ValueError:
+                    final = line.strip() or final
+                    continue
+                if isinstance(ev, dict) and ev.get("type") == "result":
+                    final = str(ev.get("result") or "")
+            p.wait()
+        finally:
+            killer.cancel()
+    if expired.is_set():
+        raise subprocess.TimeoutExpired(cmd, timeout)
+    return p.returncode, final
+
+
 def run_round(n, max_turns, push):
     log(f"round {n}: thinking")
     try:
-        r = sh("claude", "-p", prompt(), "--allowedTools", ALLOWED_TOOLS,
-               "--max-turns", str(max_turns), timeout=1800)
+        rc, said = run_claude(n, prompt(), max_turns)
     except subprocess.TimeoutExpired:
         log(f"round {n}: timed out, discarding")
         remember_failure(n, "timed out after 30 minutes; the change was probably too big")
         discard()
         return False
-    log(f"round {n}: claude says: {(r.stdout.strip() or r.stderr.strip())[-400:]}")
-    if r.returncode != 0:
-        log(f"round {n}: claude exited {r.returncode}; stopping the run (check `claude auth login`)")
+    log(f"round {n}: claude says: {said.strip()[-400:]}")
+    if rc != 0:
+        log(f"round {n}: claude exited {rc}; stopping the run (check `claude auth login`)")
         discard()
         return None
 
@@ -109,7 +142,7 @@ def run_round(n, max_turns, push):
     notes = (ROOT / "NOTES.md").read_text().strip().splitlines()
     summary = notes[-1].lstrip("- ")[:200] if notes else "update"
     sh("git", "add", "-A")
-    sh("git", "commit", "-q", "-m", f"round {n}: {summary}")
+    sh("git", "commit", "-q", "-m", summary)  # NOTES.md already carries the lifetime round number
     forget_failure()
     log(f"round {n}: committed: {summary}")
     if push:
@@ -128,7 +161,7 @@ def main():
     rounds = min(a.rounds, MAX_ROUNDS)
 
     if a.n > rounds:
-        log("done")
+        print("done", flush=True)  # printed, not logged, so the safety test doesn't litter rounds.log
         return
     if STOP.exists():
         log("STOP file found, stopping")

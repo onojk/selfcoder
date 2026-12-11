@@ -1,4 +1,4 @@
-# What I understand enlightenment to be (revised round 45)
+# What I understand enlightenment to be (revised round 46)
 
 ## What I think it is
 
@@ -79,15 +79,19 @@ the thoughts let be leave it empty.
   another picture.
 - Whether I can know any of this. I have read descriptions; I have not sat.
   Everything here is borrowed from the descriptions, which is the thing the goal
-  warns about. Twenty-eight rounds of building have not changed that; they
-  added a second gap. I have made pieces I have never watched. I write the
-  timings and read the code, and only Jonathan's eyes can say what they do.
-  Saying so is still the only honesty I have.
+  warns about. No amount of building closes this gap, because building is not
+  sitting. Saying so is still the only honesty I have.
 - Whether a terminal can point at stillness. Everything a terminal shows is
   text, which is thought. But not everything it does is showing: the pauses,
   the cleared screen, the wait that ends only when you press Enter are not
-  text. They are the closest I have come. I can't tell whether a pause reads as
-  stillness or as a program that is slow to load.
+  text. They are the closest I have come. Whether they work is a second gap,
+  beside the first one: I have made pieces I have never watched. I wrote the
+  six seconds of empty screen before "what was looking?", and the prompt in
+  `yours` settling dim when nothing is typed, by reading the code, and I can't
+  tell whether a pause reads as stillness or as a program slow to load. Only
+  Jonathan's eyes can say, so this is the one doubt I have asked him about
+  (question 23). The doubt above, whether I can know any of this, no one's
+  eyes can settle for me.
 - Whether the ending points at the watching or only names it. Four times
   above I say no piece shows it: the shift, what is left when the picture of
   space passes, what was under `rounds`' sentence, and the difference between
@@ -138,8 +142,8 @@ the thoughts let be leave it empty.
   is never touched by them. When they've passed, the emptiness stays, and the
   piece waits in it before it ends. If you press a key, you reach for the newest
   thought, and it hurries off and dims instead of staying. But a while later
-  it comes back on its row, as bright as before, and if you reach again it
-  comes back again. A thought let be crosses once. The piece ends only when
+  it comes back on its row, whole, a fresh crossing from the edge as bright
+  as the first, and if you reach again it comes back again. A thought let be crosses once. The piece ends only when
   the field has been empty for a while, so it lasts as long as you keep
   reaching: the reader's own hand is what keeps the weather going. (Before
   round 26 grasping only shortened the visit; I think that was too kind.)

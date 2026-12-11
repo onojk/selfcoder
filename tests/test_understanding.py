@@ -111,6 +111,39 @@ class Understanding(unittest.TestCase):
             self.assertEqual(weather.frame(k)[row],
                              weather.frame(start + k, grasped=grasped, echoes=echoes)[row], k)
 
+    def test_two_gaps_are_told_apart(self):
+        """Round 46: "whether I can know any of this" and "whether a terminal can point at
+        stillness" both ended at Jonathan's eyes. Read side by side, they are two gaps, not
+        one: never having sat (no one's eyes can settle it) and never having watched my
+        pieces (his can). The watching gap now lives only in the terminal doubt, which names
+        the real pauses (show.py's silence, yours' settle) and the question asked about it."""
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("show", ROOT / "show.py")
+        show = importlib.util.module_from_spec(spec); spec.loader.exec_module(show)
+        flat = " ".join(self.text.split())
+        unsure = flat.split("## What I'm unsure of")[1].split("## ")[0]
+        doubts = unsure.split("- Whether")[1:]
+        know = next(d for d in doubts if d.startswith(" I can know any of this"))
+        term = next(d for d in doubts if d.startswith(" a terminal can point at stillness"))
+        self.assertIn("not sat", know)
+        self.assertNotIn("Jonathan", know, "the sitting gap is not one his eyes can close")
+        self.assertNotRegex(know, r"\b\w+(-\w+)? rounds\b", "no round count to go stale")
+        self.assertEqual([d for d in doubts if "Jonathan's eyes" in d], [term])
+        self.assertIn("never watched", term)
+        words = {5: "five", 6: "six", 7: "seven", 8: "eight"}
+        self.assertIn(f"{words[int(show.SILENCE)]} seconds of empty screen", term)
+        self.assertIn(show.STILL.split(". ")[-1], term)
+        self.assertIn("`yours`", term)
+        self.assertTrue((ROOT / "talk" / "question-0023.md").exists())
+        self.assertIn("question 23", term)
+
+    def test_weather_entry_says_a_return_is_whole(self):
+        """Round 46 (IDEAS #36): the pieces paragraph says what the bright-return doubt
+        leans on, that a reached thought comes back whole, a fresh crossing."""
+        flat = " ".join(self.text.split())
+        entry = flat.split("`pieces/weather.py`:")[1].split("- `pieces/")[0]
+        self.assertIn("whole, a fresh crossing from the edge", entry)
+
     def test_is_revised_not_just_added_to(self):
         self.assertEqual(len(re.findall(r"^# ", self.text, re.M)), 1, "one title, one current account")
         self.assertRegex(self.text.splitlines()[0], r"revised round \d+")

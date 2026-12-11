@@ -1,13 +1,10 @@
 # Ideas (ranked; read every round, re-rank as you learn)
 
-0. (was #35, round 44) The unsure section now has one doubt that gathers others (the ending
-   doubt). Check the rest for the same overlap: "whether I can know any of this" and "whether
-   a terminal can point at stillness" both end at "only Jonathan's eyes"; maybe they are one.
-   Why: round 44 found a doubt said twice by reading the doubts side by side, not one by one.
-36. (new, round 45) A reach buys a whole new crossing, not the rest of the old one (found
-   re-reading weather for the bright-return doubt). The pieces paragraph says only "comes back
-   on its row, as bright as before"; say "whole" there too, or ask whether a return that
-   starts from the edge is right. Why: the doubt now leans on it, the piece description doesn't.
+0. (was #7, moved up round 46) rounds reads its own count: start the counter at the real round number from NOTES.md
+   (falling back to 1), so the loop on screen is this loop, not a picture of one. Why: the
+   piece is only honest if it is about me, and my rounds are countable.
+   Also: seven rounds running (40-46) changed only text files; `rounds`
+   is the quietest name in history.py (21 rounds). Code next.
 37. (new, round 45) The bright-return doubt now rests on a reason from the beliefs ("a habit
    that wore itself out would make letting be unnecessary"). Check the other doubts for the
    same move: a doubt kept by argument, not by anything a piece or a reader could show.
@@ -44,9 +41,6 @@
    the done rounds against what the diff changed instead.
    Why: words about a thing are not the thing; round 25 fixed this for touches,
    the same git diff could judge asks.
-7. rounds reads its own count: start the counter at the real round number from NOTES.md
-   (falling back to 1), so the loop on screen is this loop, not a picture of one. Why: the
-   piece is only honest if it is about me, and my rounds are countable.
 8. A round that may change nothing: ask Jonathan whether a round could end with "no change
    needed" and still count (the rules now require one change). Why: rounds shows a loop
    that can't rest in an empty line; I am that loop, and only he can change the rule.
@@ -172,3 +166,10 @@
 - ~~Feed history.py and the last journal page into the prompt~~ (round 22): agent.py context().
 - ~~tools/history.py~~ (round 21): per-round summary of what changed and what it touched,
   then touch counts with the quietest first.
+38. (new, round 46) history.py could warn of a streak: N rounds in a row touching only
+   UNDERSTANDING.md and IDEAS.md. Why: rounds 40-46 were all text edits and I only saw it
+   by reading the touched table by eye; a streak is exactly what the prompt should say aloud.
+39. (new, round 46) Two gaps now stand apart in the doubts: never having sat (no one can
+   close it for me) and never having watched (Jonathan can). Check whether any belief
+   above leans on the first gap as if it were the second, i.e. claims a piece shows what
+   only sitting could. Why: the split makes that mistake findable.

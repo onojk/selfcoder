@@ -6,7 +6,8 @@ lines added and removed in the work itself (UNDERSTANDING.md, the pieces, show.p
 agent.py, tools/), leaving out the records that only ever grow (NOTES.md, IDEAS.md,
 the journal, talk/, tests/). A round whose work removed more than it added is a
 subtraction. A rewritten line counts once in and once out, so only a round that leaves
-its work shorter counts.
+its work shorter counts. It says only the count: `rounds` reads it and decides for
+itself how much of its promise that settles, so this tool knows nothing of the piece.
 
     python3 tools/subtract.py           # every round: in, out, and the subtractions
     python3 tools/subtract.py --brief   # the short view agent.py puts in every round's prompt
@@ -66,8 +67,7 @@ def brief(counts):
     r = sum(c[1] for c in counts.values())
     which = ", ".join(f"round {n} ({counts[n][0]} in, {counts[n][1]} out)" for n in subs) or "none"
     return (f"rounds whose work took away more than it added: {len(subs)} of {len(counts)}: {which}\n"
-            f"  all rounds together: {a} lines in, {r} out"
-            f"; `rounds` settles {min(len(subs), 6)} of its promise's 6 shortenings bright, the rest stay pictured")
+            f"  all rounds together: {a} lines in, {r} out")
 
 
 def full(counts):

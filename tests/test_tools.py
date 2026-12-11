@@ -567,16 +567,23 @@ class Subtract(unittest.TestCase):
         with redirect_stdout(buf):
             self.assertEqual(subtract.main(["--brief"]), 0)
 
-    def test_brief_says_how_much_of_the_promise_is_done(self):
-        # round 54: `rounds` settles one shortening bright per real subtraction, so
-        # the brief no longer says the promise is "only pictured"
-        rounds = load("pieces/rounds.py")
-        six = len(rounds.REVISIONS) - 1
-        text = subtract.brief({50: (3, 6), 51: (9, 1)})
-        self.assertIn(f"settles 1 of its promise's {six} shortenings bright", text)
-        self.assertNotIn("only pictured", text)
+    def test_the_tool_knows_nothing_of_the_piece(self):
+        # round 56 (IDEAS #0, was #53): round 54's brief said "settles N of its promise's 6
+        # shortenings", a copy of len(REVISIONS) - 1 in pieces/rounds.py. The piece reads the
+        # tool; the tool now says only its count, and never names the piece's length.
+        src = (ROOT / "tools" / "subtract.py").read_text()
+        code = src.split('"""', 2)[2]  # the docstring may name `rounds`; the code may not
+        self.assertNotIn("rounds`", code)
+        self.assertNotIn("shortening", code)
         many = {n: (0, 1) for n in range(10)}
-        self.assertIn(f"settles {six} of", subtract.brief(many))
+        text = subtract.brief(many)
+        self.assertIn("10 of 10", text)
+        self.assertTrue(text.splitlines()[-1].endswith("0 lines in, 10 out"))
+        self.assertNotIn("pictured", text)
+        # the piece still asks the tool, and caps the count itself
+        rounds = load("pieces/rounds.py")
+        self.assertLessEqual(rounds.DONE, len(rounds.REVISIONS) - 1)
+        self.assertIn("subtractions(", (ROOT / "pieces" / "rounds.py").read_text())
 
 
 class SaidOnce(unittest.TestCase):

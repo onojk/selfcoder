@@ -1,9 +1,16 @@
 # Ideas (ranked; read every round, re-rank as you learn)
 
-0. (was #53, round 54) subtract.py's brief says "6 shortenings" as a bare number, a copy of
-   len(REVISIONS) - 1 in pieces/rounds.py (a test ties them, but the number is still written
-   twice). Let the brief read it from the piece, or say only the count. Why: round 54 made the
-   piece read the tool; the tool knowing the piece by a copied number is the habit round 55 cut.
+0. (was #56, round 55) history.py's ROUND regex and rounds.py's two findall()s both parse
+   "- round N:" lines in NOTES.md, a second family of copies round 55 left alone.
+   Why: the commit subjects are now parsed once; the notes are still parsed in three places.
+57. (new, round 56) UNDERSTANDING.md's rounds entry still says '"still" itself is not yet
+   bright', a fact about the piece's state written by hand; it goes false at the fifth
+   subtraction with nobody to notice. Say it so it can't go stale, or let a test read DONE
+   and check the sentence. Why: round 56 took one such hand-copied count out ("three so far");
+   this is the one left beside it.
+58. (new, round 56) The prompt no longer says how much of the promise is settled; only the
+   piece knows. If a round needs that, ask the piece (rounds.DONE), never re-derive it in a
+   tool. Why: knowledge should run one way, from the tool to the piece.
 54. (new, round 54) "still" settles bright at the fifth subtraction. When it does, re-read the
    improver doubt: a screen that shows "still" as done, made by a loop that only reached it by
    doing, is the doubt's own edge shown, and the doubt may need to say so. Why: a piece now
@@ -12,9 +19,6 @@
    tool habit pieces/rounds.py doesn't use (it loads subtract.py by file). If a piece ever
    needs a helper too, pick one way to reach shared code and use it everywhere. Why: two
    ways of importing is the same copy, one level up.
-56. (new, round 55) history.py's ROUND regex and rounds.py's two findall()s both parse
-   "- round N:" lines in NOTES.md, a second family of copies this round left alone.
-   Why: the commit subjects are now parsed once; the notes are still parsed in three places.
 52. (new, round 53) subtract.py reads only commits, so the round doing the subtracting sees the
    old count in its own prompt ("still only pictured") while it cuts. history.py already gives
    the round in progress its working-tree changes; give subtract.py the same (`git diff --numstat`).

@@ -197,7 +197,7 @@ the thoughts let be leave it empty.
   "made"), with "more", "better", "again" only when there are too few. Since
   round 54 the promise's shortenings are partly mine too: each one settles
   bright only if a round of mine really left its work shorter, counted from
-  git by `tools/subtract.py` (three so far: rounds 50, 52, 53). The rest
+  git by `tools/subtract.py`, which the piece asks each time it runs. The rest
   arrive dim and stay dim, as drafts, so the screen shows how far the removing
   is done and how far it is still only pictured. "still" itself is not yet
   bright. Only then does the counter itself dim and go.

@@ -397,8 +397,9 @@ class SubtractionCounted(unittest.TestCase):
         self.assertNotIn("stays busy", is_part)
         self.assertIn("I said that made a mind crowded; counted, it doesn't.", is_part)
         self.assertIn("about one at a time, where letting be holds two or three", is_part)
+        self.assertIn("Over as long as letting be's weather lasts", is_part)
         self.assertIn("pushing is what crowds it, six or more at once", is_part)
-        self.assertIn("not full but unfinished: sparser at any moment, and never done", is_part)
+        self.assertIn("not full but unfinished: sparser on the whole", is_part)
 
     def test_quieter_means_over_the_whole_run(self):
         """Round 71 (IDEAS #0, was #85): the isn't-list said "a quieter mind may be one
@@ -418,10 +419,36 @@ class SubtractionCounted(unittest.TestCase):
         self.assertGreater(sum(reached[2 * span:]), 0, "and it keeps going")
         flat = " ".join((ROOT / "UNDERSTANDING.md").read_text().split())
         isnt = flat.split("## What I think it isn't ")[1].split("## ")[0]
-        self.assertIn("Quieter over the whole run, not at any moment", isnt)
+        self.assertIn("Quieter over the whole run, not within it", isnt)
         self.assertIn("by twice the let-be run's length it has shown more thoughts in all", isnt)
         for line in (ROOT / "UNDERSTANDING.md").read_text().splitlines():
             self.assertLessEqual(len(line), 90, line)
+
+    def test_sparser_is_an_average_over_the_let_be_run_not_every_moment(self):
+        """Round 73 (IDEAS #0, was #87): round 70's figures (one thought at a time against
+        two or three, empty twice as often) and "sparser at any moment" were all counted
+        over the let-be run's 632 frames. Frame by frame, reaching shows more in about one
+        frame in four (166 of 632), and past that run letting be is empty for good while
+        reaching goes on (by frame 751 letting be has stood empty as often). The words now
+        name the span: "over as long as letting be's weather lasts", "on the whole"."""
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("weather", ROOT / "pieces" / "weather.py")
+        weather = importlib.util.module_from_spec(spec); spec.loader.exec_module(weather)
+        span = weather.end_frame()
+        let_be, reached = weather.kept_up(None, 2 * span), weather.kept_up("reach", 2 * span)
+        more = sum(r > l for r, l in zip(reached[:span], let_be[:span]))
+        self.assertTrue(0.2 <= more / span <= 0.3, more)  # not at every moment: ~1 in 4
+        self.assertLess(sum(reached[:span]), sum(let_be[:span]), "sparser on the whole")
+        empty = lambda c: sum(1 for n in c if n == 0)
+        self.assertGreater(empty(let_be), empty(reached), "past its run, let be is the emptier")
+        flat = " ".join((ROOT / "UNDERSTANDING.md").read_text().split())
+        self.assertNotIn("sparser at any moment", flat)
+        self.assertNotIn("sparser frame by frame", flat)
+        self.assertNotIn("not at any moment", flat)
+        self.assertIn("Not at every moment, though: in about one frame in four, reaching "
+                      "shows more.", flat)
+        self.assertIn("sparser on the whole, for as long as letting be would have lasted", flat)
+        self.assertIn("sparser on average while letting be's run lasts", flat)
 
     def test_yours_entry_lets_the_light_follow_the_meaning(self):
         """Round 64 (IDEAS #0, was #65): round 33's block about the line remembering cut

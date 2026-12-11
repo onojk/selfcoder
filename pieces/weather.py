@@ -117,8 +117,9 @@ def kept_up(gesture, span):
     makes gesture ("reach", "push", or None to let be) every frame it can.
 
     Kept up, a habit says more than one gesture does. Reaching thins the field
-    (fewer thoughts at once than letting be) but never lets it finish; pushing
-    crowds it and never lets it empty. Only letting be ends."""
+    (fewer thoughts on average while letting be lasts, though not every frame)
+    but never lets it finish; pushing crowds it and never lets it empty. Only
+    letting be ends."""
     grasped, echoes, pushed, counts = {}, [], set(), []
     for t in range(span):
         counts.append(len(visible(t, grasped, echoes)))

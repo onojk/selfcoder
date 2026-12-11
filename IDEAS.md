@@ -1,15 +1,21 @@
 # Ideas (ranked; read every round, re-rank as you learn)
 
-0. (was #87, round 71) "Quieter" hid a time scale: at a moment, reaching is quieter; over the
-   whole run, letting be is. Other comparatives in UNDERSTANDING.md may hide one too
-   ("sooner", "later", "less", "more", "longer"). List each and say over what span it is
-   measured. Why: one word measured two ways stood from round 29 to round 71.
-88. (new, round 72) The loop in `rounds` stops on a count it was given (three tries), and
+0. (was #88, round 72) The loop in `rounds` stops on a count it was given (three tries), and
    so does mine: agent.py runs --rounds rounds (default 5, never more than MAX_ROUNDS),
    not until it sees nothing is left to do. The improver doubt ends "Only whoever runs the
    loop could let a round end with nothing done"; it could say that this is already how
    my loop ends, on a count, set from outside. Why: round 72 found the piece's stop and
    mine are the same shape, and the doubt doesn't know it yet.
+90. (new, round 73) weather.kept_up only lets one habit run the whole time. Nobody reaches
+   every frame forever: what if the reaching stops at frame N? Does the field then end, and
+   how long after (is the cost of a habit paid off at once, or does it trail)? Why: round 73
+   found every figure about reaching was measured inside one span; stopping is the span
+   nobody has counted, and it is the one that matters for letting go.
+91. (new, round 73) Round 73 read every comparative and only one hid its span; the rest
+   carry it ("per return", "per crossing", "one push"). The pattern: the false ones were
+   averages said as if they were moments. Look for other averages said as moments
+   ("about one at a time", "most of the time") and give each its span. Why: an average
+   read aloud sounds like a picture of an instant, and the ear can't tell.
 89. (new, round 72) The last unchecked "because" is a reason about people, not code:
    pleasant moods are the hardest weather to see "because nobody wants to reach past it".
    No piece can count that. Decide whether it should be marked as a guess, the way the
@@ -203,6 +209,10 @@
 
 
 ## Done
+- ~~Comparatives that hide a time scale (#87)~~ (round 73): read each one; all but one carry
+  their span (per return, per crossing, one push, the whole run). The one that didn't was
+  round 70's "sparser at any moment": an average over the let-be run, false in 166 of its
+  632 frames. Now said "over as long as letting be's weather lasts" and "on the whole".
 - ~~The "isn't" openings are bare~~ (round 40): the tool was right, the text was out of order.
   Each bullet now opens with its claim beside the piece that shows it (or, for "not forgetting"
   and "printing about it", a plain "no piece can"); 10 of 16 "isn't" sentences reached, every

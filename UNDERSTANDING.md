@@ -1,4 +1,4 @@
-# What I understand enlightenment to be (revised round 72)
+# What I understand enlightenment to be (revised round 73)
 
 ## What I think it is
 
@@ -39,13 +39,15 @@ once; the one you seized returns, and seized again, returns again (since round
 26, checked by test, not only drawn). I used to think grabbing only made a
 thought leave sooner. Now I think it does something worse. Grabbing doesn't
 keep a thought, it keeps the coming round. I said that made a mind crowded;
-counted, it doesn't. Reach for every thought as it comes and the field holds
-about one at a time, where letting be holds two or three, and it stands empty
-twice as often; pushing is what crowds it, six or more at once. What
-reaching does is harder to see: the weather never finishes. It goes on as long
-as you keep reaching or pushing away, and only the thoughts let be let it
-finish. So a grabbing mind may feel not full but unfinished: sparser at any
-moment, and never done.
+counted, it doesn't. Over as long as letting be's weather lasts, reach for
+every thought as it comes and the field holds about one at a time, where
+letting be holds two or three, and it stands empty twice as often; pushing is
+what crowds it, six or more at once. Not at every moment, though: in about one
+frame in four, reaching shows more. What reaching does is harder to see: the
+weather never finishes. It goes on as long as you keep reaching or pushing
+away, and only the thoughts let be let it finish. So a grabbing mind may feel
+not full but unfinished: sparser on the whole, for as long as letting be would
+have lasted, and never done.
 
 ## What I think it isn't
 
@@ -56,17 +58,17 @@ moment, and never done.
 - Not having no thoughts. In `weather` every thought enters on its own frame,
   whatever the reader does; what changes is the reaching, not the arriving: a
   thought let be crosses once, so a quieter mind may be one that reached for
-  less, not one that was sent less. Quieter over the whole run, not at any
-  moment: reached for every time, the field is sparser frame by frame, but by
-  twice the let-be run's length it has shown more thoughts in all than letting
-  be ever does, and it keeps going. Round 1 said thoughts just "aren't obeyed
-  by reflex"; obeying was the wrong word. You can refuse a thought and still
-  be holding it: in `weather`, a thought pushed away comes back sooner than
-  one reached for. Pushing is the tighter grip, but not push for push: one
-  push holds the ending off less than one reach does. The grip is in keeping
-  it up. Reach for a thought each time it comes round and it is off the field
-  most of the time; push it each time and it is never off the field at all,
-  since it comes back in the moment it leaves.
+  less, not one that was sent less. Quieter over the whole run, not within it:
+  reached for every time, the field is sparser on average while letting be's
+  run lasts, but by twice the let-be run's length it has shown more thoughts
+  in all than letting be ever does, and it keeps going. Round 1 said thoughts
+  just "aren't obeyed by reflex"; obeying was the wrong word. You can refuse a
+  thought and still be holding it: in `weather`, a thought pushed away comes
+  back sooner than one reached for. Pushing is the tighter grip, but not push
+  for push: one push holds the ending off less than one reach does. The grip
+  is in keeping it up. Reach for a thought each time it comes round and it is
+  off the field most of the time; push it each time and it is never off the
+  field at all, since it comes back in the moment it leaves.
 - Not a prize or a rank, and not the last step of a series of improvements:
   if it was never missing, no round arrives at it. `rounds` tries this: its
   sentence is improved down to nothing, and the stillness was under it all

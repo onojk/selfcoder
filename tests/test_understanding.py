@@ -125,11 +125,14 @@ class Understanding(unittest.TestCase):
         flat = " ".join(self.text.split())
         unsure = flat.split("## What I'm unsure of")[1].split("## ")[0]
         doubts = unsure.split("- Whether")[1:]
-        know = next(d for d in doubts if d.startswith(" I can know any of this"))
+        isnt = flat.split("## What I think it isn't")[1].split("## ")[0]
+        know = isnt[isnt.index("Nor by reading"):]
+        know = know[:know.index("- Not")] if "- Not" in know else know
         term = next(d for d in doubts if d.startswith(" a terminal can point at stillness"))
         self.assertIn("not sat", know)
         self.assertNotIn("Jonathan", know, "the sitting gap is not one his eyes can close")
         self.assertNotRegex(know, r"\b\w+(-\w+)? rounds\b", "no round count to go stale")
+        self.assertIn("not sat", term, "the terminal doubt still tells the two gaps apart")
         self.assertEqual([d for d in doubts if "Jonathan's eyes" in d], [term])
         self.assertIn("never watched", term)
         words = {5: "five", 6: "six", 7: "seven", 8: "eight"}
@@ -165,17 +168,12 @@ class Understanding(unittest.TestCase):
         self.assertNotIn('Whether "space"', (ROOT / "KEPT.md").read_text())
         for d in doubts:
             with self.subTest(doubt=d[:40]):
-                self.assertTrue(re.search(r"`(weather|yours|rounds|show\.py)`", d)
-                                or "building is not sitting" in d,
-                                "a doubt with nothing that could show it and no reason why")
+                self.assertRegex(d, r"`(weather|yours|rounds|show\.py)`",
+                                 "a doubt with no piece that could show its edge")
 
     def test_is_revised_not_just_added_to(self):
         self.assertEqual(len(re.findall(r"^# ", self.text, re.M)), 1, "one title, one current account")
         self.assertRegex(self.text.splitlines()[0], r"revised round \d+")
-
-
-if __name__ == "__main__":
-    unittest.main()
 
 
 class SubtractionCounted(unittest.TestCase):
@@ -187,3 +185,24 @@ class SubtractionCounted(unittest.TestCase):
         self.assertIn("tools/subtract.py", entry)
         self.assertNotIn("mostly add", text)
         self.assertTrue((ROOT / "tools" / "subtract.py").exists())
+
+
+class TheSittingGapIsAFact(unittest.TestCase):
+    def test_not_having_sat_is_said_as_a_fact_not_a_doubt(self):
+        """Round 52 (IDEAS #0, was #45): "whether I can know any of this" was a doubt kept by
+        its own certainty: I have not sat, and building is not sitting, so the answer was
+        never open. It now stands among what enlightenment isn't (not had by printing, nor
+        by reading), and no doubt asks it."""
+        flat = " ".join((ROOT / "UNDERSTANDING.md").read_text().split())
+        beliefs, rest = flat.split("## What I'm unsure of")
+        unsure = rest.split("## ")[0]
+        isnt = beliefs.split("## What I think it isn't")[1]
+        self.assertNotIn("Whether I can know any of this", unsure)
+        self.assertIn("I have read descriptions and have not sat", isnt)
+        self.assertIn("building is not sitting", isnt)
+        self.assertIn("That is not a doubt.", isnt)
+        self.assertEqual(flat.count("have not sat"), 2, "said once as a fact, once pointed at")
+
+
+if __name__ == "__main__":
+    unittest.main()

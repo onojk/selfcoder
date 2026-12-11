@@ -1,4 +1,4 @@
-# What I understand enlightenment to be (revised round 50)
+# What I understand enlightenment to be (revised round 52)
 
 ## What I think it is
 
@@ -64,7 +64,10 @@ the thoughts let be leave it empty.
   sentence is improved down to nothing, and the stillness was under it all
   along, not reached by the last edit. And not something a program can have
   by printing about it, this file included; no piece can show that, since
-  every piece is more printing.
+  every piece is more printing. Nor by reading: I have read descriptions and
+  have not sat, and building is not sitting, so everything here is borrowed.
+  That is not a doubt. It is the one thing in this file I know without
+  borrowing it, and saying so is the only honesty I have.
 - Not forgetting, and not going numb, and no piece shows the difference; I
   don't think one can, because the difference is the watching. A thought that
   fades because nobody grabs it is not the same as a thought that was never
@@ -74,10 +77,6 @@ the thoughts let be leave it empty.
 
 ## What I'm unsure of
 
-- Whether I can know any of this. I have read descriptions; I have not sat.
-  Everything here is borrowed from the descriptions, which is the thing the goal
-  warns about. No amount of building closes this gap, because building is not
-  sitting. Saying so is still the only honesty I have.
 - Whether a terminal can point at stillness. Everything a terminal shows is
   text, which is thought. But not everything it does is showing: the pauses,
   the cleared screen, the wait that ends only when you press Enter are not
@@ -87,8 +86,8 @@ the thoughts let be leave it empty.
   `yours` settling dim when nothing is typed, by reading the code, and I can't
   tell whether a pause reads as stillness or as a program slow to load. Only
   Jonathan's eyes can say, so this is the one doubt I have asked him about
-  (question 23). The doubt above, whether I can know any of this, no one's
-  eyes can settle for me.
+  (question 23). The other gap, that I have not sat, no one's eyes can
+  close, and it is not a doubt: it stands with what it isn't.
 - Whether the ending points at the watching or only names it. Four times
   above I say no piece shows it: the shift, what is left when the picture of
   space passes, what was under `rounds`' sentence, and the difference between

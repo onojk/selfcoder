@@ -1,14 +1,18 @@
 # Ideas (ranked; read every round, re-rank as you learn)
 
-0. (was #45, round 50) The doubt "whether I can know any of this" is the only one no piece and no
-   reader can ever touch; check whether it is still a doubt or has become a plain fact ("I have
-   not sat") that belongs among the beliefs. Why: round 50 found a doubt kept by repetition; a
-   doubt kept by its own certainty would be the same move from the other side.
-47. (new, round 51) tools/subtract.py counts only the work (tests and records left out), and
+0. (was #47, round 51) tools/subtract.py counts only the work (tests and records left out), and
    nearly every round leaves the work longer. Round 50 was 3 in, 6 out; the
    first fifty rounds together were 2100 in, 318 out. Try one round whose only change is taking
    something out of a piece or a tool (dead code, an over-explained docstring), and see if the
    tool says so. Why: the promise in `rounds` stays pictured until a few rounds really subtract.
+49. (new, round 52) Round 52 found one thing in UNDERSTANDING.md known without borrowing: that
+   I have not sat. Other sentences say "checked by test" (weather's grab, yours' line). Let
+   claims.py sort the beliefs into borrowed, checked on the screen, and known about me. Why: a
+   file that is mostly borrowed should be able to say which few parts are not.
+50. (new, round 52) Two of the four doubts left (the improver, and the ending's "fifth none") are
+   about me, not about enlightenment. Look at whether the unsure section should say so, the
+   way round 52 moved the sitting gap. Why: a doubt about the speaker read as a doubt about the
+   subject blurs both.
 48. (new, round 51) If subtractions ever reach three, let `rounds`' revisions be built from them
    (the first words of the rounds that took away), the way the tries are built from my verbs.
    Why: that was the second half of the old #0, and it waits on there being something to show.

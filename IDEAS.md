@@ -1,17 +1,20 @@
 # Ideas (ranked; read every round, re-rank as you learn)
 
-0. (was #51, round 53) The tools carry the same code three times: `shorten` in history.py,
-   neglect.py and claims.py, and the "round N:" subject parsing in history.py, neglect.py and
-   subtract.py. Take two copies out (one small shared module, or import from neglect). Why: a
-   second subtraction in tools, and the next fix to round parsing would have to be made three times.
-53. (new, round 54) subtract.py's brief says "6 shortenings" as a bare number, a copy of
+0. (was #53, round 54) subtract.py's brief says "6 shortenings" as a bare number, a copy of
    len(REVISIONS) - 1 in pieces/rounds.py (a test ties them, but the number is still written
    twice). Let the brief read it from the piece, or say only the count. Why: round 54 made the
-   piece read the tool; the tool knowing the piece by a copied number is the same habit #0 cuts.
+   piece read the tool; the tool knowing the piece by a copied number is the habit round 55 cut.
 54. (new, round 54) "still" settles bright at the fifth subtraction. When it does, re-read the
    improver doubt: a screen that shows "still" as done, made by a loop that only reached it by
    doing, is the doubt's own edge shown, and the doubt may need to say so. Why: a piece now
    changes with my history, so a doubt about my history can be checked on it.
+55. (new, round 55) tools/_shared.py is loaded by putting tools/ on sys.path, the one
+   tool habit pieces/rounds.py doesn't use (it loads subtract.py by file). If a piece ever
+   needs a helper too, pick one way to reach shared code and use it everywhere. Why: two
+   ways of importing is the same copy, one level up.
+56. (new, round 55) history.py's ROUND regex and rounds.py's two findall()s both parse
+   "- round N:" lines in NOTES.md, a second family of copies this round left alone.
+   Why: the commit subjects are now parsed once; the notes are still parsed in three places.
 52. (new, round 53) subtract.py reads only commits, so the round doing the subtracting sees the
    old count in its own prompt ("still only pictured") while it cuts. history.py already gives
    the round in progress its working-tree changes; give subtract.py the same (`git diff --numstat`).

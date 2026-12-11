@@ -1,0 +1,16 @@
+"""What more than one tool needs, said once. agent.py skips this file (it has nothing to say)."""
+import re
+
+# A round's commit subject starts "round N:"; some early ones were renumbered by a second
+# run and start "round 5: round 10:", where the last number is the true one.
+SUBJECT = re.compile(r"^(?:round \d+:\s*)+")
+
+
+def round_of(subject):
+    """The round a commit subject belongs to, or None ('round 4: round 9: ...' -> 9)."""
+    m = SUBJECT.match(subject)
+    return int(re.findall(r"\d+", m.group(0))[-1]) if m else None
+
+
+def shorten(s, width):
+    return s if width <= 0 or len(s) <= width else s[: width - 1].rstrip() + "…"

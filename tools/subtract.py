@@ -11,10 +11,11 @@ its work shorter counts.
     python3 tools/subtract.py           # every round: in, out, and the subtractions
     python3 tools/subtract.py --brief   # the short view agent.py puts in every round's prompt
 """
-import argparse, pathlib, re, subprocess
+import argparse, pathlib, subprocess
+import sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from _shared import round_of
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-SUBJECT = re.compile(r"^(?:round \d+:\s*)+")
 
 
 def is_work(path):
@@ -30,10 +31,9 @@ def parse_numstat(log_text):
     out = {}
     for block in log_text.split("\0")[1:]:
         lines = block.splitlines()
-        m = SUBJECT.match(lines[0]) if lines else None
-        if not m:
+        n = round_of(lines[0]) if lines else None
+        if n is None:
             continue
-        n = int(re.findall(r"\d+", m.group(0))[-1])
         a, r = out.get(n, (0, 0))
         for line in lines[1:]:
             parts = line.split("\t")

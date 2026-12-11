@@ -577,3 +577,28 @@ class Subtract(unittest.TestCase):
         self.assertNotIn("only pictured", text)
         many = {n: (0, 1) for n in range(10)}
         self.assertIn(f"settles {six} of", subtract.brief(many))
+
+
+class SaidOnce(unittest.TestCase):
+    # round 55 (IDEAS #0, was #51): shorten and the "round N:" subject parsing were copied
+    # into three tools each; now they live once in tools/_shared.py and the tools import them.
+    def test_each_helper_is_defined_in_one_place(self):
+        for name, pattern in (("shorten", "def shorten("), ("round_of", "def round_of("),
+                              ("SUBJECT", r'(?:round \d+:\s*)+')):
+            homes = [p.name for p in sorted((ROOT / "tools").glob("*.py")) if pattern in p.read_text()]
+            self.assertEqual(homes, ["_shared.py"], name)
+
+    def test_tools_use_the_shared_helpers(self):
+        claims = load("tools/claims.py")
+        shared = sys.modules["_shared"]
+        self.assertIs(claims.shorten, shared.shorten)
+        self.assertIs(load("tools/history.py").round_of, shared.round_of)
+        self.assertIs(load("tools/neglect.py").round_of, shared.round_of)
+        self.assertIs(load("tools/subtract.py").round_of, shared.round_of)
+        self.assertEqual(shared.round_of("round 5: round 10: x"), 10)
+        self.assertIsNone(shared.round_of("Quiet mode"))
+        self.assertEqual(shared.shorten("abcdef", 4), "abc…")
+
+    def test_the_prompt_skips_the_shared_module(self):
+        agent = load("agent.py")
+        self.assertNotIn("_shared.py", [n for n, _ in agent.tool_views()])

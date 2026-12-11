@@ -19,19 +19,14 @@ part any more (the part was rewritten or removed) is listed as stale, not silent
     python3 tools/neglect.py --brief  # the quietest few, for the prompt
 """
 import argparse, pathlib, re, subprocess
+import sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from _shared import round_of, shorten
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FILE = "UNDERSTANDING.md"
 KEPT = "KEPT.md"
 KEPT_LINE = re.compile(r"^- round (\d+):\s*(.+?)\s+—\s+(.+)$")
-ROUND_PREFIX = re.compile(r"^((?:round \d+:\s*)+)")
 BRIEF_PARTS = 6
-
-
-def round_of(summary):
-    """The round a commit subject belongs to, or None ('round 4: round 9: ...' -> 9)."""
-    m = ROUND_PREFIX.match(summary)
-    return int(re.findall(r"\d+", m.group(1))[-1]) if m else None
 
 
 def parse_blame(porcelain):
@@ -139,10 +134,6 @@ def latest_round(root=ROOT, timeout=20):
         return None
     found = [round_of(s) for s in r.stdout.splitlines()] if r.returncode == 0 else []
     return max((n for n in found if n is not None), default=None)
-
-
-def shorten(s, width):
-    return s if width <= 0 or len(s) <= width else s[: width - 1].rstrip() + "…"
 
 
 def report(ps, width=90, limit=None, latest=None, stale=()):

@@ -24,6 +24,8 @@ Sentences nothing reaches are listed as bare, so a belief can't ride on its neig
     python3 tools/claims.py --brief  # the same, short, for the prompt
 """
 import argparse, pathlib, re
+import sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from _shared import shorten
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 FILE = "UNDERSTANDING.md"
@@ -108,10 +110,6 @@ def judge(text, known, section=SECTION):
         found, broken = pointed(c, known)
         out.append((c, found, not found and bool(SAYS_NONE.search(c)), broken))
     return out
-
-
-def shorten(s, width):
-    return s if width <= 0 or len(s) <= width else s[: width - 1].rstrip() + "…"
 
 
 def report(judged, width=90, label="isn't", known=None, every=True):

@@ -18,6 +18,8 @@ Every tool in tools/ takes --brief: agent.py runs each one that way and shows wh
 so a new tool reaches the next round without anyone wiring it in.
 """
 import argparse, pathlib, re, subprocess
+import sys; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from _shared import round_of, shorten
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 ROUND = re.compile(r"^- round (\d+):\s*(.*)$")
@@ -43,11 +45,6 @@ def mentions(text, things):
     return found
 
 
-# A round's commit subject starts "round N:"; some early ones were renumbered by a second
-# run and start "round 5: round 10:", where the last number is the true one.
-SUBJECT = re.compile(r"^(?:round \d+:\s*)+")
-
-
 def thing_of(path, things):
     """The thing a changed file belongs to (pieces/rain.py -> rain, tools/x.py -> tools/), or None."""
     p = pathlib.PurePosixPath(path)
@@ -65,10 +62,9 @@ def parse_log(log_text, things):
         lines = block.splitlines()
         if not lines:
             continue
-        m = SUBJECT.match(lines[0])
-        if not m:
+        n = round_of(lines[0])
+        if n is None:
             continue
-        n = int(re.findall(r"\d+", m.group(0))[-1])
         hit = out.setdefault(n, [])
         for path in lines[1:]:
             t = thing_of(path.strip(), things) if path.strip() else None
@@ -138,10 +134,6 @@ def tally(rows, things):
             t[x][0] += 1
             t[x][1] = n
     return {k: tuple(v) for k, v in t.items()}
-
-
-def shorten(s, width):
-    return s if width <= 0 or len(s) <= width else s[: width - 1].rstrip() + "…"
 
 
 def report(notes_text, things, width=90):

@@ -3,7 +3,8 @@
 
 Type. Each word you finish (space or Enter) lets go of the line and drifts up
 and away. A word you stop typing halfway doesn't wait for you either: after a
-moment it leaves on its own. The typing is weather too. Esc or Ctrl-C leaves;
+moment it leaves on its own. As they rise, words come apart into letters
+that no longer say anything. The typing is weather too. Esc or Ctrl-C leaves;
 so does a long stillness once the field is empty.
   python3 pieces/yours.py          # type into it
   python3 pieces/yours.py --once   # one frame of a typed line leaving, then exit
@@ -22,6 +23,14 @@ SCRIPT = [(0, "this "), (14, "is "), (24, "mine "), (40, "i am "), (56, "the one
 
 def lifespan():
     return HEIGHT * RISE  # frames from leaving the line to being gone
+
+
+def loosen(age):
+    """Spaces between a released word's letters: none at first, then more as it rises.
+
+    Near the line it is still a word, still yours. Higher up the letters drift
+    apart, and before it is gone it is only marks, no longer saying anything."""
+    return max(0, (age - lifespan() // 2) // RISE)
 
 
 class Field:
@@ -74,9 +83,11 @@ class Field:
                 continue
             x = col - age // (RISE * 2)  # it drifts a little as it rises
             g = 250 - int(age / lifespan() * 14)  # and dims toward the dark
+            gap = loosen(age)  # high up, it comes apart into letters
             for i, ch in enumerate(word):
-                if 0 <= x + i < WIDTH:
-                    grid[row][x + i] = (ch, g)
+                cx = x + i * (1 + gap)
+                if 0 <= cx < WIDTH:
+                    grid[row][cx] = (ch, g)
         for i, ch in enumerate(PROMPT):
             grid[HEIGHT - 1][i] = (ch, 240)
         for i, ch in enumerate(self.buf[:WIDTH - self.col]):

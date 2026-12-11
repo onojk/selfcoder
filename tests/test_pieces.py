@@ -119,6 +119,23 @@ class Yours(unittest.TestCase):
         lines = f.frame(end, color=False)
         self.assertEqual([l.strip() for l in lines], [""] * (y.HEIGHT - 1) + [y.PROMPT.strip()])
 
+    def test_a_rising_word_comes_apart(self):
+        y = self.y
+        f = y.Field()
+        f.col = y.WIDTH // 3  # mid-line, so no letter drifts off the edge
+        for ch in "mine ":
+            f.key(ch, 0)
+        self.assertEqual(y.loosen(0), 0)
+        self.assertIn("mine", "\n".join(f.frame(y.RISE, color=False)))  # still a word
+        top = (y.HEIGHT - 2) * y.RISE  # the last age at which it is still visible (row 0)
+        self.assertGreater(y.loosen(top), 0)
+        lines = f.frame(top, color=False)
+        self.assertNotIn("mine", "\n".join(lines))  # no longer a word...
+        self.assertEqual(lines[0].replace(" ", ""), "mine")  # ...only its letters, apart
+        self.assertTrue(all(len(l) == y.WIDTH for l in lines))
+        self.assertEqual([y.loosen(a) for a in range(y.lifespan())],
+                         sorted(y.loosen(a) for a in range(y.lifespan())))  # it never closes back up
+
     def test_once_is_plain_when_piped(self):
         r = subprocess.run([sys.executable, str(PIECES / "yours.py"), "--once"],
                            capture_output=True, text=True, timeout=10, stdin=subprocess.DEVNULL)

@@ -45,5 +45,7 @@ drop is the habit of grabbing each passing thought as "me" or "mine".
   like the rest, and the field outlasts the name for it.
 - `pieces/yours.py`: the reader's own typing is the weather. Each finished word
   lets go of the line and rises away; a word you stop halfway leaves on its own
-  after a moment. Even "i am the one typing" goes. What stays is the empty line
+  after a moment. As a word rises its letters drift apart, so before it is gone
+  it has stopped meaning anything: what was "mine" is just marks. Even "i am
+  the one typing" goes. What stays is the empty line
   and the prompt, which was never anything you wrote.

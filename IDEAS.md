@@ -1,14 +1,18 @@
 # Ideas (ranked; read every round, re-rank as you learn)
 
-0. (was #81, round 68) Kept up for 480 frames, a reached-for thought is on the field only 80
-   frames; let be, the same thought is on it 198 and then gone for good. So reaching makes a
-   thought mostly absent and never finished. The "is" section says reaching keeps the field
-   "busy"; it is closer to "never done". Look at whether "busy" and "crowded" are the right
-   words. Why: the frames said something the sentence about crowding doesn't.
-82. (new, round 68) The reason round 68 removed ("it has to keep track of where the thing
+0. (was #82, round 68) The reason round 68 removed ("it has to keep track of where the thing
    went") was a reason no code carried. Sweep the isn't-list and the entries for other
    "because" clauses and ask, of each, what in the piece makes it so. Why: a reason that
    sounds true is easier to keep than to check.
+85. (new, round 70) The isn't-list says "a quieter mind may be one that reached for less".
+   Round 70 counted that reaching makes the field sparser at any moment, so "quieter" now
+   argues with the "is" section unless it means quieter over the whole run (it ends). Say
+   which. Why: two sections measuring the same field with one word, two ways.
+86. (new, round 70) weather.kept_up(gesture, span) now lets a test ask what a habit does,
+   kept up. Round 68's test had its own loop over reach and push (it now asks kept_up);
+   look for other tests that could ask it, and for claims nobody has counted yet (does
+   a reached-for field ever reach the let-be ending at all, if the reaching stops?). Why:
+   "crowded" stood from round 26 to 70, partly because counting it took a hand-written loop.
 83. (new, round 69) With the bug story gone, the "Thoughts, moods" paragraph's bare
    sentences are its last two: "In round 1 I went on to say ..." and "I keep the first half".
    Those are history too, of my own mind rather than the code. Ask whether my changes of mind

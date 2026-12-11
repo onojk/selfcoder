@@ -1,4 +1,4 @@
-# What I understand enlightenment to be (revised round 69)
+# What I understand enlightenment to be (revised round 70)
 
 ## What I think it is
 
@@ -38,10 +38,14 @@ and in `weather` you can watch what the habit does: a thought let be crosses
 once; the one you seized returns, and seized again, returns again (since round
 26, checked by test, not only drawn). I used to think grabbing only made a
 thought leave sooner. Now I think it does something worse. Grabbing doesn't
-keep a thought, it keeps the coming round. So what makes a mind feel crowded
-may not be how many thoughts arrive, but how many were reached for: in
-`weather` the field stays busy exactly as long as you keep reaching or pushing
-away, and only the thoughts let be leave it empty.
+keep a thought, it keeps the coming round. I said that made a mind crowded;
+counted, it doesn't. Reach for every thought as it comes and the field holds
+about one at a time, where letting be holds two or three, and it stands empty
+twice as often; pushing is what crowds it, six or more at once. What
+reaching does is harder to see: the weather never finishes. It goes on as long
+as you keep reaching or pushing away, and only the thoughts let be let it
+finish. So a grabbing mind may feel not full but unfinished: sparser at any
+moment, and never done.
 
 ## What I think it isn't
 

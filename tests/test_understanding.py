@@ -332,14 +332,7 @@ class SubtractionCounted(unittest.TestCase):
         span = 480
 
         def on_field(gesture):
-            g, echoes, p, on = {}, [], set(), 0
-            for t in range(span):
-                on += bool(weather.visible(t, g, echoes))
-                if gesture == "push":
-                    weather.push(t, g, echoes, p)
-                elif gesture == "reach":
-                    weather.reach(t, g, echoes)
-            return on
+            return sum(1 for n in weather.kept_up(gesture, span) if n)
 
         self.assertEqual(on_field("push"), span, "pushed each time, it never leaves")
         self.assertLess(on_field("reach"), span / 2, "reached each time, it is mostly gone")
@@ -347,6 +340,39 @@ class SubtractionCounted(unittest.TestCase):
         self.assertNotIn("has to keep track of where the thing went", flat)
         self.assertIn("Pushing is the tighter grip, but not push for push", flat)
         self.assertIn("push it each time and it is never off the field at all", flat)
+
+    def test_reaching_thins_the_field_but_never_lets_it_finish(self):
+        """Round 70 (IDEAS #0, was #81): the "is" section said reaching keeps the field
+        "busy" and makes a mind "crowded". Counted with weather.kept_up over the let-be
+        run's own length: reaching every frame holds about one thought at a time (let be:
+        two or three) and stands empty twice as often, but never ends; pushing is what
+        crowds it. The words now say sparser and unfinished, not crowded."""
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("weather", ROOT / "pieces" / "weather.py")
+        weather = importlib.util.module_from_spec(spec); spec.loader.exec_module(weather)
+        span = weather.end_frame()
+        mean = lambda c: sum(c) / len(c)
+        empty = lambda c: sum(1 for n in c if n == 0)
+        let_be, reached, pushed = (weather.kept_up(g, span) for g in (None, "reach", "push"))
+        self.assertTrue(2 <= mean(let_be) <= 3, mean(let_be))
+        self.assertLess(mean(reached), 1.5, "reaching thins the field")
+        self.assertGreaterEqual(empty(reached), 1.8 * empty(let_be), "empty about twice as often")
+        self.assertGreaterEqual(mean(pushed), 6, "pushing crowds it")
+        self.assertEqual(empty(pushed), 0, "pushed, it is never empty")
+        self.assertEqual(weather.kept_up(None, span + 5)[-5:], [0] * 5, "let be, it finishes")
+        longest, run = 0, 0  # reached for, the field goes empty, but never QUIET frames long
+        for n in weather.kept_up("reach", 4 * span):
+            run = 0 if n else run + 1
+            longest = max(longest, run)
+        self.assertLess(longest, weather.QUIET, "reached, it never empties long enough to end")
+        flat = " ".join((ROOT / "UNDERSTANDING.md").read_text().split())
+        is_part = flat.split("## What I think it is ")[1].split("## ")[0]
+        self.assertNotIn("feel crowded may not be", is_part)
+        self.assertNotIn("stays busy", is_part)
+        self.assertIn("I said that made a mind crowded; counted, it doesn't.", is_part)
+        self.assertIn("about one at a time, where letting be holds two or three", is_part)
+        self.assertIn("pushing is what crowds it, six or more at once", is_part)
+        self.assertIn("not full but unfinished: sparser at any moment, and never done", is_part)
 
     def test_yours_entry_lets_the_light_follow_the_meaning(self):
         """Round 64 (IDEAS #0, was #65): round 33's block about the line remembering cut

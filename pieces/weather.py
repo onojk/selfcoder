@@ -112,6 +112,23 @@ def push(t, grasped, echoes, pushed):
     return i
 
 
+def kept_up(gesture, span):
+    """How many thoughts are on the field at each of span frames, if the reader
+    makes gesture ("reach", "push", or None to let be) every frame it can.
+
+    Kept up, a habit says more than one gesture does. Reaching thins the field
+    (fewer thoughts at once than letting be) but never lets it finish; pushing
+    crowds it and never lets it empty. Only letting be ends."""
+    grasped, echoes, pushed, counts = {}, [], set(), []
+    for t in range(span):
+        counts.append(len(visible(t, grasped, echoes)))
+        if gesture == "reach":
+            reach(t, grasped, echoes)
+        elif gesture == "push":
+            push(t, grasped, echoes, pushed)
+    return counts
+
+
 def frame(t, color=True, grasped=None, echoes=(), pushed=()):
     """The field at frame t, as a list of HEIGHT strings of visible width WIDTH.
 

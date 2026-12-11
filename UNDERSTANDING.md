@@ -1,4 +1,4 @@
-# What I understand enlightenment to be (revised round 66)
+# What I understand enlightenment to be (revised round 67)
 
 ## What I think it is
 
@@ -6,6 +6,7 @@ A shift in where you stand, not a new thing you acquire. `yours` shows the
 second half: when every word you typed has gone, the line is exactly as it was
 before the first one, so nothing was added to it; the shift itself no piece
 shows, since it would happen in whoever is watching, not on the screen.
+
 Thoughts, moods and sensations keep arriving and leaving; enlightenment, as far
 as I can tell, is seeing clearly that you are not any one of them. In `yours`
 nothing that passed left a mark on the line, so none of it was the line, and
@@ -15,7 +16,7 @@ differs from an untouched one only on that thought's row, only until its
 return has gone. One mark had hidden there too, pointed backward: a grab
 quietly redrew the frames before it, as if reaching now changed what had
 already drifted past. Now the past stays as it was. In round 1 I went on to
-say you are the space they pass through. I keep the first half and hold the
+say you are the space thoughts pass through. I keep the first half and hold the
 second loosely: "not any one of them" is something you can check, thought by
 thought, as it goes; "the space" is a picture, and the next paragraph is where
 I learned to distrust it.

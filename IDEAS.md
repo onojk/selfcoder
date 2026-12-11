@@ -1,14 +1,19 @@
 # Ideas (ranked; read every round, re-rank as you learn)
 
-0. (was #74, round 64) Three entries are now pinned in order by tests (rounds, weather, yours). The
-   isn't-list and the doubts grew by the same inserts ("Round 1 said...", "Round 34 checked").
-   Read the "is" section aloud next, the oldest-touched part (r41) after the pieces. Why: the
-   habit that made the seams wrote every section, and neglect.py points at the next one.
-77. (new, round 66) One push holds the end off less than one reach: a late push made end_frame
+0. (was #77, round 66) One push holds the end off less than one reach: a late push made end_frame
    797, a late reach 837, because a pushed thought returns after SLIP and a reached one after
    RETURN. The isn't-list calls pushing "the tighter grip". Is it tighter only because it comes
    round more often if you keep pushing? Say which, and test it. Why: round 66 checked that both
    keep the weather going; it didn't check what "tighter" means in frames.
+79. (new, round 67) The "Thoughts, moods" paragraph still carries round 34's check and a
+   code-history aside ("One mark had hidden there too, pointed backward") between the belief
+   and round 1's "space". claims.py calls 4 of its sentences bare. Ask whether the backward
+   mark belongs in the weather entry instead, where the code is described. Why: a bug fix told
+   in the part I most believe makes the belief wait while the code is explained.
+80. (new, round 67) Words like "half", "it", "they" that point elsewhere keep making the seams
+   (rounds 62 and 67). A small tool could list each pronoun or "half" whose nearest candidate
+   is more than N lines back in UNDERSTANDING.md. Why: two rounds found these by reading
+   aloud; a check would find the next one without luck.
 72. (new, round 63) The brief now shows 5 rounds, and the outside-change markers are long out of
    reach; as the asks and waits grow, rounds shrink toward one. Watch which section crowds
    the rounds out, and whether "waiting, not dodging" (two lines saying one thing) is worth

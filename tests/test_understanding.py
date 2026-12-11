@@ -255,6 +255,25 @@ class SubtractionCounted(unittest.TestCase):
         self.assertRegex(entry, r"comes back again\. \(Before round 26",
                          "round 26's aside stands beside the reach it is about")
 
+    def test_is_section_keeps_each_half_in_its_own_paragraph(self):
+        """Round 67 (IDEAS #0, was #74): read aloud, the first "is" paragraph held two
+        beliefs and two different halves: "`yours` shows the second half" (nothing was
+        added) and, later, "I keep the first half and hold the second loosely" (not any
+        one of them / the space). Heard in one breath the second "half" sounded like the
+        first. Each now has its own paragraph, and "the space they pass through" names
+        what passes, since "they" had drifted twelve lines from "Thoughts"."""
+        text = (ROOT / "UNDERSTANDING.md").read_text()
+        section = text[text.index("## What I think it is\n"):text.index("## What I think it isn't")]
+        paras = [" ".join(p.split()) for p in section.split("\n\n")[1:] if p.strip()]
+        self.assertTrue(paras[0].startswith("A shift in where you stand"))
+        self.assertTrue(paras[1].startswith("Thoughts, moods and sensations"))
+        for p in paras:
+            self.assertLessEqual(p.count(" half"), 2, f"two pairs of halves in one paragraph: {p[:50]}")
+        self.assertIn("the second half", paras[0])
+        self.assertIn("I keep the first half and hold the", paras[1])
+        self.assertIn("the space thoughts pass through", paras[1])
+        self.assertNotIn("the space they pass through", text)
+
     def test_weather_lasts_while_you_reach_or_push(self):
         """Round 66 (IDEAS #0, was #73): the entry, the "is" section and weather's docstring
         said the piece lasts "as long as you keep reaching", but a push brings an echo too

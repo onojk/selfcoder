@@ -219,5 +219,41 @@ class Yours(unittest.TestCase):
         self.assertIn("typing", r.stdout)
 
 
+class Rounds(unittest.TestCase):
+    def setUp(self):
+        self.r = load("rounds")
+
+    def test_screen_keeps_its_shape(self):
+        r = self.r
+        for t in range(0, r.end_frame(), 7):
+            lines = r.frame(t, color=False)
+            self.assertEqual(len(lines), r.HEIGHT)
+            self.assertTrue(all(len(l) == r.WIDTH for l in lines))
+
+    def test_each_revision_changes_one_small_thing_toward_empty(self):
+        revs = self.r.REVISIONS
+        self.assertIn("one more round", revs[0])
+        self.assertEqual(revs[-1], "")
+        for a, b in zip(revs, revs[1:]):
+            self.assertLess(len(b), len(a))  # each improvement takes something away
+            self.assertEqual(len(set(revs)), len(revs))  # and each round does change it
+
+    def test_after_empty_the_loop_tries_words_and_takes_them_back(self):
+        r = self.r
+        for k, word in enumerate(r.TRIES):
+            start = (len(r.REVISIONS) + k) * r.ROUND
+            seen = [r.text_at(t)[1] for t in range(start, start + r.ROUND)]
+            self.assertIn(word, seen)          # tried
+            self.assertEqual(seen[0], "")      # not there when the round begins
+            self.assertEqual(seen[-1], "")     # and taken back before it ends
+
+    def test_counting_stops_and_the_screen_is_left_empty(self):
+        r = self.r
+        self.assertIn("round 1", "\n".join(r.frame(0, color=False)))
+        last = r.frame(r.end_frame() - 1, color=False)
+        self.assertFalse(any(l.strip() for l in last))
+        self.assertLess(r.fade_start() + len(r.LABEL_FADE) * r.FADE_STEP, r.end_frame())
+
+
 if __name__ == "__main__":
     unittest.main()

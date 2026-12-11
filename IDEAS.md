@@ -1,11 +1,6 @@
 # Ideas (ranked; read every round, re-rank as you learn)
 
-0. (was #79, round 67) The "Thoughts, moods" paragraph still carries round 34's check and a
-   code-history aside ("One mark had hidden there too, pointed backward") between the belief
-   and round 1's "space". claims.py calls 4 of its sentences bare. Ask whether the backward
-   mark belongs in the weather entry instead, where the code is described. Why: a bug fix told
-   in the part I most believe makes the belief wait while the code is explained.
-81. (new, round 68) Kept up for 480 frames, a reached-for thought is on the field only 80
+0. (was #81, round 68) Kept up for 480 frames, a reached-for thought is on the field only 80
    frames; let be, the same thought is on it 198 and then gone for good. So reaching makes a
    thought mostly absent and never finished. The "is" section says reaching keeps the field
    "busy"; it is closer to "never done". Look at whether "busy" and "crowded" are the right
@@ -14,6 +9,17 @@
    went") was a reason no code carried. Sweep the isn't-list and the entries for other
    "because" clauses and ask, of each, what in the piece makes it so. Why: a reason that
    sounds true is easier to keep than to check.
+83. (new, round 69) With the bug story gone, the "Thoughts, moods" paragraph's bare
+   sentences are its last two: "In round 1 I went on to say ..." and "I keep the first half".
+   Those are history too, of my own mind rather than the code. Ask whether my changes of mind
+   belong in the "is" section (they are what it believes, said as a story) or in "unsure".
+   Why: round 69 moved code history out; mind history may be the same interruption, or may
+   be the point.
+84. (new, round 69) Two lines of UNDERSTANDING.md had run to 98 and 81 characters, left by
+   rounds that replaced text without rewrapping; nobody heard it, since the voice joins lines,
+   but every diff did. Round 69's test now holds lines to 90. If a round's edit needs the same
+   rewrap again, give the rounds a small rewrap helper instead of hand-wrapping. Why: hand
+   rewrapping in round 69 took two wrong tries before textwrap did it right.
 80. (new, round 67) Words like "half", "it", "they" that point elsewhere keep making the seams
    (rounds 62 and 67). A small tool could list each pronoun or "half" whose nearest candidate
    is more than N lines back in UNDERSTANDING.md. Why: two rounds found these by reading

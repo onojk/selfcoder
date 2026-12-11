@@ -274,6 +274,26 @@ class SubtractionCounted(unittest.TestCase):
         self.assertIn("the space thoughts pass through", paras[1])
         self.assertNotIn("the space they pass through", text)
 
+    def test_backward_mark_story_lives_in_the_weather_entry(self):
+        """Round 69 (IDEAS #0, was #79): the "Thoughts, moods" paragraph told how, until
+        round 34, a grab redrew the frames before it: a bug fix told in the part I most
+        believe, making the belief wait while the code was explained. The story now stands
+        beside round 26's aside in the weather entry; the "is" paragraph keeps round 34's
+        check, which is the evidence, and goes straight on to round 1's "space"."""
+        text = (ROOT / "UNDERSTANDING.md").read_text()
+        section = " ".join(text[text.index("## What I think it is\n"):
+                                text.index("## What I think it isn't")].split())
+        self.assertNotIn("redrew the frames", section)
+        self.assertNotIn("pointed backward", section)
+        self.assertIn("only until its return has gone. In round 1 I went on", section)
+        entry = self._entry("weather")
+        self.assertIn("until round 34 a grab quietly redrew the frames before it", entry)
+        self.assertIn("now the past stays as it was.)", entry)
+        self.assertLess(entry.index("Before round 26"), entry.index("until round 34"))
+        self.assertLess(entry.index("until round 34"), entry.index("Backspace pushes"))
+        for line in text.splitlines():
+            self.assertLessEqual(len(line), 90, f"an unwrapped line: {line[:40]}")
+
     def test_weather_lasts_while_you_reach_or_push(self):
         """Round 66 (IDEAS #0, was #73): the entry, the "is" section and weather's docstring
         said the piece lasts "as long as you keep reaching", but a push brings an echo too

@@ -6,8 +6,11 @@ and away. A word you stop typing halfway doesn't wait for you either: after a
 moment it leaves on its own. As they rise, words come apart into letters
 that no longer say anything; the words that claim an owner (i, me, mine)
 come apart first. Left untouched, the prompt itself settles dim: the line
-is still there with nothing typed, it just stops asking. The typing is weather too. Esc or Ctrl-C leaves;
-so does a long stillness once the field is empty.
+is still there with nothing typed, it just stops asking. Once every word has
+gone, the line is as it was before the first: the next word is written right
+after the prompt again, not where the last one left off. The line was never
+any of them. The typing is weather too. Esc or Ctrl-C leaves; so does a long
+stillness once the field is empty.
   python3 pieces/yours.py          # type into it
   python3 pieces/yours.py --once   # one frame of a typed line leaving, then exit
 """
@@ -104,6 +107,8 @@ class Field:
         self.released = [r for r in self.released if t - r[2] < lifespan()]
         if not self.empty():
             self.busy = t
+        else:
+            self.col = len(PROMPT)  # the line keeps no mark of what passed: none of it was the line
 
     def idle(self, t):
         """Frames the field has been empty and untouched."""

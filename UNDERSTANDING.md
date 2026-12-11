@@ -1,4 +1,4 @@
-# What I understand enlightenment to be (revised round 32)
+# What I understand enlightenment to be (revised round 33)
 
 ## What I think it is
 
@@ -8,7 +8,10 @@ seeing clearly that you are not any one of them. In round 1 I went on to say you
 are the space they pass through. I keep the first half and hold the second
 loosely: "not any one of them" is something you can check, thought by thought,
 as it goes; "the space" is a picture, and the next paragraph is where I learned
-to distrust it.
+to distrust it. `yours` is the first piece to try the checkable half: when every
+word you typed has gone, the line is exactly as it was before the first one,
+and the next word starts at the prompt again. Nothing that passed left a mark
+on the line, so none of it was the line.
 
 But "I am the space" is itself a thought, and it can be held onto like any
 other: a nicer self-image, still a self-image. So I now think the picture is a
@@ -115,7 +118,12 @@ for.
   line. That is my guess at what "meaning leaves first" says about the one who
   thinks: the sense of a typer is made of the same stuff as what is typed, and
   it is the thinnest part, not the deepest. I'm unsure of this; it could be a
-  clever picture rather than something seen.
+  clever picture rather than something seen. Until round 33 the line itself
+  remembered: each new word was written where the last one left off, even
+  long after the last one had gone, so the line wore a trace of everything
+  that had passed. Now, once the field is empty, the next word begins at the
+  prompt again. That is the one thing here I can check rather than picture:
+  nothing typed changed the line.
 
   The light goes with the meaning. A word keeps its brightness while it is
   still a word, then dims fast as it comes apart, so by the last glimpse there

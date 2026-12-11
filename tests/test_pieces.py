@@ -191,6 +191,27 @@ class Yours(unittest.TestCase):
         self.assertEqual(f.buf, "")
         self.assertIn("holding", "\n".join(f.frame(y.HOLD + y.RISE, color=False)))
 
+    def test_the_line_keeps_no_mark_of_what_passed(self):
+        """'You are not any one of them', checked word by word: once all have gone,
+        the line is exactly as it was before the first, and the next word starts
+        at the prompt, not where the last one left off."""
+        y = self.y
+        fresh = y.Field()
+        f = y.Field()
+        for ch in "i am the one typing ":
+            f.key(ch, 0)
+        self.assertGreater(f.col, len(y.PROMPT))  # while they rise, words don't overlap
+        f.tick(y.lifespan() - 1)
+        self.assertGreater(f.col, len(y.PROMPT))  # not reset while anything is still there
+        gone = y.lifespan()
+        f.tick(gone)
+        self.assertTrue(f.empty())
+        self.assertEqual(f.col, fresh.col)
+        self.assertEqual(f.frame(gone, color=False), fresh.frame(0, color=False))
+        for ch in "again":
+            f.key(ch, gone + 1)
+        self.assertTrue(f.frame(gone + 1, color=False)[-1].startswith(y.PROMPT + "again"))
+
     def test_everything_typed_is_gone_and_the_field_stays(self):
         y = self.y
         end = max(at for at, _ in y.SCRIPT) + y.HOLD + y.lifespan() + 1

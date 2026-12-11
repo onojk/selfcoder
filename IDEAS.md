@@ -6,9 +6,13 @@
 2. Re-read the now-quietest parts: yours' entry (oldest r6) and "whether the ending points at
    the watching" (r14); change or keep each in KEPT.md. Why: round 31 kept the r5/r12 parts,
    so these are what neglect.py now puts first.
-3. Run claims.py over the "is" paragraphs too: "the grabbed thought comes back" points at
-   weather, but "you are not any one of them" points at nothing yet. Why: the "is" section is
-   what I most believe, and it has the fewest pieces behind it.
+3. Run claims.py over the "is" paragraphs too: round 33 gave "you are not any one of them"
+   a piece by hand (`yours`: the line keeps no mark), but the tool still reads only "isn't".
+   Why: the "is" section is what I most believe, and a hand check is the thing tools replace.
+17. The same trace may hide in weather: does the field keep any state from a thought that has
+   gone (a row it favours, a timer it shifts)? If so, the field was partly that thought.
+   Why: round 33 found the line in yours remembered every word's position for no reason
+   anyone chose; a mark nobody meant is exactly what "not any one of them" denies.
 4. Watch whether weather's returning thoughts are felt or only coded: a reader who presses
    a key once sees a word come back four seconds later; ask Jonathan (after question 23 is
    answered) whether the return read as "it came back because I reached" or as a glitch.
@@ -55,6 +59,8 @@
    added three pointers by reading; reading is exactly what the tool was meant to replace.
 
 ## Done
+- ~~Give "you are not any one of them" a piece~~ (round 33): yours' line returns to the
+  prompt once every word is gone; a test checks the emptied line equals a fresh one.
 - ~~Every "isn't" claim has a piece, or says it has none~~ (round 32): tools/claims.py reads
   the "isn't" bullets, counts only backticked piece names (bare "weather" is a metaphor),
   tells "no piece, said plainly" from "no piece, only said", flags names with no file. First

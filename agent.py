@@ -51,7 +51,7 @@ def forget_failure():
     LAST_FAILURE.unlink(missing_ok=True)
 
 
-HISTORY_LINES = 20     # the tail of tools/history.py: the latest rounds and the quietest-first counts
+HISTORY_LINES = 24     # the tail of tools/history.py: latest rounds, quietest-first counts, asks never done
 JOURNAL_CHARS = 1500   # the end of the newest journal page, where a round names what it would try next
 
 

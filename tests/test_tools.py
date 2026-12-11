@@ -163,6 +163,30 @@ class Asks(unittest.TestCase):
         self.assertEqual(len(entries), 1)  # "for timing" was only ever asked alongside "by hand"
         self.assertIn('"by hand"', entries[0])
 
+    def test_an_ask_that_waits_on_someone_else_is_not_never_done(self):
+        rows = [(n, "rested", "deepen sun, or act on Jonathan's answer to question 9 if it has come", [])
+                for n in (1, 2, 3)]
+        names = [p for p, _, _ in history.asks(rows)]
+        self.assertIn("deepen sun", names)  # the clause I could have done still counts
+        self.assertFalse(any("jonathan" in p or "answer" in p for p in names))
+        self.assertEqual(history.waits(rows)[-1], (3, "act on Jonathan's answer to question 9 if it has come"))
+        out = history.report_waits(rows)
+        self.assertIn("3 rounds", out)
+        self.assertIn("rounds 1-3", out)
+        self.assertEqual(history.report_waits(self.rows()), "")
+
+    def test_split_waits_keeps_the_rest_whole(self):
+        rest, w = history.split_waits("check rounds (#18) or extend claims.py, or act on his answer if it has arrived")
+        self.assertEqual(w, ["act on his answer if it has arrived"])
+        self.assertIn("extend claims.py", rest)
+        self.assertEqual(history.split_waits("watch rain by hand")[1], [])
+
+    def test_real_notes_no_longer_count_the_wait_as_dodged(self):
+        rows = history.rounds((history.ROOT / "NOTES.md").read_text(), THINGS)
+        undone = [p for p, _, done in history.asks(rows) if not done]
+        self.assertFalse([p for p in undone if p in ("it has", "has come", "jonathan answer")])
+        self.assertIn("rounds hung an ask", history.report_waits(rows))
+
     def test_real_notes_name_the_hand_ask(self):
         buf = io.StringIO()
         with redirect_stdout(buf):

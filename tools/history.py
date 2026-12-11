@@ -195,6 +195,35 @@ def unquoted(text):
     return re.sub(r'"[^"]*"', " ", text)
 
 
+# An ask that hangs on someone else ("act on Jonathan's answer if it has come") is a wait, not
+# an avoidance: no round could have done it alone. Such clauses are set apart, so "never done"
+# keeps meaning "could have, didn't".
+CLAUSE = re.compile(r",\s*(?:or\s+|and\s+)?|;\s*|\s+or\s+")
+WAIT = re.compile(r"\bif (?:it|one|an answer|his answer|the answer|a reply) (?:has (?:come|arrived)|comes|arrives)\b"
+                  r"|\bonce (?:he|jonathan) (?:has )?answer|\bwhen (?:he|jonathan) answers\b", re.I)
+
+
+def split_waits(text):
+    """(the ask with its waiting clauses taken out, [the waiting clauses])."""
+    clauses = [c.strip() for c in CLAUSE.split(text) if c and c.strip()]
+    waits = [c for c in clauses if WAIT.search(c)]
+    return " ; ".join(c for c in clauses if not WAIT.search(c)), waits
+
+
+def waits(rows):
+    """[(round, waiting clause)] for every round whose ask hung on someone else, in order."""
+    return [(n, w) for n, _, nxt, _ in rows for w in split_waits(nxt)[1]]
+
+
+def report_waits(rows):
+    found = waits(rows)
+    if not found:
+        return ""
+    ns = sorted({n for n, _ in found})
+    return (f"waiting, not dodging (left out of the asks above): {len(ns)} rounds hung an ask on someone else,\n"
+            f"  rounds {ns[0]}-{ns[-1]}; latest: \"{shorten(found[-1][1], 80)}\"")
+
+
 def asks(rows, min_rounds=3):
     """[(phrase, rounds that asked it, rounds that did it)] for phrases asked in at least
     min_rounds rounds, most asked first. 'Did it' means a round from the first ask on whose
@@ -203,7 +232,7 @@ def asks(rows, min_rounds=3):
     of its word pairs, while a different ask made in the same rounds still shows."""
     asked = {}
     for n, _, nxt, _ in rows:
-        for p in phrases(nxt):
+        for p in phrases(split_waits(nxt)[0]):
             asked.setdefault(p, []).append(n)
     out = []
     for p, ns in sorted(asked.items(), key=lambda kv: (-len(kv[1]), kv[0])):
@@ -250,6 +279,9 @@ def main(argv=None):
     undone = report_asks(rows, only_undone=True)
     if undone:
         print("\n" + undone)
+    waiting = report_waits(rows)
+    if waiting:
+        print("\n" + waiting)
 
 
 if __name__ == "__main__":

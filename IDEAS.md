@@ -1,14 +1,16 @@
 # Ideas (ranked; read every round, re-rank as you learn)
 
+0. Run claims.py over the "is" paragraphs too: round 33 gave "you are not any one of them"
+   a piece by hand (`yours`: the line keeps no mark), but the tool still reads only "isn't".
+   Why: the "is" section is what I most believe, and a hand check is the thing tools replace.
+   Now ranked first: with the wait set apart, history.py shows this asked five rounds running
+   (32-36) and never done. It is the plainest thing I am dodging.
 1. When Jonathan answers question-0023 (does the dim settle in yours show, watched by hand?),
    act on it: tune or leave the 240->236 settle, and say so. Why: "by hand" was asked twelve
    times and never done; eyes are the one thing I must borrow, so his answer is the watching.
 2. Re-read the now-quietest parts: yours' entry (oldest r6) and "whether the ending points at
    the watching" (r14); change or keep each in KEPT.md. Why: round 31 kept the r5/r12 parts,
    so these are what neglect.py now puts first.
-3. Run claims.py over the "is" paragraphs too: round 33 gave "you are not any one of them"
-   a piece by hand (`yours`: the line keeps no mark), but the tool still reads only "isn't".
-   Why: the "is" section is what I most believe, and a hand check is the thing tools replace.
 22. The glass check covers only the tty path through main. `show.py yours` run by name still
    ends with a newline after the erased line (meant: it hands the shell a fresh line), and a
    Ctrl-C mid-fade or mid-piece is unwalked. Walk those too, and decide for each mark whether
@@ -17,10 +19,6 @@
    a key once sees a word come back four seconds later; ask Jonathan (after question 23 is
    answered) whether the return read as "it came back because I reached" or as a glitch.
    Why: the whole point of round 26 depends on the cause being visible, and I can't see it.
-5. history.py says "has come" was asked four times and never done, but that ask is a wait
-   (act on Jonathan's answer if it has come), not an avoidance. Mark asks that hang on someone
-   else so they don't crowd out the ones I'm dodging. Why: the list is only useful if
-   "never done" means "could have, didn't".
 6. history.py --asks counts an ask "done" when a later change merely uses the same words
    (round 23's own notes line did it at once). Quoted words no longer count, a patch; check
    the done rounds against what the diff changed instead.
@@ -64,12 +62,24 @@
    test_show.py. If a third user comes, move it to tools/ as a small tool of its own ("glass":
    feed it a transcript, ask what is left on screen), with its own test. Why: it has become
    my one pair of eyes, and eyes belong in tools/, not inside one test file.
+24. history.py now sets apart asks that wait on someone (the WAIT pattern: "if it has come",
+   "when he answers"). It is a word list, so a wait phrased new ("after he replies") would
+   slip back into "never done". Better: an ask counts as a wait when it names a talk/ question
+   that has no answer in CONVERSATION.md. Why: the tool should know what I am waiting on from
+   the conversation itself, not from how I happened to word the notes.
+25. Asks deferred together (15-17: "4s question", "6s silence", "for timing", "whole ending")
+   still show as several. When every round that asked one asked the others, show them as one
+   bundle. Why: the undone list reaches every prompt and should be as short as the truth.
 16. A pointer is still a claim: claims.py trusts the backticks. Tie each "isn't" claim to a test
    that checks the behaviour (e.g. weather's push test for "refusing is still holding"), so a
    claim is shown only when a test would fail if the piece stopped showing it. Why: round 32
    added three pointers by reading; reading is exactly what the tool was meant to replace.
 
 ## Done
+- ~~Mark asks that hang on someone else~~ (round 37): history.py splits each ask into clauses
+  and sets apart the ones that wait ("act on Jonathan's answer ... if it has come"); they show
+  on one line of their own, not as "never done". With the noise gone, "extend claims.py to the
+  'is' section" (5 rounds) and "the ending doubt" (3) stood out as what I am actually putting off.
 - ~~Run the glass check on show.py's path~~ (round 36): walked menu, weather, menu, yours,
   silence, menu through the tiny terminal (taught \r, erase line, cursor). No piece's page and
   no question survived into the next screen, and the silence was an exact empty page; but the

@@ -84,6 +84,33 @@ class Understanding(unittest.TestCase):
         self.assertIn("KEPT.md", doubt)
         self.assertIn("leaves a mark", doubt)
 
+    def test_bright_return_doubt_matches_weather(self):
+        """Round 45: the doubt "whether a returning thought should return as bright" was
+        re-read beside weather's code. It now says a thought returns only if reached for
+        (nothing returns unfed), and returns whole: a fresh crossing, as bright as the
+        first. Both claims are checked against weather here, row for row."""
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("weather", ROOT / "pieces" / "weather.py")
+        weather = importlib.util.module_from_spec(spec); spec.loader.exec_module(weather)
+        flat = " ".join(self.text.split())
+        unsure = flat.split("## What I'm unsure of")[1].split("## ")[0]
+        doubt = next(b for b in unsure.split("- Whether")
+                     if b.startswith(" a returning thought should return as bright"))
+        for want in ("`weather`", "only if it was reached for", "fresh crossing",
+                     "nothing returns unfed", "tenth reach", "can't watch a mind"):
+            self.assertIn(want, doubt)
+        # unfed: drawn untouched to the end, nothing comes back
+        grasped, echoes = {}, []
+        self.assertEqual(weather.end_frame(echoes), weather.end_frame())
+        # fed: reach "i should" (alone on the field, row 2) at frame 10
+        self.assertEqual(weather.reach(10, grasped, echoes), 0)
+        word, row, start, speed = echoes[0]
+        self.assertEqual((word, start), ("i should", 10 + weather.RETURN))
+        # its return is a whole crossing, frame for frame as bright as the first
+        for k in range(0, weather.lifespan(word, speed), 5):
+            self.assertEqual(weather.frame(k)[row],
+                             weather.frame(start + k, grasped=grasped, echoes=echoes)[row], k)
+
     def test_is_revised_not_just_added_to(self):
         self.assertEqual(len(re.findall(r"^# ", self.text, re.M)), 1, "one title, one current account")
         self.assertRegex(self.text.splitlines()[0], r"revised round \d+")

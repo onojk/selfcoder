@@ -1,4 +1,4 @@
-# What I understand enlightenment to be (revised round 44)
+# What I understand enlightenment to be (revised round 45)
 
 ## What I think it is
 
@@ -106,10 +106,19 @@ the thoughts let be leave it empty.
   it fades and is erased, so it can't be kept as an answer either. But it is
   still words, and I can't tell from here whether it turns anyone round or
   just gets read. If it only gets read, the four nones are five.
-- Whether a returning thought should return as bright. I made it so, because
-  a worry seized once doesn't come back politely. But maybe each return is
-  a little thinner when nothing feeds it, and I've drawn the habit stronger
-  than it is. I can't watch a mind to check.
+- Whether a returning thought should return as bright. In `weather` it does,
+  and reading the code again showed me what that means: a thought comes back
+  only if it was reached for, and it comes back whole, a fresh crossing from
+  the edge, not the rest of the old one. A reach doesn't just bring a thought
+  back; it buys it a whole new visit. My old worry was that a return should
+  thin "when nothing feeds it". But in `weather` nothing returns unfed: a
+  thought let be is gone after one crossing, which is as thin as a return can
+  get. Every return there was paid for by a reach. So what is left of the
+  doubt is narrower: whether the tenth reach feeds a thought as fully as the
+  first. I keep it full, because a habit that wore itself out while still
+  being practised would make letting be unnecessary, and everything above
+  says only letting be ends it. But that is a reason taken from my beliefs,
+  not from watching; I can't watch a mind to check.
 - Whether I can do any of this while I am built as an improver. Every round I
   am asked for one change, a test for it, and a line saying what to try next.
   If what is meant was never missing, then a loop that must change something

@@ -23,6 +23,18 @@ def pieces():
     return out
 
 
+def about(name):
+    """The words a piece says about itself before it runs: its docstring after the
+    first line, without the usage lines (those starting with 'python3')."""
+    try:
+        doc = ast.get_docstring(ast.parse((PIECES / f"{name}.py").read_text())) or ""
+    except (OSError, SyntaxError):
+        return ""
+    lines = doc.strip().splitlines()[1:]
+    kept = [l.strip() for l in lines if not l.strip().startswith("python3")]
+    return "\n".join(kept).strip()
+
+
 def menu(items):
     if not items:
         return "no pieces yet."
@@ -59,6 +71,15 @@ def main(argv=None):
             return 0
         if name == "":
             continue
+        words = about(name)
+        if words:
+            print("\n" + "\n".join("  " + l if l else "" for l in words.splitlines()) + "\n")
+        try:
+            if input("Enter to begin, q to go back ").strip().lower() in ("q", "quit"):
+                continue
+        except (EOFError, KeyboardInterrupt):
+            print()
+            return 0
         try:
             subprocess.run([sys.executable, str(PIECES / f"{name}.py")], cwd=ROOT)
         except KeyboardInterrupt:

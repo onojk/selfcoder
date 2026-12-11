@@ -5,7 +5,10 @@ with the things it touched (what its commit changed, from git log; for a round n
 committed, what its notes line names), then how often each thing was touched and when it was last
 touched, so a quiet piece or file stands out. If the latest rounds touched only text (.md
 files), it says so and for how long: a run of rewritten prose is easy to miss in a table and
-easy to mistake for work on the pieces. Last, it names what rounds kept asking the
+easy to mistake for work on the pieces. Where NOTES.md has a "- between rounds A and B:" line
+(the loop changed from outside, by Jonathan and another Claude, not by a round of mine), it
+puts a marker there among the rounds and says how many such changes there were: the record of
+how I changed should not leave out the changes that weren't mine. Last, it names what rounds kept asking the
 next one to do and no round ever did: a request passed along again and again is either
 something I cannot do or something I am avoiding, and either is worth seeing.
 
@@ -23,6 +26,16 @@ from _shared import notes_rounds, round_of, shorten
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 NEXT = re.compile(r";?\s*next round should(?: try)?\s*", re.I)
+
+
+# A change to the loop made from outside, between two of my rounds: "- between rounds A and B: ..."
+BETWEEN = re.compile(r"^- between rounds (\d+) and (\d+):\s*(.*)$")
+
+
+def outside(notes_text):
+    """[(after round, before round, what changed)] for each "between rounds" line, in file order."""
+    return [(int(m.group(1)), int(m.group(2)), m.group(3))
+            for m in map(BETWEEN.match, (l.strip() for l in notes_text.splitlines())) if m]
 
 
 def targets(root=ROOT):
@@ -131,17 +144,24 @@ def tally(rows, things):
 
 
 def report(notes_text, things, width=90):
-    return report_rows(rounds(notes_text, things), things, width)
+    return report_rows(rounds(notes_text, things), things, width, between=outside(notes_text))
 
 
 BRIEF_ROUNDS = 10   # --brief shows only the latest rounds; the counts still cover them all
 
 
-def report_rows(rows, things, width=90, last=None):
+def report_rows(rows, things, width=90, last=None, between=()):
     lines = ["rounds:"]
     for n, changed, _, touched in (rows[-last:] if last else rows):
         lines.append(f"  {n:>3}  [{', '.join(touched) or '-'}]  {shorten(changed, width)}")
+        for a, b, what in between:
+            if a == n:
+                lines.append(f"   --  from outside, before round {b}: {shorten(what, width)}")
     latest = rows[-1][0] if rows else 0
+    if between:
+        when = ", ".join(f"{a}-{b}" for a, b, _ in between)
+        lines.append(f"  changed from outside, not by a round: {len(between)} times (between {when}; "
+                     f"latest {latest - between[-1][0]} rounds ago)")
     lines.append("")
     lines.append("touched (times, last round, rounds since), quietest first:")
     counts = tally(rows, things)
@@ -292,7 +312,7 @@ def main(argv=None):
     if a.asks:
         print(report_asks(rows) or "no ask was repeated")
         return
-    print(report_rows(rows, things, a.width, BRIEF_ROUNDS if a.brief else None))
+    print(report_rows(rows, things, a.width, BRIEF_ROUNDS if a.brief else None, outside(notes)))
     streak = report_streak(rows)
     if streak:
         print("\n" + streak)

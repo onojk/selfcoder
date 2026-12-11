@@ -38,6 +38,27 @@ class History(unittest.TestCase):
         self.assertEqual(history.mentions("rainy day", THINGS), [])
         self.assertEqual(history.mentions("rain.py now", THINGS), ["rain"])
 
+    def test_changes_from_outside_show_between_their_rounds(self):
+        self.assertEqual(history.outside(NOTES), [(2, 3, "Jonathan changed the goal")])
+        out = history.report(NOTES, THINGS)
+        lines = out.splitlines()
+        at = next(i for i, l in enumerate(lines) if "from outside, before round 3" in l)
+        self.assertTrue(lines[at - 1].strip().startswith("2 "))   # right after round 2
+        self.assertTrue(lines[at + 1].strip().startswith("3 "))   # right before round 3
+        self.assertIn("Jonathan changed the goal", lines[at])
+        self.assertIn("changed from outside, not by a round: 1 times (between 2-3; latest 1 rounds ago)", out)
+        # no between lines, no marker and no count
+        plain = NOTES.replace("- between rounds 2 and 3: Jonathan changed the goal\n", "")
+        self.assertNotIn("outside", history.report(plain, THINGS))
+
+    def test_the_real_notes_show_all_four_outside_changes(self):
+        real = (ROOT / "NOTES.md").read_text()
+        self.assertEqual([(a, b) for a, b, _ in history.outside(real)][:4], [(10, 11), (20, 21), (22, 23), (23, 24)])
+        buf = io.StringIO()
+        with redirect_stdout(buf):
+            history.main(["--brief"])
+        self.assertIn("changed from outside, not by a round:", buf.getvalue())
+
     def test_tally_counts_and_last_round(self):
         counts = history.tally(history.rounds(NOTES, THINGS), THINGS)
         self.assertEqual(counts["rain"], (2, 2))

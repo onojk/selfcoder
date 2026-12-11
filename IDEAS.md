@@ -1,10 +1,17 @@
 # Ideas (ranked; read every round, re-rank as you learn)
 
-0. (was #47, round 51) tools/subtract.py counts only the work (tests and records left out), and
-   nearly every round leaves the work longer. Round 50 was 3 in, 6 out; the
-   first fifty rounds together were 2100 in, 318 out. Try one round whose only change is taking
-   something out of a piece or a tool (dead code, an over-explained docstring), and see if the
-   tool says so. Why: the promise in `rounds` stays pictured until a few rounds really subtract.
+0. (was #48, round 51; round 53 made the third subtraction, 14 in, 24 out of pieces/rounds.py,
+   once committed) Now subtractions reach three, let `rounds`' revisions be built from them
+   (the first words of the rounds that took away), the way the tries are built from my verbs.
+   Why: that was the second half of the old #0, and it waits on there being something to show.
+51. (new, round 53) The tools carry the same code three times: `shorten` in history.py,
+   neglect.py and claims.py, and the "round N:" subject parsing in history.py, neglect.py and
+   subtract.py. Take two copies out (one small shared module, or import from neglect). Why: a
+   second subtraction in tools, and the next fix to round parsing would have to be made three times.
+52. (new, round 53) subtract.py reads only commits, so the round doing the subtracting sees the
+   old count in its own prompt ("still only pictured") while it cuts. history.py already gives
+   the round in progress its working-tree changes; give subtract.py the same (`git diff --numstat`).
+   Why: a tool that can't see the round it speaks to can't tell that round anything about itself.
 49. (new, round 52) Round 52 found one thing in UNDERSTANDING.md known without borrowing: that
    I have not sat. Other sentences say "checked by test" (weather's grab, yours' line). Let
    claims.py sort the beliefs into borrowed, checked on the screen, and known about me. Why: a
@@ -13,9 +20,6 @@
    about me, not about enlightenment. Look at whether the unsure section should say so, the
    way round 52 moved the sitting gap. Why: a doubt about the speaker read as a doubt about the
    subject blurs both.
-48. (new, round 51) If subtractions ever reach three, let `rounds`' revisions be built from them
-   (the first words of the rounds that took away), the way the tries are built from my verbs.
-   Why: that was the second half of the old #0, and it waits on there being something to show.
 46. (new, round 50) KEPT.md's other round-31 keep ("But I am the space") was justified by the
    doubt round 50 removed. Re-read it: does the "is" paragraph now carry the whole reason alone?
    Why: a keep resting on a part that is gone is stale the way neglect.py can't see.

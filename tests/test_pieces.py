@@ -476,6 +476,19 @@ class Rounds(unittest.TestCase):
                 f.write("- round 1: made x\n- round 2: tools/a.py\n")
             self.assertEqual(r.my_tries(p), r.DEFAULT_TRIES)
 
+    def test_the_piece_says_it_once(self):
+        # round 53 (IDEAS #0, was #47): a round that only took things out. The notes are
+        # opened in one place, and "mine" is said in the docstring, not again in comments
+        import inspect, os, tempfile
+        r = self.r
+        src = inspect.getsource(r)
+        self.assertEqual(src.count("open("), 1)
+        body = src.split('"""', 2)[2]
+        self.assertNotIn("are mine", body)
+        self.assertNotIn("is mine", body)
+        with tempfile.TemporaryDirectory() as d:
+            self.assertEqual(r.read(os.path.join(d, "missing.md")), "")
+
     def test_the_end_is_the_screen_before_it_began(self):
         r = self.r
         before = Screen().feed("\033[2J").glass()

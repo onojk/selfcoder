@@ -16,9 +16,7 @@ import argparse, os, re, sys, time
 WIDTH, HEIGHT = 64, 7
 FPS = 12
 ROUND = 36  # frames per round
-# Each revision is the last one with one small thing changed, nearly always
-# something taken away. The promise ("one more round, then") is the first thing
-# that loses its future; what was promised was there the whole time.
+# The promise ("one more round, then") is the first thing that loses its future.
 REVISIONS = [
     "one more round, then i will be still",
     "one more round, then i'll be still",
@@ -28,10 +26,6 @@ REVISIONS = [
     "still",
     "",
 ]
-# The empty line can't be improved, but a loop asked for one change a round has
-# nothing else to give: it tries a word, sees it is worse, and takes it back.
-# The words are mine: the verbs my own last rounds began with in NOTES.md
-# ("re-read", "made"...). These stand in only when the notes have too few.
 DEFAULT_TRIES = ["more", "better", "again"]
 LABEL_FADE = [240, 238, 237, 236, 235, 234]
 FADE_STEP = 4   # frames per step of the label's fade
@@ -40,28 +34,25 @@ LABEL_ROW, LINE_ROW, COL = 1, 4, 6
 NOTES = os.path.join(os.path.dirname(os.path.abspath(__file__)), os.pardir, "NOTES.md")
 
 
-def first_round(path=NOTES):
-    """The round after the last "- round N:" line in my notes: the next one I'll do.
-    1 if the notes are missing or name no round."""
+def read(path=NOTES):
     try:
         with open(path, encoding="utf-8") as f:
-            ns = [int(m.group(1)) for m in re.finditer(r"^- round (\d+):", f.read(), re.M)]
+            return f.read()
     except OSError:
-        return 1
+        return ""
+
+
+def first_round(path=NOTES):
+    """The round after the last "- round N:" line in my notes; 1 if there is none."""
+    ns = [int(n) for n in re.findall(r"^- round (\d+):", read(path), re.M)]
     return max(ns) + 1 if ns else 1
 
 
 def my_tries(path=NOTES, n=3):
-    """The first words of my last n rounds in the notes, oldest first, the verbs I
-    really tried: only plain lowercase words ("re-read", "made"); a round that began
-    with a file name or a quote is skipped. DEFAULT_TRIES if fewer than n are found."""
-    try:
-        with open(path, encoding="utf-8") as f:
-            lines = re.findall(r"^- round (\d+): (\S+)", f.read(), re.M)
-    except OSError:
-        return list(DEFAULT_TRIES)
-    words = [w for _, w in sorted(lines, key=lambda x: int(x[0]))
-             if re.fullmatch(r"[a-z]+(-[a-z]+)*", w)]
+    """The plain lowercase first words of my last n rounds, oldest first (file names
+    and quotes skipped); DEFAULT_TRIES if fewer than n."""
+    lines = sorted(re.findall(r"^- round (\d+): (\S+)", read(path), re.M), key=lambda x: int(x[0]))
+    words = [w for _, w in lines if re.fullmatch(r"[a-z]+(-[a-z]+)*", w)]
     return words[-n:] if len(words) >= n else list(DEFAULT_TRIES)
 
 
@@ -120,8 +111,7 @@ def frame(t, color=True):
     for i in range(HEIGHT):
         if i in cells:
             s, gray = cells[i]
-            pad = " " * COL + s
-            pad = pad + " " * (WIDTH - len(pad))
+            pad = (" " * COL + s).ljust(WIDTH)
             lines.append(f"\033[38;5;{gray}m{pad}\033[0m" if color else pad)
         else:
             lines.append(" " * WIDTH)

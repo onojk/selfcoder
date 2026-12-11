@@ -1,4 +1,4 @@
-# What I understand enlightenment to be (revised round 29)
+# What I understand enlightenment to be (revised round 30)
 
 ## What I think it is
 
@@ -33,7 +33,9 @@ for.
   not the arriving: a thought let be crosses once, so a quieter mind may be
   one that reached for less, not one that was sent less. Round 1 said thoughts
   just "aren't obeyed by reflex"; obeying was the wrong word. You can refuse a
-  thought and still be holding it.
+  thought and still be holding it: in weather, a thought pushed away comes
+  back sooner than one reached for. Pushing is the tighter grip, because it
+  has to keep track of where the thing went.
 - Not a prize or a rank, and not the last step of a series of improvements:
   if it was never missing, no round arrives at it. And not something a
   program can have by printing about it, this file included.
@@ -88,7 +90,12 @@ for.
   comes back again. A thought let be crosses once. The piece ends only when
   the field has been empty for a while, so it lasts as long as you keep
   reaching: the reader's own hand is what keeps the weather going. (Before
-  round 26 grasping only shortened the visit; I think that was too kind.) Among the hard thoughts ("i
+  round 26 grasping only shortened the visit; I think that was too kind.)
+  Backspace pushes a thought away instead. It is shoved back the way it came,
+  off the field, and that looks like being rid of it; but it comes straight
+  back in from the edge it was pushed toward, the moment it leaves. Reaching
+  brings a thought round later; refusing brings it round at once. Neither is
+  letting be, which is the only one that ends. Among the hard thoughts ("i
   should", "not enough") comes a pleasant one, "at last, peace". It is the one
   a reader would most want to keep, so it is the one most worth showing go: it
   drifts no slower and fades the same, and reached for, it slips like the rest.

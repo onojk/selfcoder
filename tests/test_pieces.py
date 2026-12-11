@@ -131,6 +131,29 @@ class Weather(unittest.TestCase):
         self.assertFalse(any(l.strip() for l in last))
         self.assertTrue(all(len(l) == w.WIDTH for l in last))
 
+    def test_a_thought_pushed_away_comes_straight_back(self):
+        w = self.w
+        t, grasped, echoes, pushed = 60, {}, [], set()
+        i = w.push(t, grasped, echoes, pushed)
+        word, row, start, speed = w.THOUGHTS[i]
+        self.assertIn(i, pushed)
+        # shoved back the way it came: further right than it was, not further left
+        before = w.frame(t, color=False)[row].index(word)
+        shoved = w.frame(t + 2, color=False, grasped=grasped, echoes=echoes, pushed=pushed)[row]
+        if word in shoved:
+            self.assertGreater(shoved.index(word), before)
+        # it returns the moment it is gone, sooner than a thought reached for
+        self.assertEqual(echoes, [(word, row, t + w.SLIP, speed)])
+        self.assertLess(w.SLIP, w.RETURN)
+        back = t + w.SLIP + w.lifespan(word, speed) // 2
+        self.assertIn(word, w.frame(back, color=False, grasped=grasped, echoes=echoes, pushed=pushed)[row])
+        # refusing keeps the word on the field longer than letting it be would have
+        self.assertGreater(t + w.SLIP + w.lifespan(word, speed), start + w.lifespan(word, speed))
+        self.assertIn(b"\x7f", w.PUSH_KEYS)
+
+    def test_pushing_into_empty_field_finds_nothing(self):
+        self.assertIsNone(self.w.push(self.w.end_frame() - 1, {}, [], set()))
+
     def test_reaching_into_empty_field_finds_nothing(self):
         self.assertIsNone(self.w.reach(self.w.end_frame() - 1, {}))
 

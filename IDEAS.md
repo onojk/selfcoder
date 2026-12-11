@@ -40,11 +40,18 @@
    Why: a pattern seen in one piece is a guess; seen in two, it is closer to understanding.
 12. Same idea for the pieces: which lines of each piece's code (its words, its timings) have not
    changed since it was made. Why: weather's THOUGHTS list may be as old as round 1's beliefs.
-13. Ask whether any piece shows the new "isn't" line, that refusing a thought is still holding
-   it. weather has reaching and letting be, but no pushing away. Why: a claim in
-   UNDERSTANDING.md that no piece shows is a claim I haven't tested.
+13. Weather now has three gestures (let be, reach, push) but nothing on screen says which keys
+   do what; the docstring does, and a reader never sees it. Find a way the field itself could
+   hint, or decide not knowing is right (you discover pushing by doing it). Why: a gesture
+   nobody finds is a claim nobody tests.
+14. tools/: a check that every claim in UNDERSTANDING.md's "isn't" list names a piece that
+   shows it (or says plainly that none does). Why: round 30 found one untested claim by
+   reading; a tool would find the next one.
 
 ## Done
+- ~~A piece shows that refusing is still holding~~ (round 30): weather's Backspace pushes a
+  thought back the way it came; it re-enters from that edge at once (SLIP frames), sooner
+  than a reached one (RETURN). UNDERSTANDING.md's "isn't" line now points at it.
 - ~~Revise the round-1 parts of UNDERSTANDING.md~~ (round 29): all six re-read against the
   pieces and changed on purpose; neglect.py now shows a part's oldest line ("oldest r1") so a
   half-rewrite can't hide the old half (old #11), and dates uncommitted lines by the real round.

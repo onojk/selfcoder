@@ -7,6 +7,9 @@ to reach for a thought: it slips away faster than it would have gone on its
 own, and a while later it comes back. A thought let be crosses once; a thought
 reached for returns, and reached for again, returns again. The piece ends when
 the field has been empty a while, so it lasts as long as you keep reaching.
+Press Backspace to push a thought away instead: it is shoved back the way it
+came, off the field, and comes straight back in from that same edge. Refusing
+a thought is still holding it; pushed, it returns sooner than reached.
 Ctrl-C leaves at any time.
   python3 pieces/weather.py          # the full piece (about 50 seconds)
   python3 pieces/weather.py --once   # one frame, then exit
@@ -35,6 +38,7 @@ PLEASANT = [w for w, *_ in THOUGHTS].index("at last, peace")  # the thought that
 QUIET = 70  # frames of empty field after the last thought has gone
 SLIP = 8    # frames a grasped thought takes to slip out of reach
 RETURN = 48 # frames after it is reached for that a grasped thought comes back
+PUSH_KEYS = (b"\x7f", b"\x08")  # Backspace: push the thought away instead of reaching
 
 
 def lifespan(word, speed):
@@ -87,11 +91,32 @@ def reach(t, grasped, echoes=None):
     return i
 
 
-def frame(t, color=True, grasped=None, echoes=()):
+def push(t, grasped, echoes, pushed):
+    """Push the newest thought on the field away. Returns its index, or None.
+
+    It is shoved back the way it came and is off the field in SLIP frames,
+    which looks like being rid of it. But the push is a grip too: the same
+    word comes back in from the edge it was shoved toward the moment it
+    leaves, sooner than a thought reached for (RETURN). Refusing a thought
+    is still holding it."""
+    found = everything(echoes)
+    free = [i for i in visible(t, grasped, echoes) if i not in grasped]
+    if not free:
+        return None
+    i = max(free, key=lambda i: found[i][2])
+    grasped[i] = t
+    pushed.add(i)
+    word, row, _, speed = found[i]
+    echoes.append((word, row, t + SLIP, speed))
+    return i
+
+
+def frame(t, color=True, grasped=None, echoes=(), pushed=()):
     """The field at frame t, as a list of HEIGHT strings of visible width WIDTH.
 
-    grasped maps thought index -> frame it was reached for; echoes are the
-    thoughts reaching has brought back."""
+    grasped maps thought index -> frame it was reached for (or pushed);
+    pushed holds the ones pushed away; echoes are the thoughts reaching and
+    pushing have brought back."""
     grasped = grasped or {}
     found = everything(echoes)
     grid = [[(" ", None)] * WIDTH for _ in range(HEIGHT)]
@@ -102,7 +127,9 @@ def frame(t, color=True, grasped=None, echoes=()):
         g = shade(age / lifespan(word, speed))
         if i in grasped:
             since = t - grasped[i]
-            x -= since * 3  # it hurries away from the hand
+            # reached for, it hurries on away from the hand; pushed, it is
+            # shoved back the way it came
+            x += since * 3 if i in pushed else -since * 3
             g = max(236, g - since * 2)
         for i, ch in enumerate(word):
             if 0 <= x + i < WIDTH:
@@ -116,11 +143,11 @@ def frame(t, color=True, grasped=None, echoes=()):
     return lines
 
 
-def draw(t, color=True, grasped=None, echoes=()):
+def draw(t, color=True, grasped=None, echoes=(), pushed=()):
     out = sys.stdout
     if color:
         out.write("\033[H")
-    out.write("\n".join(frame(t, color, grasped, echoes)) + "\n")
+    out.write("\n".join(frame(t, color, grasped, echoes, pushed)) + "\n")
     out.flush()
 
 
@@ -137,20 +164,22 @@ def main(argv=None):
         keys = sys.stdin.fileno()
         saved = termios.tcgetattr(keys)
         tty.setcbreak(keys)
-    grasped, echoes = {}, []
+    grasped, echoes, pushed = {}, [], set()
     sys.stdout.write("\033[2J\033[?25l")
     try:
         t = -1
         while (t := t + 1) < end_frame(echoes):  # each reach may push the end further off
-            draw(t, grasped=grasped, echoes=echoes)
+            draw(t, grasped=grasped, echoes=echoes, pushed=pushed)
             if keys is None:
                 time.sleep(1 / FPS)
                 continue
             deadline = time.monotonic() + 1 / FPS
             while (left := deadline - time.monotonic()) > 0:
                 if select.select([keys], [], [], left)[0]:
-                    os.read(keys, 32)
-                    reach(t, grasped, echoes)
+                    if os.read(keys, 32) in PUSH_KEYS:
+                        push(t, grasped, echoes, pushed)
+                    else:
+                        reach(t, grasped, echoes)
     except KeyboardInterrupt:
         pass
     finally:

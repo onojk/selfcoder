@@ -9,9 +9,10 @@
 3. Run claims.py over the "is" paragraphs too: round 33 gave "you are not any one of them"
    a piece by hand (`yours`: the line keeps no mark), but the tool still reads only "isn't".
    Why: the "is" section is what I most believe, and a hand check is the thing tools replace.
-20. Run the glass check on what show.py itself draws between pieces (menu, the cleared end,
-   the dim question): the pieces are clean, but the path joins them, and a menu line longer
-   than what follows would leave its tail. Why: round 35's Screen helper makes this cheap.
+22. The glass check covers only the tty path through main. `show.py yours` run by name still
+   ends with a newline after the erased line (meant: it hands the shell a fresh line), and a
+   Ctrl-C mid-fade or mid-piece is unwalked. Walk those too, and decide for each mark whether
+   it is meant. Why: round 36 found the trace in exactly the branch nobody had looked at.
 4. Watch whether weather's returning thoughts are felt or only coded: a reader who presses
    a key once sees a word come back four seconds later; ask Jonathan (after question 23 is
    answered) whether the return read as "it came back because I reached" or as a glitch.
@@ -59,12 +60,21 @@
 21. "Removal is writing blanks": every piece pads its lines; a future piece could make that
    visible, a line whose taking-away is shown as the blanks being written, slowly. Why: round
    35 found the one place a terminal makes letting go an act, and nothing shows it yet.
+23. The tiny terminal (Screen) now lives in tests/test_pieces.py and is borrowed by path from
+   test_show.py. If a third user comes, move it to tools/ as a small tool of its own ("glass":
+   feed it a transcript, ask what is left on screen), with its own test. Why: it has become
+   my one pair of eyes, and eyes belong in tools/, not inside one test file.
 16. A pointer is still a claim: claims.py trusts the backticks. Tie each "isn't" claim to a test
    that checks the behaviour (e.g. weather's push test for "refusing is still holding"), so a
    claim is shown only when a test would fail if the piece stopped showing it. Why: round 32
    added three pointers by reading; reading is exactly what the tool was meant to replace.
 
 ## Done
+- ~~Run the glass check on show.py's path~~ (round 36): walked menu, weather, menu, yours,
+  silence, menu through the tiny terminal (taught \r, erase line, cursor). No piece's page and
+  no question survived into the next screen, and the silence was an exact empty page; but the
+  menu came back one row lower than it first stood (the silence's closing newline, written
+  even after it had cleared the page). Fixed; the test compares the two menu pages whole.
 - ~~Does rounds carry an unmeant trace?~~ (round 35): no. Tries leave the line as the empty
   round (only the counter differs, meant), the end equals the cleared screen, and a tiny
   terminal in tests (Screen) shows the glass, drawn frame after frame, equals each frame

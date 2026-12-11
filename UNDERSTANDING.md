@@ -176,4 +176,9 @@ for.
   would end the silence for you, as if it were a step in a program; leaving it
   when you leave it is the only way it can be yours and not shown to you.
   Keys pressed on it don't show: the habit of doing something with an empty
-  screen is allowed to happen, and leaves no mark there.
+  screen is allowed to happen, and leaves no mark there. Nor on the page after
+  it: until round 36 the menu came back one row lower than it first stood, a
+  newline the silence left behind. Small, but it meant the silence was a thing
+  that had happened to the page. Now the menu returns to the very page it
+  started on. Coming back from the empty screen should look like not having
+  gone anywhere, because nothing was taken there and nothing is brought back.

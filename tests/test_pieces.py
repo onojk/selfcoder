@@ -13,29 +13,41 @@ def load(name):
 
 
 class Screen:
-    """A tiny terminal: enough of one (home, clear, 256-gray, newline, text) to ask
-    whether what is on the glass depends only on the frame drawn last."""
+    """A tiny terminal: enough of one (home, clear, erase line, carriage return,
+    256-gray, cursor shown or hidden, newline, text) to ask whether what is on the
+    glass depends only on the frame drawn last."""
     import re as _re
-    TOK = _re.compile(r"\033\[([0-9;?]*)([A-Za-z])|(\n)|(.)", _re.S)
+    TOK = _re.compile(r"\033\[([0-9;?]*)([A-Za-z])|(\n)|(\r)|(.)", _re.S)
 
     def __init__(self, w=120, h=40):
         self.w, self.h = w, h
         self.cells = [[(" ", None)] * w for _ in range(h)]
         self.r = self.c = 0
         self.g = None
+        self.cursor = True
 
     def feed(self, text):
         for m in self.TOK.finditer(text):
-            args, cmd, nl, ch = m.groups()
+            args, cmd, nl, cr, ch = m.groups()
             if cmd == "H":
                 self.r = self.c = 0
             elif cmd == "J" and args == "2":
                 self.cells = [[(" ", None)] * self.w for _ in range(self.h)]
+            elif cmd == "K" and args == "2":
+                if self.r < self.h:
+                    self.cells[self.r] = [(" ", None)] * self.w
+            elif cmd in ("l", "h") and args == "?25":
+                self.cursor = cmd == "h"
+            elif cr:
+                self.c = 0
             elif cmd == "m":
                 p = args.split(";")
                 self.g = int(p[2]) if p[:2] == ["38", "5"] else None
             elif nl:
                 self.r, self.c = self.r + 1, 0
+                if self.r == self.h:  # the bottom line: the page scrolls up
+                    self.cells = self.cells[1:] + [[(" ", None)] * self.w]
+                    self.r = self.h - 1
             elif ch is not None:
                 if self.r < self.h and self.c < self.w:
                     self.cells[self.r][self.c] = (ch, self.g)

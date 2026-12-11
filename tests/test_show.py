@@ -11,6 +11,14 @@ def load():
     return mod
 
 
+def screen():
+    """The tiny terminal from test_pieces (round 35), loaded by path."""
+    spec = importlib.util.spec_from_file_location("glass", ROOT / "tests" / "test_pieces.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return mod.Screen
+
+
 class Show(unittest.TestCase):
     def setUp(self):
         self.s = load()
@@ -127,6 +135,66 @@ class Show(unittest.TestCase):
             os.close(slave)
         with self.s.no_echo(io.StringIO()):
             pass  # not a terminal: does nothing, doesn't fail
+
+    def test_the_path_leaves_no_trace_on_the_glass(self):
+        """round 36: the pieces are clean on the glass; this walks the path between
+        them (menu, weather, menu, yours, silence, menu) through a tiny terminal.
+        A piece's page, the question, the menu: none may still show once the next
+        thing is on screen, and the silence must be exactly an empty page."""
+        import contextlib, io
+        from unittest import mock
+        Screen = screen()
+        glass, out = Screen(), io.StringIO()
+        fed = [0]
+
+        def look():
+            glass.feed(out.getvalue()[fed[0]:])
+            fed[0] = len(out.getvalue())
+            return glass
+
+        def ink(g):
+            return {ch for row in g.glass() for ch, _ in row} - {" "}
+        piece_page = "\033[2J\033[?25l\033[H" + "\n".join(["▓" * 120] * 40)
+        answers = iter(["1", "", "2", "", "", ""])
+        seen = []
+
+        def fake_input(prompt=""):
+            out.write(prompt)
+            g = look()
+            seen.append((prompt, ink(g), g.cursor, g.glass()))
+            return next(answers)
+
+        def fake_run(*a, **k):
+            out.write(piece_page)
+            self.assertEqual(ink(look()), {"▓"}, "the fake piece fills the page")
+        waits = []
+
+        def fake_wait(_):
+            g = look()
+            waits.append((g.glass(), g.cursor))
+        tty = mock.Mock()
+        tty.isatty.return_value = True
+        self.s.time = mock.Mock(sleep=fake_wait)
+        with contextlib.redirect_stdout(out), mock.patch("sys.stdin", tty), \
+                mock.patch("builtins.input", fake_input):
+            self.assertEqual(self.s.main([], run=fake_run), 0)
+        prompts = [p for p, *_ in seen]
+        self.assertEqual(len(prompts), 6, prompts)
+        for prompt, chars, _, page in seen:
+            self.assertNotIn("▓", chars, f"a piece's page still shows at {prompt!r}")
+            text = "\n".join("".join(ch for ch, _ in row) for row in page)
+            self.assertNotIn(self.s.STILL, text, f"the question still shows at {prompt!r}")
+        blank = Screen().glass()
+        self.assertEqual(waits[0], (blank, False), "the silence is an empty page, cursor hidden")
+        for i, gray in enumerate(self.s.FADE):
+            alone = Screen().feed(f"\n\r  \033[38;5;{gray}m{self.s.STILL}\033[0m").glass()
+            self.assertEqual(waits[1 + i][0], alone, f"fade step {i}: the question alone")
+        rest = seen[4]
+        self.assertEqual((rest[0], rest[1], rest[2]), ("", set(), False),
+                         "held for Enter on a blank page: no prompt, no cursor, no mark")
+        self.assertTrue(seen[5][2], "the cursor comes back for the menu")
+        self.assertEqual(seen[5][3], seen[0][3],
+                         "after the silence the menu is the very page it was at the start")
 
     def test_ending_asks_rather_than_tells(self):
         """The last line can't know the reader was looking, so it doesn't claim it:

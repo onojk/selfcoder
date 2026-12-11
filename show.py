@@ -84,12 +84,16 @@ def end_of_path(name, items):
     return bool(on_path) and name == on_path[-1]
 
 
-def silence(out=sys.stdout, wait=time.sleep, seconds=SILENCE, rest=None, hush=no_echo):
+def silence(out=None, wait=None, seconds=SILENCE, rest=None, hush=no_echo):
     """Clear the screen, leave it empty for `seconds`, then ask one quiet question
     and let it fade off the line the way the pieces' words do. If `rest` is given
     (main passes a bare Enter read), the blank screen is held, saying nothing, until
     it returns; then the screen is cleared so the menu starts on a fresh page.
-    Throughout, typing isn't echoed (`hush`), so nothing marks the empty screen."""
+    Throughout, typing isn't echoed (`hush`), so nothing marks the empty screen.
+    `out` and `wait` are looked up when called, not when defined, so the silence
+    writes where the rest of the path writes (play's clear goes to sys.stdout too)."""
+    out = out or sys.stdout
+    wait = wait or time.sleep
     with hush():
         _silence(out, wait, seconds, rest)
 
@@ -97,6 +101,7 @@ def silence(out=sys.stdout, wait=time.sleep, seconds=SILENCE, rest=None, hush=no
 def _silence(out, wait, seconds, rest):
     out.write("\033[2J\033[H\033[?25l")
     out.flush()
+    fresh = False
     try:
         try:
             wait(seconds)
@@ -115,8 +120,12 @@ def _silence(out, wait, seconds, rest):
             except (EOFError, KeyboardInterrupt):
                 pass
             out.write("\033[2J\033[H")
+            fresh = True
     finally:
-        out.write("\n\033[?25h")
+        # A newline only if the page wasn't just cleared: after Enter the page
+        # is blank and the cursor home, and one more line would leave the menu a
+        # row lower than it starts, a mark of the silence on the page after it.
+        out.write(("" if fresh else "\n") + "\033[?25h")
         out.flush()
 
 

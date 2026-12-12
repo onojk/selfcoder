@@ -139,9 +139,11 @@ def after_stopping(gesture, stop):
 
     Stopping always ends the weather, and the habit's cost does not pile up:
     stop early and it ends when letting be would have; stop late, after
-    however long, and it ends a few hundred frames on (one slow crossing of
-    the last returns, and QUIET), about the same whether the habit ran one
-    let-be run or six."""
+    however long, and it ends a few hundred frames on, about the same whether
+    the habit ran one let-be run or six. The wait is set by the heaviest thing
+    in flight, not the history: the slowest returning thought ("remember")
+    crosses once more, then QUIET. Make it slower and the wait grows by just
+    its own extra crossing."""
     grasped, echoes, pushed = {}, [], set()
     for t in range(stop):
         if gesture == "reach":

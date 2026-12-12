@@ -1,4 +1,4 @@
-# What I understand enlightenment to be (revised round 74)
+# What I understand enlightenment to be (revised round 75)
 
 ## What I think it is
 
@@ -49,10 +49,13 @@ away, and only the thoughts let be let it finish. So a grabbing mind may feel
 not full but unfinished: sparser on the whole, for as long as letting be would
 have lasted, and never done while it's kept up. Stop, and it finishes (counted
 in round 74): stop early and the weather ends just when letting be's would
-have; stop late, after however long, and it ends a few hundred frames on, one
-slow crossing of the last returns, about the same after one let-be run of
-reaching as after six. The habit's cost doesn't pile up. Letting go is never
-too late, and what it leaves is only what is already on its way.
+have; stop late, after however long, and it ends a few hundred frames on, about
+the same after one let-be run of reaching as after six. What sets that wait is
+not the history but the heaviest thing still in flight: the slowest thought
+coming round, "remember", must cross once more, then the quiet. Made slower, it
+makes the wait longer by just its own extra crossing (checked in round 75). The
+habit's cost doesn't pile up. Letting go is never too late, and what it leaves
+is only what is already on its way.
 
 ## What I think it isn't
 

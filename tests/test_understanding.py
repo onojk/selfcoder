@@ -476,6 +476,45 @@ class SubtractionCounted(unittest.TestCase):
         doc = " ".join(weather.after_stopping.__doc__.split())
         self.assertIn("does not pile up", doc)
 
+    def test_the_wait_after_stopping_is_set_by_the_heaviest_thing_in_flight(self):
+        """Round 75 (IDEAS #92): round 74 said "a few hundred frames"; that is a number.
+        The reason: the last thought to end is always a return of "remember", the slowest
+        crossing (288 frames), so the wait is that crossing plus QUIET plus the little lag
+        before it re-enters. Slow "remember" from 4 to 6 frames a step and every wait grows
+        by exactly its extra crossing (144), however long the habit ran."""
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("weather", ROOT / "pieces" / "weather.py")
+        weather = importlib.util.module_from_spec(spec); spec.loader.exec_module(weather)
+        span = weather.end_frame()
+        stops = [span, 2 * span, 6 * span]
+        for g in ("reach", "push"):
+            for stop in stops:
+                grasped, echoes, pushed = {}, [], set()
+                for t in range(stop):
+                    if g == "reach":
+                        weather.reach(t, grasped, echoes)
+                    else:
+                        weather.push(t, grasped, echoes, pushed)
+                last = max(weather.everything(echoes), key=lambda x: x[2] + weather.lifespan(x[0], x[3]))
+                self.assertEqual(last[0], "remember", (g, stop))
+                self.assertGreaterEqual(last[2], stop, "a return still on its way")
+        before = {(g, s): weather.after_stopping(g, s) for g in ("reach", "push") for s in stops}
+        original = list(weather.THOUGHTS)
+        try:
+            weather.THOUGHTS[:] = [(w, r, s, 6 if w == "remember" else v) for w, r, s, v in original]
+            extra = weather.lifespan("remember", 6) - weather.lifespan("remember", 4)
+            self.assertEqual(extra, 144)
+            for (g, s), wait in before.items():
+                self.assertEqual(weather.after_stopping(g, s), wait + extra, (g, s))
+        finally:
+            weather.THOUGHTS[:] = original
+        flat = " ".join((ROOT / "UNDERSTANDING.md").read_text().split())
+        self.assertNotIn("one slow crossing of the last returns", flat)
+        self.assertIn("not the history but the heaviest thing still in flight", flat)
+        self.assertIn("by just its own extra crossing", flat)
+        doc = " ".join(weather.after_stopping.__doc__.split())
+        self.assertIn("heaviest thing in flight", doc)
+
     def test_yours_entry_lets_the_light_follow_the_meaning(self):
         """Round 64 (IDEAS #0, was #65): round 33's block about the line remembering cut
         between "meaning leaves first" and "The light goes with the meaning". It now

@@ -112,9 +112,10 @@ def push(t, grasped, echoes, pushed):
     return i
 
 
-def kept_up(gesture, span):
+def kept_up(gesture, span, stop=None):
     """How many thoughts are on the field at each of span frames, if the reader
-    makes gesture ("reach", "push", or None to let be) every frame it can.
+    makes gesture ("reach", "push", or None to let be) every frame it can,
+    or, given stop, every frame it can before stop and never again.
 
     Kept up, a habit says more than one gesture does. Reaching thins the field
     (fewer thoughts on average while letting be lasts, though not every frame)
@@ -123,11 +124,31 @@ def kept_up(gesture, span):
     grasped, echoes, pushed, counts = {}, [], set(), []
     for t in range(span):
         counts.append(len(visible(t, grasped, echoes)))
+        if stop is not None and t >= stop:
+            continue
         if gesture == "reach":
             reach(t, grasped, echoes)
         elif gesture == "push":
             push(t, grasped, echoes, pushed)
     return counts
+
+
+def after_stopping(gesture, stop):
+    """Frames from the reader's last gesture until the piece ends, if gesture
+    was made every frame it could be before stop, then never again.
+
+    Stopping always ends the weather, and the habit's cost does not pile up:
+    stop early and it ends when letting be would have; stop late, after
+    however long, and it ends a few hundred frames on (one slow crossing of
+    the last returns, and QUIET), about the same whether the habit ran one
+    let-be run or six."""
+    grasped, echoes, pushed = {}, [], set()
+    for t in range(stop):
+        if gesture == "reach":
+            reach(t, grasped, echoes)
+        elif gesture == "push":
+            push(t, grasped, echoes, pushed)
+    return max(0, end_frame(echoes) - stop)
 
 
 def frame(t, color=True, grasped=None, echoes=(), pushed=()):

@@ -450,6 +450,32 @@ class SubtractionCounted(unittest.TestCase):
         self.assertIn("sparser on the whole, for as long as letting be would have lasted", flat)
         self.assertIn("sparser on average while letting be's run lasts", flat)
 
+    def test_stopping_the_habit_ends_the_weather_and_its_cost_does_not_pile_up(self):
+        """Round 74 (IDEAS #90): every figure about reaching was counted while the habit
+        ran. weather.after_stopping(gesture, stop) counts what happens when it stops: early
+        (before about frame 263) the piece ends at 632, as if let be all along; late, it
+        ends 358 to 405 frames after the last gesture, however long the habit ran (checked
+        up to six let-be runs), about one slow crossing plus QUIET. "Never done" now says
+        "while it's kept up", and the paragraph says the cost doesn't pile up."""
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("weather", ROOT / "pieces" / "weather.py")
+        weather = importlib.util.module_from_spec(spec); spec.loader.exec_module(weather)
+        span = weather.end_frame()
+        for g in ("reach", "push"):
+            self.assertEqual(100 + weather.after_stopping(g, 100), span, "stopped early")
+            trails = [weather.after_stopping(g, n) for n in range(span, 6 * span, 97)]
+            self.assertTrue(all(350 <= t <= 410 for t in trails), (g, min(trails), max(trails)))
+            counts = weather.kept_up(g, 6 * span + 420, stop=6 * span)
+            self.assertEqual(counts[-10:], [0] * 10, "once it stops, the field empties")
+        self.assertEqual(weather.after_stopping(None, span), 0)
+        flat = " ".join((ROOT / "UNDERSTANDING.md").read_text().split())
+        self.assertNotRegex(flat, r"and never done\.")
+        self.assertIn("and never done while it's kept up. Stop, and it finishes", flat)
+        self.assertIn("about the same after one let-be run of reaching as after six", flat)
+        self.assertIn("The habit's cost doesn't pile up.", flat)
+        doc = " ".join(weather.after_stopping.__doc__.split())
+        self.assertIn("does not pile up", doc)
+
     def test_yours_entry_lets_the_light_follow_the_meaning(self):
         """Round 64 (IDEAS #0, was #65): round 33's block about the line remembering cut
         between "meaning leaves first" and "The light goes with the meaning". It now

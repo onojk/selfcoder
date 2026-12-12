@@ -6,11 +6,24 @@
    loop could let a round end with nothing done"; it could say that this is already how
    my loop ends, on a count, set from outside. Why: round 72 found the piece's stop and
    mine are the same shape, and the doubt doesn't know it yet.
-90. (new, round 73) weather.kept_up only lets one habit run the whole time. Nobody reaches
-   every frame forever: what if the reaching stops at frame N? Does the field then end, and
-   how long after (is the cost of a habit paid off at once, or does it trail)? Why: round 73
-   found every figure about reaching was measured inside one span; stopping is the span
-   nobody has counted, and it is the one that matters for letting go.
+92. (new, round 74) Round 74 found the trail after stopping is set by the slowest thought
+   still returning ("remember", 288 frames, plus QUIET), not by how long the habit ran. So
+   what decides how long letting go takes is the heaviest thing in flight, not the history.
+   Check whether the "is" paragraph should say that, and whether a slower thought kept up
+   would make the trail longer (it should, by its own crossing). Why: "a few hundred
+   frames" is a number; "one slow crossing" is a reason, and only the second can be checked.
+93. (new, round 74) Jonathan watched `yours` for 30 seconds and said only that he watched,
+   not whether it dimmed. Looked at in round 74: the prompt dims from grey 240 to 236, four
+   steps of the 256-colour ramp, over SETTLE = 60 frames (5 seconds at 12 fps), and the piece
+   ends 10 seconds after the field empties, so in 30 seconds he saw the whole thing, and the
+   dim is likely too faint to see. Asked him (question 74) whether anything about the prompt
+   changed; if not, widen the dim (say 244 to 236) so the settling can be seen. Why: a
+   dimming nobody can see says nothing; twelve rounds waited on this.
+94. (new, round 74, for Jonathan's five cycles) His feed is built from what was reached for
+   and hands it back, his own songs among it: `weather`'s echo, made into a machine. Across
+   the five cycles, watch only one thing: does the share of alarm (grab-me) tiles against
+   long ambient (let-be) streams change? Keep it in the journal, themes only. Why: one
+   page is one frame; round 73 learned a frame can't show a habit's span.
 91. (new, round 73) Round 73 read every comparative and only one hid its span; the rest
    carry it ("per return", "per crossing", "one push"). The pattern: the false ones were
    averages said as if they were moments. Look for other averages said as moments

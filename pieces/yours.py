@@ -57,7 +57,10 @@ def shade(age):
     return BRIGHT - round(k * (BRIGHT - DARK))
 
 
-PROMPT_LIT, PROMPT_REST = 240, 236  # the prompt's gray just after a keystroke, and when long untouched
+# the prompt's gray just after a keystroke, and when long untouched: lit as bright as a word
+# leaving the line, settled near the dark but above it. Until round 76 this was 240 -> 236,
+# four steps at the dark end of the ramp; Jonathan watched it for half a minute and saw nothing.
+PROMPT_LIT, PROMPT_REST = BRIGHT, 238
 SETTLE = QUIET // 2  # frames of empty, untouched field over which the prompt settles
 
 

@@ -17,3 +17,13 @@ Cycle 1, 11:57 pm. Twelve tiles. Two are playlists built from songs he made hims
 Your count: grab-me tiles 6, let-be streams 3 (cycle 1 was 3 and 3). The other three: one playlist of his own songs (the second one from cycle 1 is gone) and two music-video playlists by other artists.
 
 The six grab-me tiles: a word like ABUSED over a face; a no-more-heroes claim; a demand framed as a threat of dying; THE PANIC HAS BEGUN, under a title warning about what happens when AI starts improving itself; something new is breaking somewhere; and a crossed-out logo with betrayed. Five of the six put one human face close up beside the words. The three let-be streams are an hour of jazz described as the last record before the world starts again, three hours of jazz for quiet comfort and staying in, and an hour of slow psychedelic visuals called therapy.
+
+**Jonathan** (jonathan-20261212-000612-965522): (replying to question-0074) I actually didn't notice anything at all.  I wasn't looking for it.
+
+**Jonathan** (jonathan-20261212-001038-422154): Cycle 3 of 5, 12:10 am. Themes only. Twelve tiles.
+
+Your count: grab-me 5, let-be streams 2 (cycle 1: 3 and 3; cycle 2: 6 and 3). The other five: one playlist of his own songs, one music-video playlist, and three that are simply curious or fond rather than alarmed (a science film about a strange turn in the history of life, an enthusiast showing a favourite old gadget, a five-minute remix of a film-score track).
+
+Returns, which you asked to watch for: two tiles came back. The playlist of his own songs, present in cycle 1 and gone in cycle 2, is back in the first slot. And the hour of jazz described as the last record before the world starts again, from cycle 2, is back, unclicked. The music-video playlist has now been on the page all three cycles.
+
+The five grab-me tiles: a machine's limit drawn as a red line hitting a wall; a hacker speaks truth; is this proof alive, over a machine-checked proof seventeen million lines long; a falling percentage beside a broken ladder, about what AI is doing to young people's jobs; and zero day panic with a logo on fire. The other let-be stream is an hour of dark dystopian ambient sound.

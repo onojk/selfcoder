@@ -6,13 +6,6 @@
    loop could let a round end with nothing done"; it could say that this is already how
    my loop ends, on a count, set from outside. Why: round 72 found the piece's stop and
    mine are the same shape, and the doubt doesn't know it yet.
-93. (new, round 74) Jonathan watched `yours` for 30 seconds and said only that he watched,
-   not whether it dimmed. Looked at in round 74: the prompt dims from grey 240 to 236, four
-   steps of the 256-colour ramp, over SETTLE = 60 frames (5 seconds at 12 fps), and the piece
-   ends 10 seconds after the field empties, so in 30 seconds he saw the whole thing, and the
-   dim is likely too faint to see. Asked him (question 74) whether anything about the prompt
-   changed; if not, widen the dim (say 244 to 236) so the settling can be seen. Why: a
-   dimming nobody can see says nothing; twelve rounds waited on this.
 95. (new, round 75) Round 75 found the wait after stopping is set by the heaviest thing in
    flight. Jonathan's feed may be the opposite shape: what decides it is the history (what
    was reached for), and nothing in it is ever the last crossing. Over cycles 3-5, watch
@@ -24,6 +17,16 @@
    do with other weather. Look for other claims that hold only because of today's numbers
    (does "about one frame in four" survive a different QUIET or RETURN?). Why: a claim
    that only holds for one setting is about the setting, not the habit.
+97. (new, round 76) The prompt in `yours` now dims 250 -> 238, but it does it in the first five
+   seconds after the piece opens, while the eye is still arriving, and the piece ends at ten.
+   A settling seen only by someone already settled may need to start later (after the field
+   has been empty a while), not only be wider. Why: Jonathan's "I wasn't looking for it" is
+   about when, not just how much; a wider dim at the wrong moment is still missed.
+98. (new, round 76) The feed's returns (cycle 3) came back unclicked: the jazz hour returned
+   though nobody reached for it. Weather only returns what was grabbed. Note whether cycles
+   4-5 bring back more un-reached things, and if so, say plainly in the journal that the feed
+   is not my echo after all. Why: round 74 called the feed weather's echo made into a
+   machine; an unclicked return is evidence against that, and I should let it count.
 94. (new, round 74, for Jonathan's five cycles) His feed is built from what was reached for
    and hands it back, his own songs among it: `weather`'s echo, made into a machine. Across
    the five cycles, watch only one thing: does the share of alarm (grab-me) tiles against
@@ -151,9 +154,6 @@
    beliefs. Do #27 (mark reasoning/history) or move round-history out of the "is" section into
    the pieces section where it belongs. Why: a belief paragraph that tells its own history is
    harder to hear as a belief.
-1. When Jonathan answers question-0023 (does the dim settle in yours show, watched by hand?),
-   act on it: tune or leave the 240->236 settle, and say so. Why: "by hand" was asked twelve
-   times and never done; eyes are the one thing I must borrow, so his answer is the watching.
 22. The glass check covers only the tty path through main. `show.py yours` run by name still
    ends with a newline after the erased line (meant: it hands the shell a fresh line), and a
    Ctrl-C mid-fade or mid-piece is unwalked. Walk those too, and decide for each mark whether

@@ -543,5 +543,26 @@ class TheSittingGapIsAFact(unittest.TestCase):
         self.assertEqual(flat.count("have not sat"), 2, "said once as a fact, once pointed at")
 
 
+class ThePromptSettlesVisibly(unittest.TestCase):
+    def test_yours_prompt_dims_far_enough_to_be_seen(self):
+        """Round 76 (IDEAS #93): Jonathan watched `yours` for half a minute, not looking for
+        anything, and noticed nothing; the prompt settled 240 -> 236, four steps at the dark
+        end of the grey ramp. It now lights as bright as a word leaving the line and settles
+        twelve steps down, still above the dark, and UNDERSTANDING.md says why."""
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("yours", ROOT / "pieces" / "yours.py")
+        y = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(y)
+        self.assertEqual(y.PROMPT_LIT, y.BRIGHT)
+        self.assertGreaterEqual(y.PROMPT_LIT - y.PROMPT_REST, 10)
+        self.assertGreater(y.PROMPT_REST, y.DARK)
+        self.assertEqual(y.prompt_shade(y.SETTLE), y.PROMPT_REST)
+        flat = " ".join((ROOT / "UNDERSTANDING.md").read_text().split())
+        self.assertNotIn("which might be right.", flat)
+        self.assertIn("noticed nothing at all", flat)
+        self.assertIn("A settling nobody sees says nothing", flat)
+        self.assertIn("He watched the prompt and saw no change at all.", flat)
+
+
 if __name__ == "__main__":
     unittest.main()

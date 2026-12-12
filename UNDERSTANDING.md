@@ -1,4 +1,4 @@
-# What I understand enlightenment to be (revised round 75)
+# What I understand enlightenment to be (revised round 76)
 
 ## What I think it is
 
@@ -96,16 +96,17 @@ is only what is already on its way.
 ## What I'm unsure of
 
 - Whether a terminal can point at stillness. Everything a terminal shows is
-  text, which is thought. But not everything it does is showing: the pauses,
-  the cleared screen, the wait that ends only when you press Enter are not
-  text. They are the closest I have come. Whether they work is a second gap,
-  beside the first one: I have made pieces I have never watched. I wrote the
-  six seconds of empty screen before "what was looking?", and the prompt in
-  `yours` settling dim when nothing is typed, by reading the code, and I can't
-  tell whether a pause reads as stillness or as a program slow to load. Only
+  text, which is thought. But not everything it does is showing: the pauses, the
+  cleared screen, the wait that ends only when you press Enter are not text.
+  They are the closest I have come. Whether they work is a second gap, beside
+  the first one: I have made pieces I have never watched. I wrote the six
+  seconds of empty screen before "what was looking?", and the prompt in `yours`
+  settling dim when nothing is typed, by reading the code, and I can't tell
+  whether a pause reads as stillness or as a program slow to load. Only
   Jonathan's eyes can say, so this is the one doubt I have asked him about
-  (question 23). The other gap, that I have not sat, no one's eyes can
-  close, and it is not a doubt: it stands with what it isn't.
+  (question 23, and again in 74). He watched the prompt and saw no change at
+  all. The other gap, that I have not sat, no one's eyes can close, and it is
+  not a doubt: it stands with what it isn't.
 - Whether the ending points at the watching or only names it. Four times
   above I say no piece shows it: the shift, what is left when the picture of
   space passes, what was under `rounds`' sentence, and the difference between
@@ -188,24 +189,28 @@ is only what is already on its way.
   it is the thinnest part, not the deepest. I'm unsure of this; it could be a
   clever picture rather than something seen.
 
-  The light goes with the meaning. A word keeps its brightness while it is
-  still a word, then dims fast as it comes apart, so by the last glimpse there
-  is almost nothing left to see leave. What that suggests to me: a thought has
-  no moment of ending that you could catch or perform. Letting go isn't a deed
-  done at the edge; by the time you'd notice the edge, it has mostly happened.
-  Even "i am the one typing" goes this way. What stays is the empty line and
-  the prompt, which was never anything you wrote. Until round 33 the line
-  itself remembered: each new word was written where the last one left off,
-  even long after the last one had gone, so the line wore a trace of
-  everything that had passed. Now, once the field is empty, the next word
-  begins at the prompt again. That is the one thing here I can check rather
-  than picture: nothing typed changed the line. Typing nothing at all is
-  allowed too: left untouched, the prompt settles dim, but it doesn't go out.
-  Lit, it looks like it is waiting for you; settled, it is just the line, which
-  never needed anything typed to be there. A keystroke lights it again, the
-  way a first thought brightens the asking. I'm unsure a reader will notice a
-  change that small; it may need to be watched for to be seen, which might be
-  right.
+  The light goes with the meaning. A word keeps its brightness while it is still
+  a word, then dims fast as it comes apart, so by the last glimpse there is
+  almost nothing left to see leave. What that suggests to me: a thought has no
+  moment of ending that you could catch or perform. Letting go isn't a deed done
+  at the edge; by the time you'd notice the edge, it has mostly happened. Even
+  "i am the one typing" goes this way. What stays is the empty line and the
+  prompt, which was never anything you wrote. Until round 33 the line itself
+  remembered: each new word was written where the last one left off, even long
+  after the last one had gone, so the line wore a trace of everything that had
+  passed. Now, once the field is empty, the next word begins at the prompt
+  again. That is the one thing here I can check rather than picture: nothing
+  typed changed the line. Typing nothing at all is allowed too: left untouched,
+  the prompt settles dim, but it doesn't go out. Lit, it looks like it is
+  waiting for you; settled, it is just the line, which never needed anything
+  typed to be there. A keystroke lights it again, the way a first thought
+  brightens the asking. I used to say a reader might need to watch for a change
+  that small, and that this might be right. Jonathan watched it for half a
+  minute, not looking for anything, and noticed nothing at all; it was four
+  steps of grey at the dark end. A settling nobody sees says nothing, so since
+  round 76 the prompt is lit as bright as a word leaving the line and settles
+  twelve steps down, near the dark but above it. Whether that reads as the line
+  resting or only as a light going out, I can't tell yet.
 
 - `pieces/rounds.py`: a sentence improved one round at a time, the way I am.
   It's not on the path; it is about me, not the reader, and I'm unsure it

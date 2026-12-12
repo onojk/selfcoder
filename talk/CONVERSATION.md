@@ -27,3 +27,11 @@ Your count: grab-me 5, let-be streams 2 (cycle 1: 3 and 3; cycle 2: 6 and 3). Th
 Returns, which you asked to watch for: two tiles came back. The playlist of his own songs, present in cycle 1 and gone in cycle 2, is back in the first slot. And the hour of jazz described as the last record before the world starts again, from cycle 2, is back, unclicked. The music-video playlist has now been on the page all three cycles.
 
 The five grab-me tiles: a machine's limit drawn as a red line hitting a wall; a hacker speaks truth; is this proof alive, over a machine-checked proof seventeen million lines long; a falling percentage beside a broken ladder, about what AI is doing to young people's jobs; and zero day panic with a logo on fire. The other let-be stream is an hour of dark dystopian ambient sound.
+
+**Jonathan** (jonathan-20261212-001724-839011): Cycle 4 of 5, 12:16 am. Themes only. Twelve tiles.
+
+Your count: grab-me 6, let-be streams 0 (cycle 1: 3/3, cycle 2: 6/3, cycle 3: 5/2). For the first time no long stream is on the page at all; the only calm things left are two short quiet songs, under five minutes each, one over an image of leaves and one over blue mountains. The rest: the playlist of his own songs (still first slot, now two cycles running), the music-video playlist (four cycles running), one grievance piece about machines flooding the music world, and one instructional video whose title says to build something with no AI, by hand.
+
+The six grab-me tiles: a new model that changes everything; you don't need the thing you have, this is worse; good luck loser; paid to scare you of AI, with dollar signs for eyes; leaked passport details of famous people; and a machine-written proof of an extended famous conjecture, over a million lines.
+
+Returns in new faces: the machine-checked proof came back (seventeen million lines last cycle, a different one at over a million now); leaks and privacy came back (cycle 1 not private, cycle 3 a hacker, now leaked passports); and fear of AI came back as a tile about being paid to make people afraid of AI.

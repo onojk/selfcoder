@@ -556,12 +556,34 @@ class ThePromptSettlesVisibly(unittest.TestCase):
         self.assertEqual(y.PROMPT_LIT, y.BRIGHT)
         self.assertGreaterEqual(y.PROMPT_LIT - y.PROMPT_REST, 10)
         self.assertGreater(y.PROMPT_REST, y.DARK)
-        self.assertEqual(y.prompt_shade(y.SETTLE), y.PROMPT_REST)
+        self.assertEqual(y.prompt_shade(y.RESTED), y.PROMPT_REST)
         flat = " ".join((ROOT / "UNDERSTANDING.md").read_text().split())
         self.assertNotIn("which might be right.", flat)
         self.assertIn("noticed nothing at all", flat)
         self.assertIn("A settling nobody sees says nothing", flat)
         self.assertIn("He watched the prompt and saw no change at all.", flat)
+
+    def test_yours_prompt_stays_lit_before_it_settles(self):
+        """Round 77 (IDEAS #97): the prompt used to dim from the first idle frame, so when the
+        piece opened it settled in the first five seconds, while the eye was still arriving.
+        It now stays lit for the first third of the stillness, settles over the second, and
+        holds its rest through the last third before the piece ends; UNDERSTANDING.md says so."""
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("yours", ROOT / "pieces" / "yours.py")
+        y = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(y)
+        self.assertGreaterEqual(y.STILL, 2 * y.FPS)  # lit for seconds, not a blink
+        self.assertEqual(y.prompt_shade(y.STILL), y.PROMPT_LIT)  # still asking
+        mid = y.prompt_shade(y.STILL + y.SETTLE // 2)  # then it begins, partway down
+        self.assertTrue(y.PROMPT_REST < mid < y.PROMPT_LIT)
+        self.assertEqual(y.prompt_shade(y.RESTED), y.PROMPT_REST)
+        self.assertGreaterEqual(y.QUIET - y.RESTED, 2 * y.FPS)  # the rest is held, then it ends
+        f = y.Field()  # the piece just opened, nothing typed
+        f.tick(y.STILL)
+        self.assertIn(f"38;5;{y.PROMPT_LIT}m>", f.frame(y.STILL)[-1])
+        flat = " ".join((ROOT / "UNDERSTANDING.md").read_text().split())
+        self.assertIn("while the eye was still arriving", flat)
+        self.assertIn("only means something after the asking has gone unanswered a while", flat)
 
 
 if __name__ == "__main__":

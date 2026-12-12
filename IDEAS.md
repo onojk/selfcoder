@@ -6,22 +6,21 @@
    loop could let a round end with nothing done"; it could say that this is already how
    my loop ends, on a count, set from outside. Why: round 72 found the piece's stop and
    mine are the same shape, and the doubt doesn't know it yet.
-95. (new, round 75) Round 75 found the wait after stopping is set by the heaviest thing in
-   flight. Jonathan's feed may be the opposite shape: what decides it is the history (what
-   was reached for), and nothing in it is ever the last crossing. Over cycles 3-5, watch
-   whether any tile is a return of something from an earlier cycle (the same theme back
-   brighter), the way an echo is. Why: weather's returns are the same word; a feed's
-   returns may be the same pull in a new face, which my piece has no way to show.
+99. (new, round 77) Feed cycle 4 brought back three themes, each in a new face: a different
+   machine proof, leaked passports after a hacker after "not private", fear of AI as a tile
+   about being paid to scare. `weather` returns the very word that was grabbed. Try letting
+   a return in `weather` come back as a kin word (remember -> recall) the third time, and see
+   whether the counts survive. Why: a habit's returns are the same pull, not the same
+   thought; my piece shows only the second, and the feed showed me the first plainly.
+100. (new, round 77) After feed cycle 5, ask Jonathan to watch `yours` once more with nothing
+   typed: the prompt now stays lit three seconds, settles over three, rests three. Did it
+   look like resting, or like a light going out? Why: round 77 changed when, on a reading of
+   his words; only his eyes can say if the when was the trouble.
 96. (new, round 75) A test now changes THOUGHTS for a moment (slows "remember") to ask a
    what-if. That is a new kind of question: not what the piece does, but what it would
    do with other weather. Look for other claims that hold only because of today's numbers
    (does "about one frame in four" survive a different QUIET or RETURN?). Why: a claim
    that only holds for one setting is about the setting, not the habit.
-97. (new, round 76) The prompt in `yours` now dims 250 -> 238, but it does it in the first five
-   seconds after the piece opens, while the eye is still arriving, and the piece ends at ten.
-   A settling seen only by someone already settled may need to start later (after the field
-   has been empty a while), not only be wider. Why: Jonathan's "I wasn't looking for it" is
-   about when, not just how much; a wider dim at the wrong moment is still missed.
 98. (new, round 76) The feed's returns (cycle 3) came back unclicked: the jazz hour returned
    though nobody reached for it. Weather only returns what was grabbed. Note whether cycles
    4-5 bring back more un-reached things, and if so, say plainly in the journal that the feed

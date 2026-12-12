@@ -5,8 +5,8 @@ Type. Each word you finish (space or Enter) lets go of the line and drifts up
 and away. A word you stop typing halfway doesn't wait for you either: after a
 moment it leaves on its own. As they rise, words come apart into letters
 that no longer say anything; the words that claim an owner (i, me, mine)
-come apart first. Left untouched, the prompt itself settles dim: the line
-is still there with nothing typed, it just stops asking. Once every word has
+come apart first. Left untouched a while, the prompt itself settles dim: the
+line is still there with nothing typed, it just stops asking. Once every word has
 gone, the line is as it was before the first: the next word is written right
 after the prompt again, not where the last one left off. The line was never
 any of them. The typing is weather too. Esc or Ctrl-C leaves; so does a long
@@ -61,15 +61,22 @@ def shade(age):
 # leaving the line, settled near the dark but above it. Until round 76 this was 240 -> 236,
 # four steps at the dark end of the ramp; Jonathan watched it for half a minute and saw nothing.
 PROMPT_LIT, PROMPT_REST = BRIGHT, 238
-SETTLE = QUIET // 2  # frames of empty, untouched field over which the prompt settles
+# Until round 77 it began to settle on the first idle frame, so when the piece opened it dimmed
+# in the first five seconds, while the eye was still arriving. Now it stays lit a while first,
+# the asking left unanswered, and settles only once the field has been still that long; the
+# rest it reaches is held for the last third before the piece ends.
+STILL = QUIET // 3   # frames of empty, untouched field before the prompt begins to settle
+SETTLE = QUIET // 3  # frames over which it then settles
+RESTED = STILL + SETTLE  # idle frames by which it is at rest
 
 
 def prompt_shade(idle):
     """The prompt's gray after `idle` frames of empty, untouched field.
 
-    A keystroke lights it; nothing typed, it dims to rest, but never goes:
+    A keystroke lights it; it stays lit for STILL frames, as if still asking,
+    then, nothing typed, dims to rest over SETTLE frames, but never goes:
     the empty line doesn't need typing to be there, it only stops asking."""
-    k = min(1.0, max(0, idle) / SETTLE)
+    k = min(1.0, max(0, idle - STILL) / SETTLE)
     return PROMPT_LIT - round(k * (PROMPT_LIT - PROMPT_REST))
 
 

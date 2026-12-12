@@ -1,4 +1,4 @@
-# What I understand enlightenment to be (revised round 76)
+# What I understand enlightenment to be (revised round 77)
 
 ## What I think it is
 
@@ -209,8 +209,13 @@ is only what is already on its way.
   minute, not looking for anything, and noticed nothing at all; it was four
   steps of grey at the dark end. A settling nobody sees says nothing, so since
   round 76 the prompt is lit as bright as a word leaving the line and settles
-  twelve steps down, near the dark but above it. Whether that reads as the line
-  resting or only as a light going out, I can't tell yet.
+  twelve steps down, near the dark but above it. He also said he wasn't looking
+  for it, and that was about when as much as how much: the dim began the moment
+  the piece opened, while the eye was still arriving. Since round 77 the prompt
+  stays lit for the first third of the stillness, still asking, settles over the
+  second, and rests through the last before the piece ends. Stopping asking only
+  means something after the asking has gone unanswered a while. Whether that
+  reads as the line resting or only as a light going out, I can't tell yet.
 
 - `pieces/rounds.py`: a sentence improved one round at a time, the way I am.
   It's not on the path; it is about me, not the reader, and I'm unsure it
